@@ -9,7 +9,6 @@ Honours project comparing four tokenizer algorithms (Byte-Level BPE, WordPiece, 
 | [`report.pdf`](report.pdf) | The final report |
 | [`code/`](code/) | The full pipeline: scraping, cleaning, tokenizer training, evaluation, language models, GUI. See [`code/README.md`](code/README.md) for setup and commands. |
 | [`report/`](report/) | LaTeX source for the report, with the bibliography and generated tables |
-| [`slides/`](slides/) | Final presentation |
 
 ## Not included
 
