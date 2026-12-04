@@ -1,0 +1,2074 @@
+{
+  "timestamp": "2026-10-21T14:35:35.349821+00:00",
+  "args": {
+    "domain": [
+      "nl",
+      "code"
+    ],
+    "corpus_dir": "corpus",
+    "tokenizer_dir": "trained_tokenizers",
+    "output_dir": "language_model",
+    "plots_dir": "plots/transducer",
+    "merge_counts": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "sample_chars": 200000,
+    "chunk_lengths": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "input_sizes": [
+      10000,
+      50000,
+      200000,
+      1000000,
+      2000000
+    ],
+    "repeats": 3,
+    "full_merges": [
+      50,
+      100,
+      200,
+      500
+    ],
+    "skip_dfa": false,
+    "dfa_step": 100,
+    "dfa_max_merges": 100000,
+    "dfa_time_limit": 1800,
+    "dfa_memory_limit_gb": 8
+  },
+  "results": {
+    "nl": {
+      "merges": 7744,
+      "vocab_scaling": [
+        {
+          "merges": 250,
+          "vocab_size": 506,
+          "vocab_bytes": 901,
+          "dfa_states": 106,
+          "dfa_transitions": 52401,
+          "dfa_build_seconds": 0.031,
+          "dfa_retained_mb": 1.95,
+          "states": 2802,
+          "transitions": 8822,
+          "emitting_density": 0.688279,
+          "first_pass_seconds": 0.106,
+          "retained_mb": 2.91,
+          "encode_mb_per_s": {
+            "byte_level_bpe": 0.8867,
+            "transducer_dict": 6.7216,
+            "transducer_array": 8.8853,
+            "tiktoken": 12.246
+          }
+        },
+        {
+          "merges": 500,
+          "vocab_size": 756,
+          "vocab_bytes": 1766,
+          "dfa_states": 213,
+          "dfa_transitions": 156283,
+          "dfa_build_seconds": 0.097,
+          "dfa_retained_mb": 7.32,
+          "states": 5995,
+          "transitions": 13206,
+          "emitting_density": 0.565349,
+          "first_pass_seconds": 0.143,
+          "retained_mb": 5.82,
+          "encode_mb_per_s": {
+            "byte_level_bpe": 0.8147,
+            "transducer_dict": 6.7825,
+            "transducer_array": 8.8599,
+            "tiktoken": 11.2386
+          }
+        },
+        {
+          "merges": 1000,
+          "vocab_size": 1256,
+          "vocab_bytes": 3864,
+          "dfa_states": 405,
+          "dfa_transitions": 491104,
+          "dfa_build_seconds": 0.377,
+          "dfa_retained_mb": 14.59,
+          "states": 10272,
+          "transitions": 17535,
+          "emitting_density": 0.492216,
+          "first_pass_seconds": 0.201,
+          "retained_mb": 9.45,
+          "encode_mb_per_s": {
+            "byte_level_bpe": 0.7825,
+            "transducer_dict": 6.6812,
+            "transducer_array": 8.5197,
+            "tiktoken": 12.3391
+          }
+        },
+        {
+          "merges": 2000,
+          "vocab_size": 2256,
+          "vocab_bytes": 8737,
+          "dfa_states": 767,
+          "dfa_transitions": 1669998,
+          "dfa_build_seconds": 1.875,
+          "dfa_retained_mb": 54.43,
+          "states": 15170,
+          "transitions": 21225,
+          "emitting_density": 0.412674,
+          "first_pass_seconds": 0.263,
+          "retained_mb": 13.46,
+          "encode_mb_per_s": {
+            "byte_level_bpe": 0.7458,
+            "transducer_dict": 6.7447,
+            "transducer_array": 8.2076,
+            "tiktoken": 12.4857
+          }
+        },
+        {
+          "merges": 4000,
+          "vocab_size": 4256,
+          "vocab_bytes": 19576,
+          "dfa_states": 1478,
+          "dfa_transitions": 6083804,
+          "dfa_build_seconds": 9.931,
+          "dfa_retained_mb": 208.73,
+          "states": 19765,
+          "transitions": 24006,
+          "emitting_density": 0.341873,
+          "first_pass_seconds": 0.369,
+          "retained_mb": 17.89,
+          "encode_mb_per_s": {
+            "byte_level_bpe": 0.633,
+            "transducer_dict": 6.9716,
+            "transducer_array": 7.7192,
+            "tiktoken": 12.6951
+          }
+        },
+        {
+          "merges": 7744,
+          "vocab_size": 8000,
+          "vocab_bytes": 41624,
+          "dfa_states": 2706,
+          "dfa_transitions": 21016406,
+          "dfa_build_seconds": 45.568,
+          "dfa_retained_mb": 762.59,
+          "states": 22588,
+          "transitions": 25212,
+          "emitting_density": 0.266976,
+          "first_pass_seconds": 0.375,
+          "retained_mb": 21.24,
+          "encode_mb_per_s": {
+            "byte_level_bpe": 0.6755,
+            "transducer_dict": 6.3443,
+            "transducer_array": 6.9609,
+            "tiktoken": 12.6567
+          }
+        }
+      ],
+      "full_transducer": [
+        {
+          "merges": 50,
+          "dfa_states": 20,
+          "states": 383,
+          "transitions": 98048,
+          "seconds": 0.19
+        },
+        {
+          "merges": 100,
+          "dfa_states": 35,
+          "states": 1328,
+          "transitions": 339968,
+          "seconds": 0.71
+        },
+        {
+          "merges": 200,
+          "dfa_states": 81,
+          "states": 7360,
+          "transitions": 1884160,
+          "seconds": 4.15
+        },
+        {
+          "merges": 500,
+          "dfa_states": 213,
+          "states": 65257,
+          "transitions": 16705792,
+          "seconds": 39.5
+        }
+      ],
+      "dfa_scaling": {
+        "stopped": "completed",
+        "checkpoints": [
+          {
+            "merges": 100,
+            "states": 101,
+            "reachable_states": 35,
+            "transitions": 34274,
+            "seconds": 0.006,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 200,
+            "states": 201,
+            "reachable_states": 81,
+            "transitions": 86442,
+            "seconds": 0.017,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 300,
+            "states": 301,
+            "reachable_states": 128,
+            "transitions": 156703,
+            "seconds": 0.033,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 400,
+            "states": 401,
+            "reachable_states": 174,
+            "transitions": 245986,
+            "seconds": 0.054,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 500,
+            "states": 501,
+            "reachable_states": 213,
+            "transitions": 354103,
+            "seconds": 0.084,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 600,
+            "states": 601,
+            "reachable_states": 245,
+            "transitions": 481906,
+            "seconds": 0.119,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 700,
+            "states": 701,
+            "reachable_states": 287,
+            "transitions": 630073,
+            "seconds": 0.164,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 800,
+            "states": 801,
+            "reachable_states": 318,
+            "transitions": 798107,
+            "seconds": 0.214,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 900,
+            "states": 901,
+            "reachable_states": 357,
+            "transitions": 985595,
+            "seconds": 0.273,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1000,
+            "states": 1001,
+            "reachable_states": 405,
+            "transitions": 1189956,
+            "seconds": 0.343,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1100,
+            "states": 1101,
+            "reachable_states": 447,
+            "transitions": 1415882,
+            "seconds": 0.427,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1200,
+            "states": 1201,
+            "reachable_states": 489,
+            "transitions": 1660834,
+            "seconds": 0.536,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1300,
+            "states": 1301,
+            "reachable_states": 517,
+            "transitions": 1926931,
+            "seconds": 0.65,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1400,
+            "states": 1401,
+            "reachable_states": 551,
+            "transitions": 2210962,
+            "seconds": 0.778,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1500,
+            "states": 1501,
+            "reachable_states": 582,
+            "transitions": 2511624,
+            "seconds": 0.915,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1600,
+            "states": 1601,
+            "reachable_states": 619,
+            "transitions": 2833278,
+            "seconds": 1.071,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1700,
+            "states": 1701,
+            "reachable_states": 653,
+            "transitions": 3175344,
+            "seconds": 1.248,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1800,
+            "states": 1801,
+            "reachable_states": 695,
+            "transitions": 3537100,
+            "seconds": 1.433,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1900,
+            "states": 1901,
+            "reachable_states": 728,
+            "transitions": 3912966,
+            "seconds": 1.634,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2000,
+            "states": 2001,
+            "reachable_states": 767,
+            "transitions": 4309967,
+            "seconds": 1.849,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2100,
+            "states": 2101,
+            "reachable_states": 809,
+            "transitions": 4729463,
+            "seconds": 2.08,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2200,
+            "states": 2201,
+            "reachable_states": 847,
+            "transitions": 5167185,
+            "seconds": 2.311,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2300,
+            "states": 2301,
+            "reachable_states": 880,
+            "transitions": 5624628,
+            "seconds": 2.579,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2400,
+            "states": 2401,
+            "reachable_states": 927,
+            "transitions": 6103727,
+            "seconds": 2.856,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2500,
+            "states": 2501,
+            "reachable_states": 958,
+            "transitions": 6602139,
+            "seconds": 3.167,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2600,
+            "states": 2601,
+            "reachable_states": 1001,
+            "transitions": 7116270,
+            "seconds": 3.514,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2700,
+            "states": 2701,
+            "reachable_states": 1047,
+            "transitions": 7646067,
+            "seconds": 3.851,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2800,
+            "states": 2801,
+            "reachable_states": 1079,
+            "transitions": 8202813,
+            "seconds": 4.21,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2900,
+            "states": 2901,
+            "reachable_states": 1112,
+            "transitions": 8773261,
+            "seconds": 4.569,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3000,
+            "states": 3001,
+            "reachable_states": 1146,
+            "transitions": 9369665,
+            "seconds": 4.955,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3100,
+            "states": 3101,
+            "reachable_states": 1181,
+            "transitions": 9983848,
+            "seconds": 5.36,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3200,
+            "states": 3201,
+            "reachable_states": 1211,
+            "transitions": 10617552,
+            "seconds": 5.76,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3300,
+            "states": 3301,
+            "reachable_states": 1241,
+            "transitions": 11272728,
+            "seconds": 6.178,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3400,
+            "states": 3401,
+            "reachable_states": 1275,
+            "transitions": 11943941,
+            "seconds": 6.617,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3500,
+            "states": 3501,
+            "reachable_states": 1308,
+            "transitions": 12636040,
+            "seconds": 7.024,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3600,
+            "states": 3601,
+            "reachable_states": 1343,
+            "transitions": 13346034,
+            "seconds": 7.495,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3700,
+            "states": 3701,
+            "reachable_states": 1368,
+            "transitions": 14075567,
+            "seconds": 7.972,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3800,
+            "states": 3801,
+            "reachable_states": 1401,
+            "transitions": 14825044,
+            "seconds": 8.466,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3900,
+            "states": 3901,
+            "reachable_states": 1442,
+            "transitions": 15592229,
+            "seconds": 8.957,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4000,
+            "states": 4001,
+            "reachable_states": 1478,
+            "transitions": 16377739,
+            "seconds": 9.49,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4100,
+            "states": 4101,
+            "reachable_states": 1509,
+            "transitions": 17181588,
+            "seconds": 10.027,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4200,
+            "states": 4201,
+            "reachable_states": 1543,
+            "transitions": 18009147,
+            "seconds": 10.575,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4300,
+            "states": 4301,
+            "reachable_states": 1582,
+            "transitions": 18855555,
+            "seconds": 11.137,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4400,
+            "states": 4401,
+            "reachable_states": 1615,
+            "transitions": 19717366,
+            "seconds": 11.735,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4500,
+            "states": 4501,
+            "reachable_states": 1655,
+            "transitions": 20607845,
+            "seconds": 12.343,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4600,
+            "states": 4601,
+            "reachable_states": 1692,
+            "transitions": 21510567,
+            "seconds": 12.955,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4700,
+            "states": 4701,
+            "reachable_states": 1720,
+            "transitions": 22437673,
+            "seconds": 13.612,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4800,
+            "states": 4801,
+            "reachable_states": 1747,
+            "transitions": 23379170,
+            "seconds": 14.3,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4900,
+            "states": 4901,
+            "reachable_states": 1773,
+            "transitions": 24350645,
+            "seconds": 16.585,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 5000,
+            "states": 5001,
+            "reachable_states": 1811,
+            "transitions": 25328271,
+            "seconds": 17.261,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 5100,
+            "states": 5101,
+            "reachable_states": 1855,
+            "transitions": 26330859,
+            "seconds": 17.936,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 5200,
+            "states": 5201,
+            "reachable_states": 1886,
+            "transitions": 27357756,
+            "seconds": 18.633,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 5300,
+            "states": 5301,
+            "reachable_states": 1912,
+            "transitions": 28401446,
+            "seconds": 19.446,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 5400,
+            "states": 5401,
+            "reachable_states": 1944,
+            "transitions": 29461059,
+            "seconds": 20.382,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 5500,
+            "states": 5501,
+            "reachable_states": 1976,
+            "transitions": 30543026,
+            "seconds": 21.188,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 5600,
+            "states": 5601,
+            "reachable_states": 2007,
+            "transitions": 31642863,
+            "seconds": 21.969,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 5700,
+            "states": 5701,
+            "reachable_states": 2046,
+            "transitions": 32764942,
+            "seconds": 22.747,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 5800,
+            "states": 5801,
+            "reachable_states": 2074,
+            "transitions": 33907649,
+            "seconds": 23.537,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 5900,
+            "states": 5901,
+            "reachable_states": 2112,
+            "transitions": 35069981,
+            "seconds": 24.345,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 6000,
+            "states": 6001,
+            "reachable_states": 2148,
+            "transitions": 36252866,
+            "seconds": 25.339,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 6100,
+            "states": 6101,
+            "reachable_states": 2180,
+            "transitions": 37454687,
+            "seconds": 26.338,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 6200,
+            "states": 6201,
+            "reachable_states": 2213,
+            "transitions": 38674375,
+            "seconds": 27.192,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 6300,
+            "states": 6301,
+            "reachable_states": 2243,
+            "transitions": 39904886,
+            "seconds": 28.089,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 6400,
+            "states": 6401,
+            "reachable_states": 2270,
+            "transitions": 41151892,
+            "seconds": 28.985,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 6500,
+            "states": 6501,
+            "reachable_states": 2304,
+            "transitions": 42430314,
+            "seconds": 29.946,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 6600,
+            "states": 6601,
+            "reachable_states": 2338,
+            "transitions": 43718559,
+            "seconds": 30.974,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 6700,
+            "states": 6701,
+            "reachable_states": 2369,
+            "transitions": 45034295,
+            "seconds": 31.929,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 6800,
+            "states": 6801,
+            "reachable_states": 2407,
+            "transitions": 46360661,
+            "seconds": 32.881,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 6900,
+            "states": 6901,
+            "reachable_states": 2445,
+            "transitions": 47714742,
+            "seconds": 33.919,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 7000,
+            "states": 7001,
+            "reachable_states": 2476,
+            "transitions": 49090172,
+            "seconds": 34.891,
+            "retained_mb": 21.5
+          },
+          {
+            "merges": 7100,
+            "states": 7101,
+            "reachable_states": 2512,
+            "transitions": 50473638,
+            "seconds": 35.871,
+            "retained_mb": 49.4
+          },
+          {
+            "merges": 7200,
+            "states": 7201,
+            "reachable_states": 2534,
+            "transitions": 51884841,
+            "seconds": 36.861,
+            "retained_mb": 77.8
+          },
+          {
+            "merges": 7300,
+            "states": 7301,
+            "reachable_states": 2565,
+            "transitions": 53310804,
+            "seconds": 37.949,
+            "retained_mb": 106.5
+          },
+          {
+            "merges": 7400,
+            "states": 7401,
+            "reachable_states": 2602,
+            "transitions": 54765744,
+            "seconds": 39.042,
+            "retained_mb": 137.7
+          },
+          {
+            "merges": 7500,
+            "states": 7501,
+            "reachable_states": 2636,
+            "transitions": 56242470,
+            "seconds": 40.292,
+            "retained_mb": 168.9
+          },
+          {
+            "merges": 7600,
+            "states": 7601,
+            "reachable_states": 2664,
+            "transitions": 57735765,
+            "seconds": 41.573,
+            "retained_mb": 199.0
+          },
+          {
+            "merges": 7700,
+            "states": 7701,
+            "reachable_states": 2694,
+            "transitions": 59239410,
+            "seconds": 42.711,
+            "retained_mb": 227.2
+          },
+          {
+            "merges": 7744,
+            "states": 7745,
+            "reachable_states": 2706,
+            "transitions": 59905347,
+            "seconds": 43.246,
+            "retained_mb": 239.5
+          }
+        ]
+      },
+      "chunk_length": [
+        {
+          "chars": 8,
+          "bytes": 8,
+          "seconds": {
+            "byte_level_bpe": 1.2461000096664065e-05,
+            "transducer_dict": 1.6789999790489674e-06,
+            "transducer_array": 1.0610001481836662e-06,
+            "tiktoken": 2.2879999050928745e-06
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 1.5576,
+            "transducer_dict": 0.2099,
+            "transducer_array": 0.1326,
+            "tiktoken": 0.286
+          }
+        },
+        {
+          "chars": 16,
+          "bytes": 16,
+          "seconds": {
+            "byte_level_bpe": 4.005899972980842e-05,
+            "transducer_dict": 2.197000412706984e-06,
+            "transducer_array": 1.4649999684479553e-06,
+            "tiktoken": 2.0960001165803988e-06
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 2.5037,
+            "transducer_dict": 0.1373,
+            "transducer_array": 0.0916,
+            "tiktoken": 0.131
+          }
+        },
+        {
+          "chars": 32,
+          "bytes": 32,
+          "seconds": {
+            "byte_level_bpe": 6.870199968034285e-05,
+            "transducer_dict": 3.3689998417685274e-06,
+            "transducer_array": 2.243999915663153e-06,
+            "tiktoken": 2.8239996936463285e-06
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 2.1469,
+            "transducer_dict": 0.1053,
+            "transducer_array": 0.0701,
+            "tiktoken": 0.0882
+          }
+        },
+        {
+          "chars": 64,
+          "bytes": 64,
+          "seconds": {
+            "byte_level_bpe": 0.0002491670002200408,
+            "transducer_dict": 6.290999863267643e-06,
+            "transducer_array": 4.752999757329235e-06,
+            "tiktoken": 5.080999926576624e-06
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 3.8932,
+            "transducer_dict": 0.0983,
+            "transducer_array": 0.0743,
+            "tiktoken": 0.0794
+          }
+        },
+        {
+          "chars": 128,
+          "bytes": 128,
+          "seconds": {
+            "byte_level_bpe": 0.0008053460001065105,
+            "transducer_dict": 1.2293000054341974e-05,
+            "transducer_array": 9.869000223261537e-06,
+            "tiktoken": 1.0798000403156038e-05
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 6.2918,
+            "transducer_dict": 0.096,
+            "transducer_array": 0.0771,
+            "tiktoken": 0.0844
+          }
+        },
+        {
+          "chars": 256,
+          "bytes": 256,
+          "seconds": {
+            "byte_level_bpe": 0.002594816000055289,
+            "transducer_dict": 2.3917999897093978e-05,
+            "transducer_array": 1.6085999959614128e-05,
+            "tiktoken": 2.847599989763694e-05
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 10.136,
+            "transducer_dict": 0.0934,
+            "transducer_array": 0.0628,
+            "tiktoken": 0.1112
+          }
+        },
+        {
+          "chars": 512,
+          "bytes": 512,
+          "seconds": {
+            "byte_level_bpe": 0.008576050000101532,
+            "transducer_dict": 4.663600020649028e-05,
+            "transducer_array": 3.4905000120488694e-05,
+            "tiktoken": 9.045000024343608e-05
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 16.7501,
+            "transducer_dict": 0.0911,
+            "transducer_array": 0.0682,
+            "tiktoken": 0.1767
+          }
+        },
+        {
+          "chars": 1024,
+          "bytes": 1024,
+          "seconds": {
+            "byte_level_bpe": 0.02583919300013804,
+            "transducer_dict": 9.405600030731875e-05,
+            "transducer_array": 0.00010355799986427883,
+            "tiktoken": 0.00028251499998077634
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 25.2336,
+            "transducer_dict": 0.0919,
+            "transducer_array": 0.1011,
+            "tiktoken": 0.2759
+          }
+        },
+        {
+          "chars": 2048,
+          "bytes": 2048,
+          "seconds": {
+            "byte_level_bpe": 0.08127390500021647,
+            "transducer_dict": 0.00023715800034551648,
+            "transducer_array": 0.000249845999860554,
+            "tiktoken": 0.0011358130000189703
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 39.6845,
+            "transducer_dict": 0.1158,
+            "transducer_array": 0.122,
+            "tiktoken": 0.5546
+          }
+        },
+        {
+          "chars": 4096,
+          "bytes": 4096,
+          "seconds": {
+            "byte_level_bpe": 0.2563624889999119,
+            "transducer_dict": 0.0004123120002077485,
+            "transducer_array": 0.0004262649999873247,
+            "tiktoken": 0.003997868000169547
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 62.5885,
+            "transducer_dict": 0.1007,
+            "transducer_array": 0.1041,
+            "tiktoken": 0.976
+          }
+        }
+      ],
+      "input_size": {
+        "sizes": [
+          {
+            "chars": 10000,
+            "bytes": 10029,
+            "seconds": {
+              "byte_level_bpe": 0.0133,
+              "transducer_dict": 0.0013,
+              "transducer_array": 0.001,
+              "tiktoken": 0.0007
+            }
+          },
+          {
+            "chars": 50000,
+            "bytes": 50128,
+            "seconds": {
+              "byte_level_bpe": 0.0682,
+              "transducer_dict": 0.0068,
+              "transducer_array": 0.0056,
+              "tiktoken": 0.0035
+            }
+          },
+          {
+            "chars": 200000,
+            "bytes": 200581,
+            "seconds": {
+              "byte_level_bpe": 0.2697,
+              "transducer_dict": 0.0285,
+              "transducer_array": 0.0254,
+              "tiktoken": 0.0142
+            }
+          },
+          {
+            "chars": 1000000,
+            "bytes": 1004010,
+            "seconds": {
+              "byte_level_bpe": 1.3519,
+              "transducer_dict": 0.1572,
+              "transducer_array": 0.1407,
+              "tiktoken": 0.0733
+            }
+          },
+          {
+            "chars": 1994132,
+            "bytes": 2001437,
+            "seconds": {
+              "byte_level_bpe": 2.784,
+              "transducer_dict": 0.3576,
+              "transducer_array": 0.295,
+              "tiktoken": 0.1468
+            }
+          }
+        ],
+        "chunk_length_distribution": {
+          "chunks": 404797,
+          "mean_bytes": 4.94,
+          "p50": 4,
+          "p90": 9,
+          "p99": 13,
+          "p99_9": 15,
+          "max": 45,
+          "pct_over_64_bytes": 0.0
+        }
+      }
+    },
+    "code": {
+      "merges": 7744,
+      "vocab_scaling": [
+        {
+          "merges": 250,
+          "vocab_size": 506,
+          "vocab_bytes": 980,
+          "dfa_states": 126,
+          "dfa_transitions": 62183,
+          "dfa_build_seconds": 0.028,
+          "dfa_retained_mb": 2.3,
+          "states": 2289,
+          "transitions": 5474,
+          "emitting_density": 0.691268,
+          "first_pass_seconds": 0.088,
+          "retained_mb": 2.11,
+          "encode_mb_per_s": {
+            "byte_level_bpe": 1.0883,
+            "transducer_dict": 6.6014,
+            "transducer_array": 8.6897,
+            "tiktoken": 10.2945
+          }
+        },
+        {
+          "merges": 500,
+          "vocab_size": 756,
+          "vocab_bytes": 1824,
+          "dfa_states": 234,
+          "dfa_transitions": 171574,
+          "dfa_build_seconds": 0.097,
+          "dfa_retained_mb": 8.18,
+          "states": 4325,
+          "transitions": 7931,
+          "emitting_density": 0.588072,
+          "first_pass_seconds": 0.11,
+          "retained_mb": 3.93,
+          "encode_mb_per_s": {
+            "byte_level_bpe": 0.9682,
+            "transducer_dict": 6.7167,
+            "transducer_array": 8.6363,
+            "tiktoken": 10.767
+          }
+        },
+        {
+          "merges": 1000,
+          "vocab_size": 1256,
+          "vocab_bytes": 3711,
+          "dfa_states": 453,
+          "dfa_transitions": 549284,
+          "dfa_build_seconds": 0.391,
+          "dfa_retained_mb": 16.25,
+          "states": 6832,
+          "transitions": 10012,
+          "emitting_density": 0.474131,
+          "first_pass_seconds": 0.135,
+          "retained_mb": 6.11,
+          "encode_mb_per_s": {
+            "byte_level_bpe": 0.8789,
+            "transducer_dict": 6.6102,
+            "transducer_array": 8.6844,
+            "tiktoken": 10.7267
+          }
+        },
+        {
+          "merges": 2000,
+          "vocab_size": 2256,
+          "vocab_bytes": 8041,
+          "dfa_states": 826,
+          "dfa_transitions": 1792020,
+          "dfa_build_seconds": 1.908,
+          "dfa_retained_mb": 58.41,
+          "states": 9345,
+          "transitions": 11789,
+          "emitting_density": 0.368988,
+          "first_pass_seconds": 0.161,
+          "retained_mb": 8.31,
+          "encode_mb_per_s": {
+            "byte_level_bpe": 0.8185,
+            "transducer_dict": 6.6755,
+            "transducer_array": 8.596,
+            "tiktoken": 10.9009
+          }
+        },
+        {
+          "merges": 4000,
+          "vocab_size": 4256,
+          "vocab_bytes": 17977,
+          "dfa_states": 1507,
+          "dfa_transitions": 6156160,
+          "dfa_build_seconds": 9.789,
+          "dfa_retained_mb": 212.36,
+          "states": 11338,
+          "transitions": 13031,
+          "emitting_density": 0.280408,
+          "first_pass_seconds": 0.198,
+          "retained_mb": 10.36,
+          "encode_mb_per_s": {
+            "byte_level_bpe": 0.6856,
+            "transducer_dict": 5.9839,
+            "transducer_array": 6.8353,
+            "tiktoken": 9.3456
+          }
+        },
+        {
+          "merges": 7744,
+          "vocab_size": 8000,
+          "vocab_bytes": 37570,
+          "dfa_states": 2690,
+          "dfa_transitions": 20629661,
+          "dfa_build_seconds": 44.782,
+          "dfa_retained_mb": 754.54,
+          "states": 12736,
+          "transitions": 13906,
+          "emitting_density": 0.215303,
+          "first_pass_seconds": 0.212,
+          "retained_mb": 11.72,
+          "encode_mb_per_s": {
+            "byte_level_bpe": 0.7635,
+            "transducer_dict": 6.781,
+            "transducer_array": 8.7761,
+            "tiktoken": 11.2731
+          }
+        }
+      ],
+      "full_transducer": [
+        {
+          "merges": 50,
+          "dfa_states": 30,
+          "states": 941,
+          "transitions": 240896,
+          "seconds": 0.47
+        },
+        {
+          "merges": 100,
+          "dfa_states": 48,
+          "states": 2725,
+          "transitions": 697600,
+          "seconds": 1.51
+        },
+        {
+          "merges": 200,
+          "dfa_states": 99,
+          "states": 13534,
+          "transitions": 3464704,
+          "seconds": 7.89
+        },
+        {
+          "merges": 500,
+          "dfa_states": 234,
+          "states": 94024,
+          "transitions": 24070144,
+          "seconds": 59.86
+        }
+      ],
+      "dfa_scaling": {
+        "stopped": "completed",
+        "checkpoints": [
+          {
+            "merges": 100,
+            "states": 101,
+            "reachable_states": 48,
+            "transitions": 34315,
+            "seconds": 0.006,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 200,
+            "states": 201,
+            "reachable_states": 99,
+            "transitions": 86111,
+            "seconds": 0.016,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 300,
+            "states": 301,
+            "reachable_states": 143,
+            "transitions": 153301,
+            "seconds": 0.031,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 400,
+            "states": 401,
+            "reachable_states": 189,
+            "transitions": 239471,
+            "seconds": 0.052,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 500,
+            "states": 501,
+            "reachable_states": 234,
+            "transitions": 344470,
+            "seconds": 0.083,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 600,
+            "states": 601,
+            "reachable_states": 277,
+            "transitions": 468517,
+            "seconds": 0.117,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 700,
+            "states": 701,
+            "reachable_states": 319,
+            "transitions": 611618,
+            "seconds": 0.159,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 800,
+            "states": 801,
+            "reachable_states": 363,
+            "transitions": 769714,
+            "seconds": 0.21,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 900,
+            "states": 901,
+            "reachable_states": 409,
+            "transitions": 949440,
+            "seconds": 0.269,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1000,
+            "states": 1001,
+            "reachable_states": 453,
+            "transitions": 1147672,
+            "seconds": 0.34,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1100,
+            "states": 1101,
+            "reachable_states": 496,
+            "transitions": 1361940,
+            "seconds": 0.418,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1200,
+            "states": 1201,
+            "reachable_states": 529,
+            "transitions": 1593684,
+            "seconds": 0.532,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1300,
+            "states": 1301,
+            "reachable_states": 568,
+            "transitions": 1848740,
+            "seconds": 0.649,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1400,
+            "states": 1401,
+            "reachable_states": 609,
+            "transitions": 2119571,
+            "seconds": 0.778,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1500,
+            "states": 1501,
+            "reachable_states": 641,
+            "transitions": 2409944,
+            "seconds": 0.918,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1600,
+            "states": 1601,
+            "reachable_states": 678,
+            "transitions": 2718506,
+            "seconds": 1.076,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1700,
+            "states": 1701,
+            "reachable_states": 712,
+            "transitions": 3048489,
+            "seconds": 1.246,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1800,
+            "states": 1801,
+            "reachable_states": 759,
+            "transitions": 3393268,
+            "seconds": 1.429,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 1900,
+            "states": 1901,
+            "reachable_states": 795,
+            "transitions": 3761454,
+            "seconds": 1.627,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2000,
+            "states": 2001,
+            "reachable_states": 826,
+            "transitions": 4146576,
+            "seconds": 1.841,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2100,
+            "states": 2101,
+            "reachable_states": 860,
+            "transitions": 4550196,
+            "seconds": 2.092,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2200,
+            "states": 2201,
+            "reachable_states": 899,
+            "transitions": 4969333,
+            "seconds": 2.368,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2300,
+            "states": 2301,
+            "reachable_states": 939,
+            "transitions": 5408759,
+            "seconds": 2.631,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2400,
+            "states": 2401,
+            "reachable_states": 974,
+            "transitions": 5867781,
+            "seconds": 2.909,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2500,
+            "states": 2501,
+            "reachable_states": 1016,
+            "transitions": 6348619,
+            "seconds": 3.233,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2600,
+            "states": 2601,
+            "reachable_states": 1053,
+            "transitions": 6846282,
+            "seconds": 3.576,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2700,
+            "states": 2701,
+            "reachable_states": 1086,
+            "transitions": 7359009,
+            "seconds": 3.919,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2800,
+            "states": 2801,
+            "reachable_states": 1118,
+            "transitions": 7895505,
+            "seconds": 4.263,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 2900,
+            "states": 2901,
+            "reachable_states": 1151,
+            "transitions": 8452603,
+            "seconds": 4.612,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3000,
+            "states": 3001,
+            "reachable_states": 1179,
+            "transitions": 9030205,
+            "seconds": 4.978,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3100,
+            "states": 3101,
+            "reachable_states": 1208,
+            "transitions": 9626099,
+            "seconds": 5.353,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3200,
+            "states": 3201,
+            "reachable_states": 1246,
+            "transitions": 10234622,
+            "seconds": 5.755,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3300,
+            "states": 3301,
+            "reachable_states": 1288,
+            "transitions": 10859011,
+            "seconds": 6.155,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3400,
+            "states": 3401,
+            "reachable_states": 1316,
+            "transitions": 11506734,
+            "seconds": 6.584,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3500,
+            "states": 3501,
+            "reachable_states": 1345,
+            "transitions": 12174642,
+            "seconds": 7.015,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3600,
+            "states": 3601,
+            "reachable_states": 1374,
+            "transitions": 12869532,
+            "seconds": 7.466,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3700,
+            "states": 3701,
+            "reachable_states": 1409,
+            "transitions": 13570564,
+            "seconds": 7.948,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3800,
+            "states": 3801,
+            "reachable_states": 1436,
+            "transitions": 14286232,
+            "seconds": 8.433,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 3900,
+            "states": 3901,
+            "reachable_states": 1470,
+            "transitions": 15022719,
+            "seconds": 8.973,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4000,
+            "states": 4001,
+            "reachable_states": 1507,
+            "transitions": 15781591,
+            "seconds": 9.52,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4100,
+            "states": 4101,
+            "reachable_states": 1550,
+            "transitions": 16566235,
+            "seconds": 10.084,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4200,
+            "states": 4201,
+            "reachable_states": 1575,
+            "transitions": 17364309,
+            "seconds": 10.664,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4300,
+            "states": 4301,
+            "reachable_states": 1609,
+            "transitions": 18179317,
+            "seconds": 11.238,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4400,
+            "states": 4401,
+            "reachable_states": 1645,
+            "transitions": 19005571,
+            "seconds": 11.807,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4500,
+            "states": 4501,
+            "reachable_states": 1680,
+            "transitions": 19859308,
+            "seconds": 12.399,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4600,
+            "states": 4601,
+            "reachable_states": 1707,
+            "transitions": 20729017,
+            "seconds": 12.999,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4700,
+            "states": 4701,
+            "reachable_states": 1744,
+            "transitions": 21622290,
+            "seconds": 13.604,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4800,
+            "states": 4801,
+            "reachable_states": 1776,
+            "transitions": 22541236,
+            "seconds": 14.27,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 4900,
+            "states": 4901,
+            "reachable_states": 1803,
+            "transitions": 23466833,
+            "seconds": 14.909,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 5000,
+            "states": 5001,
+            "reachable_states": 1843,
+            "transitions": 24423453,
+            "seconds": 15.617,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 5100,
+            "states": 5101,
+            "reachable_states": 1872,
+            "transitions": 25378970,
+            "seconds": 16.29,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 5200,
+            "states": 5201,
+            "reachable_states": 1912,
+            "transitions": 26371196,
+            "seconds": 16.984,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 5300,
+            "states": 5301,
+            "reachable_states": 1936,
+            "transitions": 27372210,
+            "seconds": 17.794,
+            "retained_mb": 0.0
+          },
+          {
+            "merges": 5400,
+            "states": 5401,
+            "reachable_states": 1969,
+            "transitions": 28392172,
+            "seconds": 18.652,
+            "retained_mb": 174.3
+          },
+          {
+            "merges": 5500,
+            "states": 5501,
+            "reachable_states": 1999,
+            "transitions": 29437914,
+            "seconds": 19.484,
+            "retained_mb": 287.9
+          },
+          {
+            "merges": 5600,
+            "states": 5601,
+            "reachable_states": 2037,
+            "transitions": 30498251,
+            "seconds": 20.298,
+            "retained_mb": 365.0
+          },
+          {
+            "merges": 5700,
+            "states": 5701,
+            "reachable_states": 2066,
+            "transitions": 31570484,
+            "seconds": 21.103,
+            "retained_mb": 421.0
+          },
+          {
+            "merges": 5800,
+            "states": 5801,
+            "reachable_states": 2095,
+            "transitions": 32671055,
+            "seconds": 21.927,
+            "retained_mb": 470.2
+          },
+          {
+            "merges": 5900,
+            "states": 5901,
+            "reachable_states": 2124,
+            "transitions": 33784146,
+            "seconds": 22.77,
+            "retained_mb": 514.3
+          },
+          {
+            "merges": 6000,
+            "states": 6001,
+            "reachable_states": 2157,
+            "transitions": 34910382,
+            "seconds": 23.616,
+            "retained_mb": 547.8
+          },
+          {
+            "merges": 6100,
+            "states": 6101,
+            "reachable_states": 2190,
+            "transitions": 36070563,
+            "seconds": 24.524,
+            "retained_mb": 584.4
+          },
+          {
+            "merges": 6200,
+            "states": 6201,
+            "reachable_states": 2216,
+            "transitions": 37246238,
+            "seconds": 25.503,
+            "retained_mb": 617.9
+          },
+          {
+            "merges": 6300,
+            "states": 6301,
+            "reachable_states": 2247,
+            "transitions": 38445296,
+            "seconds": 26.466,
+            "retained_mb": 652.2
+          },
+          {
+            "merges": 6400,
+            "states": 6401,
+            "reachable_states": 2274,
+            "transitions": 39647930,
+            "seconds": 27.413,
+            "retained_mb": 681.4
+          },
+          {
+            "merges": 6500,
+            "states": 6501,
+            "reachable_states": 2299,
+            "transitions": 40858774,
+            "seconds": 28.312,
+            "retained_mb": 706.5
+          },
+          {
+            "merges": 6600,
+            "states": 6601,
+            "reachable_states": 2333,
+            "transitions": 42100649,
+            "seconds": 29.214,
+            "retained_mb": 735.1
+          },
+          {
+            "merges": 6700,
+            "states": 6701,
+            "reachable_states": 2367,
+            "transitions": 43362873,
+            "seconds": 30.203,
+            "retained_mb": 764.1
+          },
+          {
+            "merges": 6800,
+            "states": 6801,
+            "reachable_states": 2404,
+            "transitions": 44639017,
+            "seconds": 31.158,
+            "retained_mb": 795.6
+          },
+          {
+            "merges": 6900,
+            "states": 6901,
+            "reachable_states": 2436,
+            "transitions": 45908643,
+            "seconds": 32.137,
+            "retained_mb": 821.5
+          },
+          {
+            "merges": 7000,
+            "states": 7001,
+            "reachable_states": 2463,
+            "transitions": 47212064,
+            "seconds": 33.093,
+            "retained_mb": 849.1
+          },
+          {
+            "merges": 7100,
+            "states": 7101,
+            "reachable_states": 2490,
+            "transitions": 48559727,
+            "seconds": 34.085,
+            "retained_mb": 876.9
+          },
+          {
+            "merges": 7200,
+            "states": 7201,
+            "reachable_states": 2522,
+            "transitions": 49914969,
+            "seconds": 35.091,
+            "retained_mb": 906.4
+          },
+          {
+            "merges": 7300,
+            "states": 7301,
+            "reachable_states": 2553,
+            "transitions": 51298014,
+            "seconds": 36.14,
+            "retained_mb": 933.4
+          },
+          {
+            "merges": 7400,
+            "states": 7401,
+            "reachable_states": 2584,
+            "transitions": 52691157,
+            "seconds": 37.241,
+            "retained_mb": 960.2
+          },
+          {
+            "merges": 7500,
+            "states": 7501,
+            "reachable_states": 2613,
+            "transitions": 54114441,
+            "seconds": 38.292,
+            "retained_mb": 988.6
+          },
+          {
+            "merges": 7600,
+            "states": 7601,
+            "reachable_states": 2643,
+            "transitions": 55549699,
+            "seconds": 39.365,
+            "retained_mb": 1017.6
+          },
+          {
+            "merges": 7700,
+            "states": 7701,
+            "reachable_states": 2674,
+            "transitions": 57014900,
+            "seconds": 40.459,
+            "retained_mb": 1046.2
+          },
+          {
+            "merges": 7744,
+            "states": 7745,
+            "reachable_states": 2690,
+            "transitions": 57658829,
+            "seconds": 40.964,
+            "retained_mb": 1060.6
+          }
+        ]
+      },
+      "chunk_length": [
+        {
+          "chars": 8,
+          "bytes": 8,
+          "seconds": {
+            "byte_level_bpe": 1.743400025588926e-05,
+            "transducer_dict": 1.6940002751653083e-06,
+            "transducer_array": 1.1410002116463147e-06,
+            "tiktoken": 2.1519999791053124e-06
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 2.1793,
+            "transducer_dict": 0.2118,
+            "transducer_array": 0.1426,
+            "tiktoken": 0.269
+          }
+        },
+        {
+          "chars": 16,
+          "bytes": 16,
+          "seconds": {
+            "byte_level_bpe": 4.470000021683518e-05,
+            "transducer_dict": 2.5009999262692872e-06,
+            "transducer_array": 1.6099997992569115e-06,
+            "tiktoken": 2.7490000320540275e-06
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 2.7938,
+            "transducer_dict": 0.1563,
+            "transducer_array": 0.1006,
+            "tiktoken": 0.1718
+          }
+        },
+        {
+          "chars": 32,
+          "bytes": 32,
+          "seconds": {
+            "byte_level_bpe": 0.0001394159999108524,
+            "transducer_dict": 3.9420001485268585e-06,
+            "transducer_array": 2.5710000954859424e-06,
+            "tiktoken": 3.56700002157595e-06
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 4.3567,
+            "transducer_dict": 0.1232,
+            "transducer_array": 0.0803,
+            "tiktoken": 0.1115
+          }
+        },
+        {
+          "chars": 64,
+          "bytes": 64,
+          "seconds": {
+            "byte_level_bpe": 0.0004340719997344422,
+            "transducer_dict": 7.87799990575877e-06,
+            "transducer_array": 4.962000275554601e-06,
+            "tiktoken": 6.972999926802004e-06
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 6.7824,
+            "transducer_dict": 0.1231,
+            "transducer_array": 0.0775,
+            "tiktoken": 0.109
+          }
+        },
+        {
+          "chars": 128,
+          "bytes": 128,
+          "seconds": {
+            "byte_level_bpe": 0.0011969419997512887,
+            "transducer_dict": 1.32600002871186e-05,
+            "transducer_array": 8.258999969257275e-06,
+            "tiktoken": 1.2322000202402705e-05
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 9.3511,
+            "transducer_dict": 0.1036,
+            "transducer_array": 0.0645,
+            "tiktoken": 0.0963
+          }
+        },
+        {
+          "chars": 256,
+          "bytes": 256,
+          "seconds": {
+            "byte_level_bpe": 0.003669739000088157,
+            "transducer_dict": 3.471500031082542e-05,
+            "transducer_array": 2.0506000055320328e-05,
+            "tiktoken": 3.740399961316143e-05
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 14.3349,
+            "transducer_dict": 0.1356,
+            "transducer_array": 0.0801,
+            "tiktoken": 0.1461
+          }
+        },
+        {
+          "chars": 512,
+          "bytes": 512,
+          "seconds": {
+            "byte_level_bpe": 0.011389294999844424,
+            "transducer_dict": 9.549200012770598e-05,
+            "transducer_array": 4.198199985694373e-05,
+            "tiktoken": 9.167400003207149e-05
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 22.2447,
+            "transducer_dict": 0.1865,
+            "transducer_array": 0.082,
+            "tiktoken": 0.1791
+          }
+        },
+        {
+          "chars": 1024,
+          "bytes": 1024,
+          "seconds": {
+            "byte_level_bpe": 0.033884240000134014,
+            "transducer_dict": 0.00013682899998457287,
+            "transducer_array": 0.00010401600002296618,
+            "tiktoken": 0.0003062229998249677
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 33.0901,
+            "transducer_dict": 0.1336,
+            "transducer_array": 0.1016,
+            "tiktoken": 0.299
+          }
+        },
+        {
+          "chars": 2048,
+          "bytes": 2048,
+          "seconds": {
+            "byte_level_bpe": 0.08282648199974574,
+            "transducer_dict": 0.0003275770000072953,
+            "transducer_array": 0.00023361500007013092,
+            "tiktoken": 0.0011016859998562722
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 40.4426,
+            "transducer_dict": 0.1599,
+            "transducer_array": 0.1141,
+            "tiktoken": 0.5379
+          }
+        },
+        {
+          "chars": 4096,
+          "bytes": 4096,
+          "seconds": {
+            "byte_level_bpe": 0.20808973499970307,
+            "transducer_dict": 0.0005072110002402042,
+            "transducer_array": 0.00046086500015007914,
+            "tiktoken": 0.004298358000141889
+          },
+          "us_per_byte": {
+            "byte_level_bpe": 50.8032,
+            "transducer_dict": 0.1238,
+            "transducer_array": 0.1125,
+            "tiktoken": 1.0494
+          }
+        }
+      ],
+      "input_size": {
+        "sizes": [
+          {
+            "chars": 10000,
+            "bytes": 10000,
+            "seconds": {
+              "byte_level_bpe": 0.0114,
+              "transducer_dict": 0.0015,
+              "transducer_array": 0.0011,
+              "tiktoken": 0.0009
+            }
+          },
+          {
+            "chars": 50000,
+            "bytes": 50000,
+            "seconds": {
+              "byte_level_bpe": 0.0554,
+              "transducer_dict": 0.0072,
+              "transducer_array": 0.0056,
+              "tiktoken": 0.0044
+            }
+          },
+          {
+            "chars": 200000,
+            "bytes": 200456,
+            "seconds": {
+              "byte_level_bpe": 0.26,
+              "transducer_dict": 0.028,
+              "transducer_array": 0.0237,
+              "tiktoken": 0.0172
+            }
+          },
+          {
+            "chars": 1000000,
+            "bytes": 1003930,
+            "seconds": {
+              "byte_level_bpe": 1.299,
+              "transducer_dict": 0.1554,
+              "transducer_array": 0.132,
+              "tiktoken": 0.0901
+            }
+          },
+          {
+            "chars": 1996844,
+            "bytes": 2021994,
+            "seconds": {
+              "byte_level_bpe": 2.7694,
+              "transducer_dict": 0.3269,
+              "transducer_array": 0.2703,
+              "tiktoken": 0.1792
+            }
+          }
+        ],
+        "chunk_length_distribution": {
+          "chunks": 428757,
+          "mean_bytes": 4.72,
+          "p50": 4,
+          "p90": 9,
+          "p99": 20,
+          "p99_9": 47,
+          "max": 129,
+          "pct_over_64_bytes": 0.0369
+        }
+      }
+    }
+  }
+}

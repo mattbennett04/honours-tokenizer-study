@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Change (\%) in language model test metrics from clean to medium-noise text, comparing each clean model with the model trained on the noisy text of the same domain; positive means worse on noisy text. BPC$^{*}$ excludes [UNK] targets.}
+\label{tab:lm-robustness}
+\begin{tabular}{llrrrr}
+\toprule
+Pair & Tokenizer & BPC & BPC$^{*}$ & Top-1 & PPL \\
+\midrule
+NL & Byte-level BPE & +3.74 & +3.74 & +3.74 & +10.60 \\
+ & WordPiece & +3.17 & +3.16 & +5.59 & +12.43 \\
+ & Unigram & +4.25 & +4.26 & +5.21 & +13.68 \\
+ & Word-level & +0.27 & +1.79 & +0.74 & +1.67 \\
+\midrule
+Code & Byte-level BPE & +0.76 & +0.76 & +0.76 & -4.25 \\
+ & WordPiece & +0.12 & +0.11 & +0.29 & -2.75 \\
+ & Unigram & +0.26 & +0.27 & -0.91 & -4.39 \\
+ & Word-level & +0.59 & +0.33 & +0.63 & +0.66 \\
+\bottomrule
+\end{tabular}
+\end{table}

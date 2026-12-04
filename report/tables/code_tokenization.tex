@@ -1,0 +1,50 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Code tokenization, Code: \% of syntax-tree leaves whose span starts and ends on a token boundary (overall and by category), \% of identifiers split into more than one token, and mean tokens per identifier.}
+\label{tab:code-tok-code}
+\begin{tabular}{lrrrrrr}
+\toprule
+Tokenizer & AST aligned & Identifiers & Keywords & Literals & Ident.\ split & Tok/ident. \\
+\midrule
+Byte-level BPE & 80.1 & 77.0 & 96.2 & 77.6 & 61.2 & 2.42 \\
+WordPiece & 100.0 & 100.0 & 100.0 & 100.0 & 48.8 & 2.19 \\
+Unigram & 93.2 & 99.1 & 100.0 & 63.8 & 52.1 & 2.28 \\
+Word-level & 95.7 & 99.8 & 100.0 & 75.3 & 0.3 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Code tokenization, Noisy code: \% of syntax-tree leaves whose span starts and ends on a token boundary (overall and by category), \% of identifiers split into more than one token, and mean tokens per identifier.}
+\label{tab:code-tok-noisy_code}
+\begin{tabular}{lrrrrrr}
+\toprule
+Tokenizer & AST aligned & Identifiers & Keywords & Literals & Ident.\ split & Tok/ident. \\
+\midrule
+Byte-level BPE & 80.7 & 77.7 & 96.3 & 79.1 & 61.5 & 2.46 \\
+WordPiece & 100.0 & 100.0 & 100.0 & 99.8 & 49.3 & 2.22 \\
+Unigram & 93.6 & 99.2 & 100.0 & 64.6 & 52.4 & 2.31 \\
+Word-level & 96.0 & 99.8 & 100.0 & 76.7 & 0.3 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Code tokenization, Mixed: \% of syntax-tree leaves whose span starts and ends on a token boundary (overall and by category), \% of identifiers split into more than one token, and mean tokens per identifier.}
+\label{tab:code-tok-mixed}
+\begin{tabular}{lrrrrrr}
+\toprule
+Tokenizer & AST aligned & Identifiers & Keywords & Literals & Ident.\ split & Tok/ident. \\
+\midrule
+Byte-level BPE & 81.9 & 78.5 & 96.5 & 81.3 & 64.8 & 2.63 \\
+WordPiece & 100.0 & 100.0 & 100.0 & 99.9 & 52.4 & 2.35 \\
+Unigram & 92.9 & 99.0 & 100.0 & 66.9 & 55.9 & 2.47 \\
+Word-level & 95.0 & 99.8 & 100.0 & 74.8 & 0.1 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}

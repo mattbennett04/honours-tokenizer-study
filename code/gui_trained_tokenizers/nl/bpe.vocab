@@ -1,0 +1,1000 @@
+[\u0000] 0
+[\u0001] 1
+[\u0002] 2
+[\u0003] 3
+[\u0004] 4
+[\u0005] 5
+[\u0006] 6
+[\u0007] 7
+[\u0008] 8
+[\u0009] 9
+[\u000a] 10
+[\u000b] 11
+[\u000c] 12
+[\u000d] 13
+[\u000e] 14
+[\u000f] 15
+[\u0010] 16
+[\u0011] 17
+[\u0012] 18
+[\u0013] 19
+[\u0014] 20
+[\u0015] 21
+[\u0016] 22
+[\u0017] 23
+[\u0018] 24
+[\u0019] 25
+[\u001a] 26
+[\u001b] 27
+[\u001c] 28
+[\u001d] 29
+[\u001e] 30
+[\u001f] 31
+[ ] 32
+[!] 33
+["] 34
+[#] 35
+[$] 36
+[%] 37
+[&] 38
+['] 39
+[(] 40
+[)] 41
+[*] 42
+[+] 43
+[,] 44
+[-] 45
+[.] 46
+[/] 47
+[0] 48
+[1] 49
+[2] 50
+[3] 51
+[4] 52
+[5] 53
+[6] 54
+[7] 55
+[8] 56
+[9] 57
+[:] 58
+[;] 59
+[<] 60
+[=] 61
+[>] 62
+[?] 63
+[@] 64
+[A] 65
+[B] 66
+[C] 67
+[D] 68
+[E] 69
+[F] 70
+[G] 71
+[H] 72
+[I] 73
+[J] 74
+[K] 75
+[L] 76
+[M] 77
+[N] 78
+[O] 79
+[P] 80
+[Q] 81
+[R] 82
+[S] 83
+[T] 84
+[U] 85
+[V] 86
+[W] 87
+[X] 88
+[Y] 89
+[Z] 90
+[[] 91
+[\] 92
+[]] 93
+[^] 94
+[_] 95
+[`] 96
+[a] 97
+[b] 98
+[c] 99
+[d] 100
+[e] 101
+[f] 102
+[g] 103
+[h] 104
+[i] 105
+[j] 106
+[k] 107
+[l] 108
+[m] 109
+[n] 110
+[o] 111
+[p] 112
+[q] 113
+[r] 114
+[s] 115
+[t] 116
+[u] 117
+[v] 118
+[w] 119
+[x] 120
+[y] 121
+[z] 122
+[{] 123
+[|] 124
+[}] 125
+[~] 126
+[\u007f] 127
+[�] 128
+[�] 129
+[�] 130
+[�] 131
+[�] 132
+[�] 133
+[�] 134
+[�] 135
+[�] 136
+[�] 137
+[�] 138
+[�] 139
+[�] 140
+[�] 141
+[�] 142
+[�] 143
+[�] 144
+[�] 145
+[�] 146
+[�] 147
+[�] 148
+[�] 149
+[�] 150
+[�] 151
+[�] 152
+[�] 153
+[�] 154
+[�] 155
+[�] 156
+[�] 157
+[�] 158
+[�] 159
+[�] 160
+[�] 161
+[�] 162
+[�] 163
+[�] 164
+[�] 165
+[�] 166
+[�] 167
+[�] 168
+[�] 169
+[�] 170
+[�] 171
+[�] 172
+[�] 173
+[�] 174
+[�] 175
+[�] 176
+[�] 177
+[�] 178
+[�] 179
+[�] 180
+[�] 181
+[�] 182
+[�] 183
+[�] 184
+[�] 185
+[�] 186
+[�] 187
+[�] 188
+[�] 189
+[�] 190
+[�] 191
+[�] 192
+[�] 193
+[�] 194
+[�] 195
+[�] 196
+[�] 197
+[�] 198
+[�] 199
+[�] 200
+[�] 201
+[�] 202
+[�] 203
+[�] 204
+[�] 205
+[�] 206
+[�] 207
+[�] 208
+[�] 209
+[�] 210
+[�] 211
+[�] 212
+[�] 213
+[�] 214
+[�] 215
+[�] 216
+[�] 217
+[�] 218
+[�] 219
+[�] 220
+[�] 221
+[�] 222
+[�] 223
+[�] 224
+[�] 225
+[�] 226
+[�] 227
+[�] 228
+[�] 229
+[�] 230
+[�] 231
+[�] 232
+[�] 233
+[�] 234
+[�] 235
+[�] 236
+[�] 237
+[�] 238
+[�] 239
+[�] 240
+[�] 241
+[�] 242
+[�] 243
+[�] 244
+[�] 245
+[�] 246
+[�] 247
+[�] 248
+[�] 249
+[�] 250
+[�] 251
+[�] 252
+[�] 253
+[�] 254
+[�] 255
+[e][ ] -> [e ] 256
+[s][ ] -> [s ] 257
+[t][h] -> [th] 258
+[d][ ] -> [d ] 259
+[i][n] -> [in] 260
+[a][n] -> [an] 261
+[th][e ] -> [the ] 262
+[o][r] -> [or] 263
+[e][r] -> [er] 264
+[,][ ] -> [, ] 265
+[t][ ] -> [t ] 266
+[o][n] -> [on] 267
+[o][f] -> [of] 268
+[e][n] -> [en] 269
+[ ][the ] -> [ the ] 270
+[i][s] -> [is] 271
+[a][r] -> [ar] 272
+[e][d ] -> [ed ] 273
+[y][ ] -> [y ] 274
+[t][o] -> [to] 275
+[an][d ] -> [and ] 276
+[of][ ] -> [of ] 277
+[i][t] -> [it] 278
+[a][s ] -> [as ] 279
+[u][r] -> [ur] 280
+[a][l] -> [al] 281
+[c][h] -> [ch] 282
+[.][ ] -> [. ] 283
+[r][o] -> [ro] 284
+[r][e] -> [re] 285
+[in][g] -> [ing] 286
+[a][ ] -> [a ] 287
+[er][ ] -> [er ] 288
+[a][u] -> [au] 289
+[i][s ] -> [is ] 290
+[a][t] -> [at] 291
+[to][ ] -> [to ] 292
+[a][s] -> [as] 293
+[o][u] -> [ou] 294
+[f][or] -> [for] 295
+[o][l] -> [ol] 296
+[s][t] -> [st] 297
+[in][ ] -> [in ] 298
+[I][n] -> [In] 299
+[h][e ] -> [he ] 300
+[i][r] -> [ir] 301
+[l][e] -> [le] 302
+[i][c] -> [ic] 303
+[on][ ] -> [on ] 304
+[ing][ ] -> [ing ] 305
+[is][s] -> [iss] 306
+[.][\u000a] -> [.\u000a] 307
+[e][l] -> [el] 308
+[w][h] -> [wh] 309
+[w][as ] -> [was ] 310
+[o][ ] -> [o ] 311
+[en][ ] -> [en ] 312
+[d][i] -> [di] 313
+[e][s ] -> [es ] 314
+[of][ the ] -> [of the ] 315
+[en][t] -> [ent] 316
+[w][n] -> [wn] 317
+[a][d] -> [ad] 318
+[th][ ] -> [th ] 319
+[an][ ] -> [an ] 320
+[an][d] -> [and] 321
+[e][s] -> [es] 322
+[en][t ] -> [ent ] 323
+[h][ ] -> [h ] 324
+[i][m] -> [im] 325
+[r][it] -> [rit] 326
+[en][d] -> [end] 327
+[is][t] -> [ist] 328
+[au][g] -> [aug] 329
+[T][in] -> [Tin] 330
+[b][or] -> [bor] 331
+[e][t] -> [et] 332
+[i][g] -> [ig] 333
+[u][t] -> [ut] 334
+[to][ the ] -> [to the ] 335
+[o][ol] -> [ool] 336
+[ro][wn] -> [rown] 337
+[ ][b] -> [ b] 338
+[T][he ] -> [The ] 339
+[a][m] -> [am] 340
+[i][on] -> [ion] 341
+[l][and ] -> [land ] 342
+[n][t] -> [nt] 343
+[y ][of ] -> [y of ] 344
+[ur][ch] -> [urch] 345
+[ir][au] -> [irau] 346
+[Tin][irau] -> [Tinirau] 347
+[ ][and ] -> [ and ] 348
+[1][7] -> [17] 349
+[B][rit] -> [Brit] 350
+[M][iss] -> [Miss] 351
+[a][g] -> [ag] 352
+[a][t ] -> [at ] 353
+[e][st] -> [est] 354
+[i][l] -> [il] 355
+[r][i] -> [ri] 356
+[, ][wh] -> [, wh] 357
+[al][l] -> [all] 358
+[ch][ool] -> [chool] 359
+[In][ ] -> [In ] 360
+[iss][aug] -> [issaug] 361
+[17][8] -> [178] 362
+[Miss][issaug] -> [Mississaug] 363
+[K][a] -> [Ka] 364
+[a][c] -> [ac] 365
+[a][p] -> [ap] 366
+[c][on] -> [con] 367
+[e][p] -> [ep] 368
+[e][w] -> [ew] 369
+[h][is ] -> [his ] 370
+[l][and] -> [land] 371
+[u][n] -> [un] 372
+[er][n] -> [ern] 373
+[, ][the ] -> [, the ] 374
+[for][m] -> [form] 375
+[urch][as] -> [urchas] 376
+[Brit][is] -> [Britis] 377
+[ ][C] -> [ C] 378
+[T][or] -> [Tor] 379
+[e][m] -> [em] 380
+[i][on ] -> [ion ] 381
+[k][e ] -> [ke ] 382
+[n][o] -> [no] 383
+[s][e] -> [se] 384
+[s][, ] -> [s, ] 385
+[s][ur] -> [sur] 386
+[in][t] -> [int] 387
+[for][ the ] -> [for the ] 388
+[Britis][h ] -> [British ] 389
+[Tor][on] -> [Toron] 390
+[ ][p] -> [ p] 391
+[a][d ] -> [ad ] 392
+[b][y ] -> [by ] 393
+[e][x] -> [ex] 394
+[f][ro] -> [fro] 395
+[i][d] -> [id] 396
+[o][c] -> [oc] 397
+[o][m] -> [om] 398
+[o][v] -> [ov] 399
+[e ][of ] -> [e of ] 400
+[ed ][in ] -> [ed in ] 401
+[. ][H] -> [. H] 402
+[Mississaug][as ] -> [Mississaugas ] 403
+[fro][m] -> [from] 404
+['][s ] -> ['s ] 405
+[0][0] -> [00] 406
+[W][h] -> [Wh] 407
+[i][v] -> [iv] 408
+[o][g] -> [og] 409
+[o][k] -> [ok] 410
+[o][p] -> [op] 411
+[s][h] -> [sh] 412
+[s][t ] -> [st ] 413
+[s][bor] -> [sbor] 414
+[t][s ] -> [ts ] 415
+[y][, ] -> [y, ] 416
+[in][ the ] -> [in the ] 417
+[al][ ] -> [al ] 418
+[ou][nt] -> [ount] 419
+[In][di] -> [Indi] 420
+[\u000a][\u000a] -> [\u000a\u000a] 421
+[ ][s] -> [ s] 422
+[)][ ] -> [) ] 423
+[B][rown] -> [Brown] 424
+[K][el] -> [Kel] 425
+[b][e] -> [be] 426
+[d][e] -> [de] 427
+[d][u] -> [du] 428
+[e][\u000a] -> [e\u000a] 429
+[e][. ] -> [e. ] 430
+[i][ch] -> [ich] 431
+[k][i] -> [ki] 432
+[m][ent] -> [ment] 433
+[o][h] -> [oh] 434
+[r][ic] -> [ric] 435
+[t][r] -> [tr] 436
+[w][a] -> [wa] 437
+[w][i] -> [wi] 438
+[in][e] -> [ine] 439
+[an][g] -> [ang] 440
+[or][k] -> [ork] 441
+[, ][and ] -> [, and ] 442
+[ar][i] -> [ari] 443
+[il][l] -> [ill] 444
+[chool][ ] -> [chool ] 445
+[Toron][to ] -> [Toronto ] 446
+[Indi][an ] -> [Indian ] 447
+[Brown][sbor] -> [Brownsbor] 448
+[Kel][le] -> [Kelle] 449
+[ ][T] -> [ T] 450
+[(][G] -> [(G] 451
+[1][8] -> [18] 452
+[1][9] -> [19] 453
+[P][ol] -> [Pol] 454
+[Q][u] -> [Qu] 455
+[a][ke ] -> [ake ] 456
+[g][s ] -> [gs ] 457
+[h][im] -> [him] 458
+[i][t ] -> [it ] 459
+[m][e] -> [me] 460
+[n][ ] -> [n ] 461
+[n][d] -> [nd] 462
+[n][or] -> [nor] 463
+[o][w] -> [ow] 464
+[p][ar] -> [par] 465
+[u][m] -> [um] 466
+[v][e] -> [ve] 467
+[y][ the ] -> [y the ] 468
+[an][n] -> [ann] 469
+[er][e ] -> [ere ] 470
+[er][ the ] -> [er the ] 471
+[ar][e] -> [are] 472
+[it][i] -> [iti] 473
+[it][y of ] -> [ity of ] 474
+[at][ion] -> [ation] 475
+[for][ ] -> [for ] 476
+[es][t ] -> [est ] 477
+[et][t] -> [ett] 478
+[Tinirau][ ] -> [Tinirau ] 479
+[Ka][e ] -> [Kae ] 480
+[land][s ] -> [lands ] 481
+[form][er ] -> [former ] 482
+[urchas][e ] -> [urchase ] 483
+[sur][ve] -> [surve] 484
+[du][c] -> [duc] 485
+[wi][th ] -> [with ] 486
+[Pol][ar] -> [Polar] 487
+[)][\u000a] -> [)\u000a] 488
+[)][.\u000a] -> [).\u000a] 489
+[0][ ] -> [0 ] 490
+[<][|] -> [<|] 491
+[>][\u000a\u000a] -> [>\u000a\u000a] 492
+[B][a] -> [Ba] 493
+[C][h] -> [Ch] 494
+[D][or] -> [Dor] 495
+[H][ig] -> [Hig] 496
+[N][ew] -> [New] 497
+[Y][ork] -> [York] 498
+[c][l] -> [cl] 499
+[d][oc] -> [doc] 500
+[e][, ] -> [e, ] 501
+[h][ad ] -> [had ] 502
+[l][e ] -> [le ] 503
+[m][ar] -> [mar] 504
+[m][ad] -> [mad] 505
+[m][ent ] -> [ment ] 506
+[o][t] -> [ot] 507
+[o][y] -> [oy] 508
+[o][ur] -> [our] 509
+[p][ro] -> [pro] 510
+[s][ist] -> [sist] 511
+[s][ett] -> [sett] 512
+[t][ed ] -> [ted ] 513
+[u][i] -> [ui] 514
+[u][l] -> [ul] 515
+[u][s] -> [us] 516
+[u][t ] -> [ut ] 517
+[|][>\u000a\u000a] -> [|>\u000a\u000a] 518
+[e ][is ] -> [e is ] 519
+[in][to ] -> [into ] 520
+[in][st] -> [inst] 521
+[an][ad] -> [anad] 522
+[or][e ] -> [ore ] 523
+[er][ed ] -> [ered ] 524
+[t ][of ] -> [t of ] 525
+[of][doc] -> [ofdoc] 526
+[is][h] -> [ish] 527
+[y ][Polar] -> [y Polar] 528
+[it][ut] -> [itut] 529
+[ur][e ] -> [ure ] 530
+[ch][est] -> [chest] 531
+[. ][A] -> [. A] 532
+[re][c] -> [rec] 533
+[re][em] -> [reem] 534
+[ing][, ] -> [ing, ] 535
+[ing][ the ] -> [ing the ] 536
+[a ][p] -> [a p] 537
+[at][ion ] -> [ation ] 538
+[ou][s] -> [ous] 539
+[le][ment] -> [lement] 540
+[end][ofdoc] -> [endofdoc] 541
+[ist][ric] -> [istric] 542
+[ag][reem] -> [agreem] 543
+[178][7] -> [1787] 544
+[, the ][Mississaugas ] -> [, the Mississaugas ] 545
+[no][t ] -> [not ] 546
+[ov][ern] -> [overn] 547
+[from][ ] -> [from ] 548
+[Wh][en ] -> [When ] 549
+[ich][ ] -> [ich ] 550
+[Brownsbor][o ] -> [Brownsboro ] 551
+[Kelle][y Polar] -> [Kelley Polar] 552
+[19][6] -> [196] 553
+[him][ ] -> [him ] 554
+[<|][endofdoc] -> [<|endofdoc] 555
+[Dor][chest] -> [Dorchest] 556
+[mad][e ] -> [made ] 557
+[agreem][ent ] -> [agreement ] 558
+[<|endofdoc][|>\u000a\u000a] -> [<|endofdoc|>\u000a\u000a] 559
+[\u000a][former ] -> [\u000aformer ] 560
+[ ][f] -> [ f] 561
+[ ][as ] -> [ as ] 562
+[0][5] -> [05] 563
+[0][).\u000a] -> [0).\u000a] 564
+[2][0] -> [20] 565
+[C][ity of ] -> [City of ] 566
+[C][anad] -> [Canad] 567
+[G][overn] -> [Govern] 568
+[L][oy] -> [Loy] 569
+[a][w] -> [aw] 570
+[a][ine] -> [aine] 571
+[b][l] -> [bl] 572
+[b][o] -> [bo] 573
+[b][er ] -> [ber ] 574
+[b][ut ] -> [but ] 575
+[d][ing ] -> [ding ] 576
+[d][istric] -> [distric] 577
+[e][f] -> [ef] 578
+[f][t] -> [ft] 579
+[f][ir] -> [fir] 580
+[h][ur] -> [hur] 581
+[h][er ] -> [her ] 582
+[i][z] -> [iz] 583
+[l][y ] -> [ly ] 584
+[m][o] -> [mo] 585
+[p][ ] -> [p ] 586
+[p][p] -> [pp] 587
+[p][or] -> [por] 588
+[p][er] -> [per] 589
+[p][re] -> [pre] 590
+[r][ad] -> [rad] 591
+[s][ou] -> [sou] 592
+[t][e] -> [te] 593
+[t][ion] -> [tion] 594
+[w][e] -> [we] 595
+[w][s ] -> [ws ] 596
+[�][�] -> [��] 597
+[�][��] -> [–] 598
+[e ][of the ] -> [e of the ] 599
+[e ][for ] -> [e for ] 600
+[s ][of ] -> [s of ] 601
+[th][e] -> [the] 602
+[th][er ] -> [ther ] 603
+[or][ ] -> [or ] 604
+[er][s] -> [ers] 605
+[, ][but ] -> [, but ] 606
+[is][t ] -> [ist ] 607
+[ar][r] -> [arr] 608
+[ed ][to ] -> [ed to ] 609
+[ed ][by ] -> [ed by ] 610
+[of ][New] -> [of New] 611
+[ur][i] -> [uri] 612
+[al][ist] -> [alist] 613
+[. ][The ] -> [. The ] 614
+[. ][When ] -> [. When ] 615
+[re][e] -> [ree] 616
+[re][di] -> [redi] 617
+[as][ed in ] -> [ased in ] 618
+[ou][nd] -> [ound] 619
+[In][d] -> [Ind] 620
+[.\u000a][H] -> [.\u000aH] 621
+[wh][al] -> [whal] 622
+[ent][ure ] -> [enture ] 623
+[aug][h] -> [augh] 624
+[et][we] -> [etwe] 625
+[ig][gs ] -> [iggs ] 626
+[at ][the ] -> [at the ] 627
+[, wh][o ] -> [, who ] 628
+[In ][178] -> [In 178] 629
+[con][duc] -> [conduc] 630
+[un][d] -> [und] 631
+[ C][redi] -> [ Credi] 632
+[from][ the ] -> [from the ] 633
+[ount][aine] -> [ountaine] 634
+[(G][rad] -> [(Grad] 635
+[18][05] -> [1805] 636
+[Ba][y of ] -> [Bay of ] 637
+[Dorchest][er ] -> [Dorchester ] 638
+[Loy][alist] -> [Loyalist] 639
+[hur][u] -> [huru] 640
+[of New][ Credi] -> [of New Credi] 641
+[ountaine][er] -> [ountaineer] 642
+[(Grad][es ] -> [(Grades ] 643
+[of New Credi][t ] -> [of New Credit ] 644
+[\u000a][<|endofdoc|>\u000a\u000a] -> [\u000a<|endofdoc|>\u000a\u000a] 645
+[ ][H] -> [ H] 646
+[ ][N] -> [ N] 647
+[ ][in] -> [ in] 648
+["][ ] -> [" ] 649
+["][C] -> ["C] 650
+[1][0] -> [10] 651
+[1][2] -> [12] 652
+[2][00] -> [200] 653
+[4][5] -> [45] 654
+[6][:] -> [6:] 655
+[A][m] -> [Am] 656
+[B][l] -> [Bl] 657
+[B][iggs ] -> [Biggs ] 658
+[C][rown] -> [Crown] 659
+[E][to] -> [Eto] 660
+[E][lement] -> [Element] 661
+[G][ul] -> [Gul] 662
+[I][s] -> [Is] 663
+[J][oh] -> [Joh] 664
+[L][ake ] -> [Lake ] 665
+[M][�] -> [M�] 666
+[N][i] -> [Ni] 667
+[N][or] -> [Nor] 668
+[O][nt] -> [Ont] 669
+[P][ro] -> [Pro] 670
+[R][e] -> [Re] 671
+[S][t] -> [St] 672
+[S][he ] -> [She ] 673
+[S][chool] -> [School] 674
+[S][chool ] -> [School ] 675
+[T][re] -> [Tre] 676
+[T][ut] -> [Tut] 677
+[T][ex] -> [Tex] 678
+[U][S] -> [US] 679
+[a][v] -> [av] 680
+[a][y] -> [ay] 681
+[a][in ] -> [ain ] 682
+[a][ft] -> [aft] 683
+[a][uri] -> [auri] 684
+[b][ic] -> [bic] 685
+[b][etwe] -> [betwe] 686
+[c][an] -> [can] 687
+[c][or] -> [cor] 688
+[d][on] -> [don] 689
+[d][is] -> [dis] 690
+[e][d] -> [ed] 691
+[e][ar] -> [ear] 692
+[f][l] -> [fl] 693
+[g][ ] -> [g ] 694
+[h][o] -> [ho] 695
+[h][as ] -> [has ] 696
+[h][om] -> [hom] 697
+[i][p] -> [ip] 698
+[i][es] -> [ies] 699
+[i][ef] -> [ief] 700
+[j][e] -> [je] 701
+[k][ed ] -> [ked ] 702
+[k][en ] -> [ken ] 703
+[k][no] -> [kno] 704
+[k][ill] -> [kill] 705
+[l][ac] -> [lac] 706
+[m][ore ] -> [more ] 707
+[n][ew] -> [new] 708
+[n][iz] -> [niz] 709
+[o][wn] -> [own] 710
+[p][urchase ] -> [purchase ] 711
+[r][at] -> [rat] 712
+[s][p] -> [sp] 713
+[s][u] -> [su] 714
+[s][er] -> [ser] 715
+[s][ol] -> [sol] 716
+[s][o ] -> [so ] 717
+[s][ki] -> [ski] 718
+[s][chool ] -> [school ] 719
+[t][er] -> [ter] 720
+[v][is] -> [vis] 721
+[v][ari] -> [vari] 722
+[w][or] -> [wor] 723
+[w][at] -> [wat] 724
+[w][est] -> [west] 725
+[w][est ] -> [west ] 726
+[x][im] -> [xim] 727
+[y][.\u000a] -> [y.\u000a] 728
+[s ][and ] -> [s and ] 729
+[s ][of the ] -> [s of the ] 730
+[th][is ] -> [this ] 731
+[in][auri] -> [inauri] 732
+[er][, ] -> [er, ] 733
+[er][ic] -> [eric] 734
+[, ][in] -> [, in] 735
+[en][ the ] -> [en the ] 736
+[ar][t] -> [art] 737
+[ed ][the ] -> [ed the ] 738
+[y ][(] -> [y (] 739
+[and ][M] -> [and M] 740
+[it][s ] -> [its ] 741
+[it][ken ] -> [itken ] 742
+[as ][the ] -> [as the ] 743
+[al][e of ] -> [ale of ] 744
+[al][so ] -> [also ] 745
+[ch][ang] -> [chang] 746
+[ro][ws ] -> [rows ] 747
+[re][le] -> [rele] 748
+[re][vis] -> [revis] 749
+[au][x] -> [aux] 750
+[is ][a ] -> [is a ] 751
+[at][el] -> [atel] 752
+[as][s] -> [ass] 753
+[as][t ] -> [ast ] 754
+[In][ter] -> [Inter] 755
+[was ][made ] -> [was made ] 756
+[di][at] -> [diat] 757
+[and][l] -> [andl] 758
+[end][ent ] -> [endent ] 759
+[am][ed ] -> [amed ] 760
+[ag][ar] -> [agar] 761
+[, wh][ere ] -> [, where ] 762
+[, wh][ich ] -> [, which ] 763
+[all][y ] -> [ally ] 764
+[ap][pro] -> [appro] 765
+[Toron][to] -> [Toronto] 766
+[ex][chang] -> [exchang] 767
+[. H][is ] -> [. His ] 768
+[og][niz] -> [ogniz] 769
+[be][c] -> [bec] 770
+[e. ][In ] -> [e. In ] 771
+[wa][y ] -> [way ] 772
+[ill][i] -> [illi] 773
+[Qu][int] -> [Quint] 774
+[me][diat] -> [mediat] 775
+[surve][y] -> [survey] 776
+[)\u000a][Brownsboro ] -> [)\u000aBrownsboro ] 777
+[Ch][andl] -> [Chandl] 778
+[Hig][h ] -> [High ] 779
+[ment ][of ] -> [ment of ] 780
+[our][s] -> [ours] 781
+[inst][itut] -> [institut] 782
+[rec][ogniz] -> [recogniz] 783
+[196][6:] -> [1966:] 784
+[bo][ok] -> [book] 785
+[distric][t ] -> [district ] 786
+[mo][st ] -> [most ] 787
+[pre][s] -> [pres] 788
+[ree][k] -> [reek] 789
+[Bay of ][Quint] -> [Bay of Quint] 790
+[Loyalist][s ] -> [Loyalists ] 791
+[45][0).\u000a] -> [450).\u000a] 792
+[Am][eric] -> [Americ] 793
+[Biggs ][1966:] -> [Biggs 1966:] 794
+[Eto][bic] -> [Etobic] 795
+[Element][ar] -> [Elementar] 796
+[Gul][mar] -> [Gulmar] 797
+[Lake ][Ont] -> [Lake Ont] 798
+[M�][�] -> [Mā] 799
+[Ni][agar] -> [Niagar] 800
+[Nor][th ] -> [North ] 801
+[wor][l] -> [worl] 802
+[xim][atel] -> [ximatel] 803
+[Inter][mediat] -> [Intermediat] 804
+[appro][ximatel] -> [approximatel] 805
+[recogniz][ed ] -> [recognized ] 806
+[Biggs 1966:][450).\u000a] -> [Biggs 1966:450).\u000a] 807
+[Lake Ont][ari] -> [Lake Ontari] 808
+[approximatel][y ] -> [approximately ] 809
+[\u000a][C] -> [\u000aC] 810
+[\u000a][F] -> [\u000aF] 811
+[\u000a][The ] -> [\u000aThe ] 812
+[ ][g] -> [ g] 813
+[ ][m] -> [ m] 814
+[ ][is ] -> [ is ] 815
+[ ][to ] -> [ to ] 816
+[ ][in the ] -> [ in the ] 817
+[ ][18] -> [ 18] 818
+["][ and ] -> [" and ] 819
+[&][M] -> [&M] 820
+[)][. ] -> [). ] 821
+[,][00] -> [,00] 822
+[1][:] -> [1:] 823
+[2][4] -> [24] 824
+[3][, ] -> [3, ] 825
+[9][1:] -> [91:] 826
+[A][sh] -> [Ash] 827
+[B][r] -> [Br] 828
+[B][le] -> [Ble] 829
+[C][reek] -> [Creek] 830
+[D][is] -> [Dis] 831
+[D][ep] -> [Dep] 832
+[G][re] -> [Gre] 833
+[H][ann] -> [Hann] 834
+[I][I] -> [II] 835
+[J][e] -> [Je] 836
+[J][un] -> [Jun] 837
+[L][on] -> [Lon] 838
+[M][i] -> [Mi] 839
+[M][ar] -> [Mar] 840
+[M][oh] -> [Moh] 841
+[M][ot] -> [Mot] 842
+[P][urchas] -> [Purchas] 843
+[P][op] -> [Pop] 844
+[P][urchase ] -> [Purchase ] 845
+[R][iv] -> [Riv] 846
+[R][ous] -> [Rous] 847
+[S][h] -> [Sh] 848
+[S][ki] -> [Ski] 849
+[S][&M] -> [S&M] 850
+[T][�] -> [T�] 851
+[U][nd] -> [Und] 852
+[U][pp] -> [Upp] 853
+[W][est ] -> [West ] 854
+[W][illi] -> [Willi] 855
+[a][k] -> [ak] 856
+[a][in] -> [ain] 857
+[a][. ] -> [a. ] 858
+[a][ir] -> [air] 859
+[a][bor] -> [abor] 860
+[a][, in] -> [a, in] 861
+[b][ased in ] -> [based in ] 862
+[b][ound] -> [bound] 863
+[c][t ] -> [ct ] 864
+[c][ur] -> [cur] 865
+[c][ol] -> [col] 866
+[c][es ] -> [ces ] 867
+[c][rown] -> [crown] 868
+[c][all] -> [call] 869
+[c][ap] -> [cap] 870
+[c][tion] -> [ction] 871
+[c][ours] -> [cours] 872
+[d][an] -> [dan] 873
+[d][er ] -> [der ] 874
+[e][-] -> [e-] 875
+[e][th] -> [eth] 876
+[e][t ] -> [et ] 877
+[e][, who ] -> [e, who ] 878
+[e][bec] -> [ebec] 879
+[f][i] -> [fi] 880
+[f][r] -> [fr] 881
+[f][ish] -> [fish] 882
+[g][g] -> [gg] 883
+[g][o] -> [go] 884
+[g][u] -> [gu] 885
+[g][an ] -> [gan ] 886
+[g][ear] -> [gear] 887
+[h][i] -> [hi] 888
+[h][ou] -> [hou] 889
+[h][am] -> [ham] 890
+[h][ous] -> [hous] 891
+[i][re] -> [ire] 892
+[i][ol] -> [iol] 893
+[i][wa] -> [iwa] 894
+[i][or ] -> [ior ] 895
+[k][s ] -> [ks ] 896
+[l][ing ] -> [ling ] 897
+[l][im] -> [lim] 898
+[l][iv] -> [liv] 899
+[l][augh] -> [laugh] 900
+[m][ir] -> [mir] 901
+[m][id] -> [mid] 902
+[m][us] -> [mus] 903
+[m][ountaineer] -> [mountaineer] 904
+[n][, ] -> [n, ] 905
+[n][um] -> [num] 906
+[n][amed ] -> [named ] 907
+[o][-] -> [o-] 908
+[o][. ] -> [o. ] 909
+[o][ke ] -> [oke ] 910
+[o][ad ] -> [oad ] 911
+[o][ther ] -> [other ] 912
+[p][ut] -> [put] 913
+[p][ool] -> [pool] 914
+[r][or] -> [ror] 915
+[r][ent] -> [rent] 916
+[r][end] -> [rend] 917
+[r][ig] -> [rig] 918
+[r][ap] -> [rap] 919
+[s][\u000a] -> [s\u000a] 920
+[s][chool] -> [school] 921
+[s][ale of ] -> [sale of ] 922
+[t][en ] -> [ten ] 923
+[t][im] -> [tim] 924
+[t][ri] -> [tri] 925
+[t][ern] -> [tern] 926
+[t][ation] -> [tation] 927
+[u][s ] -> [us ] 928
+[u][bl] -> [ubl] 929
+[u][ding ] -> [uding ] 930
+[u][p ] -> [up ] 931
+[v][ed ] -> [ved ] 932
+[v][id] -> [vid] 933
+[v][iol] -> [viol] 934
+[w][rit] -> [writ] 935
+[w][om] -> [wom] 936
+[w][ork] -> [work] 937
+[w][ere ] -> [were ] 938
+[�][huru] -> [�huru] 939
+[e ][to ] -> [e to ] 940
+[e ][in ] -> [e in ] 941
+[e ][for the ] -> [e for the ] 942
+[s ][the ] -> [s the ] 943
+[s ][Kae ] -> [s Kae ] 944
+[s ][him ] -> [s him ] 945
+[s ][(Grades ] -> [s (Grades ] 946
+[th][or] -> [thor] 947
+[th][ the ] -> [th the ] 948
+[th][en ] -> [then ] 949
+[th][at ] -> [that ] 950
+[in][d ] -> [ind ] 951
+[an][\u000a] -> [an\u000a] 952
+[an][t] -> [ant] 953
+[an][, ] -> [an, ] 954
+[the ][c] -> [the c] 955
+[the ][Mississaugas ] -> [the Mississaugas ] 956
+[or][i] -> [ori] 957
+[or][y] -> [ory] 958
+[or][ok] -> [orok] 959
+[er][l] -> [erl] 960
+[, ][L] -> [, L] 961
+[, ][dis] -> [, dis] 962
+[, ][approximately ] -> [, approximately ] 963
+[on][ the ] -> [on the ] 964
+[on][gs ] -> [ongs ] 965
+[on][ly ] -> [only ] 966
+[on][e of the ] -> [one of the ] 967
+[on][g ] -> [ong ] 968
+[of][:] -> [of:] 969
+[en][c] -> [enc] 970
+[en][s, ] -> [ens, ] 971
+[ar][d] -> [ard] 972
+[ar][ri] -> [arri] 973
+[ar][t of ] -> [art of ] 974
+[ed ][with ] -> [ed with ] 975
+[y ][of the ] -> [y of the ] 976
+[and ][p] -> [and p] 977
+[and ][its ] -> [and its ] 978
+[of ][E] -> [of E] 979
+[of ][land ] -> [of land ] 980
+[as ][a ] -> [as a ] 981
+[ch][o] -> [cho] 982
+[. ][T] -> [. T] 983
+[. ][In 178] -> [. In 178] 984
+[ro][as] -> [roas] 985
+[re][a] -> [rea] 986
+[a ][s] -> [a s] 987
+[a ][Hann] -> [a Hann] 988
+[er ][Canad] -> [er Canad] 989
+[au][t] -> [aut] 990
+[au][thor] -> [author] 991
+[is ][in ] -> [is in ] 992
+[at][t] -> [att] 993
+[to ][sett] -> [to sett] 994
+[as][ed ] -> [ased ] 995
+[ou][s ] -> [ous ] 996
+[st][ric] -> [stric] 997
+[st][itut] -> [stitut] 998
+[In][stitut] -> [Institut] 999

@@ -1,0 +1,23 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Corpus splits (the noisy domains use the medium-noise version of the NL and code splits, with the same documents).}
+\label{tab:dataset-splits}
+\begin{tabular}{lllrr}
+\toprule
+Corpus & Split & File & Documents & Characters \\
+\midrule
+NL & train & \texttt{nl\_train.txt} & \num{195061} & \num{782172976} \\
+ & val & \texttt{nl\_val.txt} & \num{24382} & \num{99861005} \\
+ & test & \texttt{nl\_test.txt} & \num{24384} & \num{96186825} \\
+\midrule
+Code & train & \texttt{code\_train.txt} & \num{110036} & \num{840645056} \\
+ & val & \texttt{code\_val.txt} & \num{13754} & \num{106643811} \\
+ & test & \texttt{code\_test.txt} & \num{13755} & \num{103791519} \\
+\midrule
+Mixed 60/40 & train & \texttt{mixed\_60\_40\_train.txt} & \num{263052} & \num{1303629478} \\
+ & val & \texttt{mixed\_60\_40\_val.txt} & \num{33457} & \num{166437318} \\
+ & test & \texttt{mixed\_60\_40\_test.txt} & \num{32719} & \num{160312580} \\
+\bottomrule
+\end{tabular}
+\end{table}

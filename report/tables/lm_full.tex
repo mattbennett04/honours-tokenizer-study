@@ -1,0 +1,84 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Language model test results, NL. CE: cross-entropy (nats/token); PPL: perplexity; BPC: bits per character; BPC$^{*}$: BPC excluding [UNK] targets; BPB: bits per byte; Top-1/Top-5: next-token accuracy (\%); [UNK]: \% of test tokens.}
+\label{tab:lm-full-nl}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Tokenizer & CE & PPL & BPC & BPC$^{*}$ & BPB & Top-1 & Top-5 & Tok/char & [UNK] \\
+\midrule
+Byte-level BPE & 5.777 & 322.9 & 2.345 & 2.345 & 2.337 & 23.7 & 42.0 & 0.281 & 0.00 \\
+WordPiece & 6.165 & 475.9 & 2.302 & 2.302 & 2.294 & 23.3 & 40.8 & 0.259 & 0.02 \\
+Unigram & 6.225 & 505.4 & 2.370 & 2.369 & 2.361 & 22.0 & 39.0 & 0.264 & 0.11 \\
+Word-level & 6.253 & 519.8 & 1.757 & 2.107 & 1.750 & 23.3 & 45.4 & 0.195 & 15.55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Language model test results, Code. CE: cross-entropy (nats/token); PPL: perplexity; BPC: bits per character; BPC$^{*}$: BPC excluding [UNK] targets; BPB: bits per byte; Top-1/Top-5: next-token accuracy (\%); [UNK]: \% of test tokens.}
+\label{tab:lm-full-code}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Tokenizer & CE & PPL & BPC & BPC$^{*}$ & BPB & Top-1 & Top-5 & Tok/char & [UNK] \\
+\midrule
+Byte-level BPE & 6.443 & 628.2 & 2.749 & 2.749 & 2.740 & 28.3 & 45.0 & 0.296 & 0.00 \\
+WordPiece & 5.853 & 348.2 & 2.476 & 2.474 & 2.467 & 35.6 & 53.4 & 0.293 & 0.10 \\
+Unigram & 6.568 & 711.7 & 2.612 & 2.610 & 2.603 & 27.1 & 45.3 & 0.276 & 0.16 \\
+Word-level & 5.034 & 153.6 & 1.366 & 1.807 & 1.361 & 40.3 & 62.3 & 0.188 & 15.06 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Language model test results, Noisy NL. CE: cross-entropy (nats/token); PPL: perplexity; BPC: bits per character; BPC$^{*}$: BPC excluding [UNK] targets; BPB: bits per byte; Top-1/Top-5: next-token accuracy (\%); [UNK]: \% of test tokens.}
+\label{tab:lm-full-noisy_nl}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Tokenizer & CE & PPL & BPC & BPC$^{*}$ & BPB & Top-1 & Top-5 & Tok/char & [UNK] \\
+\midrule
+Byte-level BPE & 5.878 & 357.1 & 2.433 & 2.433 & 2.424 & 22.8 & 40.5 & 0.287 & 0.00 \\
+WordPiece & 6.282 & 535.0 & 2.375 & 2.375 & 2.367 & 22.0 & 39.0 & 0.262 & 0.02 \\
+Unigram & 6.354 & 574.6 & 2.471 & 2.470 & 2.462 & 20.9 & 37.2 & 0.270 & 0.10 \\
+Word-level & 6.270 & 528.5 & 1.761 & 2.145 & 1.755 & 23.2 & 45.6 & 0.195 & 16.86 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Language model test results, Noisy code. CE: cross-entropy (nats/token); PPL: perplexity; BPC: bits per character; BPC$^{*}$: BPC excluding [UNK] targets; BPB: bits per byte; Top-1/Top-5: next-token accuracy (\%); [UNK]: \% of test tokens.}
+\label{tab:lm-full-noisy_code}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Tokenizer & CE & PPL & BPC & BPC$^{*}$ & BPB & Top-1 & Top-5 & Tok/char & [UNK] \\
+\midrule
+Byte-level BPE & 6.399 & 601.5 & 2.770 & 2.770 & 2.761 & 28.1 & 44.9 & 0.300 & 0.00 \\
+WordPiece & 5.825 & 338.7 & 2.479 & 2.477 & 2.471 & 35.5 & 53.6 & 0.295 & 0.09 \\
+Unigram & 6.523 & 680.4 & 2.619 & 2.617 & 2.610 & 27.3 & 45.9 & 0.278 & 0.19 \\
+Word-level & 5.041 & 154.6 & 1.374 & 1.813 & 1.369 & 40.0 & 62.5 & 0.189 & 15.17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Language model test results, Mixed. CE: cross-entropy (nats/token); PPL: perplexity; BPC: bits per character; BPC$^{*}$: BPC excluding [UNK] targets; BPB: bits per byte; Top-1/Top-5: next-token accuracy (\%); [UNK]: \% of test tokens.}
+\label{tab:lm-full-mixed}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Tokenizer & CE & PPL & BPC & BPC$^{*}$ & BPB & Top-1 & Top-5 & Tok/char & [UNK] \\
+\midrule
+Byte-level BPE & 6.446 & 630.2 & 2.824 & 2.824 & 2.817 & 23.6 & 40.4 & 0.304 & 0.00 \\
+WordPiece & 6.350 & 572.7 & 2.673 & 2.673 & 2.667 & 28.0 & 45.7 & 0.292 & 0.02 \\
+Unigram & 6.815 & 911.8 & 2.802 & 2.802 & 2.795 & 21.9 & 39.4 & 0.285 & 0.05 \\
+Word-level & 5.977 & 394.3 & 1.636 & 2.176 & 1.632 & 31.7 & 53.9 & 0.190 & 18.04 \\
+\bottomrule
+\end{tabular}
+\end{table}

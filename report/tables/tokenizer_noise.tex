@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Tokenizer segmentation under medium noise: \% of documents whose token sequence changed, mean normalised token edit distance on changed documents, and mean absolute change in token count.}
+\label{tab:tok-noise}
+\begin{tabular}{llrrrr}
+\toprule
+Pair & Tokenizer & Docs & Resegmented (\%) & Token edit rate & Token count change \\
+\midrule
+NL & Byte-level BPE & 500 & 90.2 & 0.0389 & 3.99 \\
+ & WordPiece & 500 & 84.8 & 0.0314 & 2.54 \\
+ & Unigram & 500 & 90.2 & 0.0455 & 4.78 \\
+ & Word-level & 500 & 83.4 & 0.0184 & 0.09 \\
+\midrule
+Code & Byte-level BPE & 500 & 87.8 & 0.0803 & 5.09 \\
+ & WordPiece & 500 & 86.4 & 0.0652 & 3.90 \\
+ & Unigram & 500 & 87.6 & 0.0736 & 4.50 \\
+ & Word-level & 500 & 81.2 & 0.0562 & 1.48 \\
+\bottomrule
+\end{tabular}
+\end{table}

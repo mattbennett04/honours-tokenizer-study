@@ -1,0 +1,416 @@
+{
+  "timestamp": "2026-10-21T10:59:23.274828+00:00",
+  "args": {
+    "domain": [
+      "nl",
+      "code",
+      "noisy_nl",
+      "noisy_code",
+      "mixed"
+    ],
+    "corpus_dir": "corpus",
+    "tokenizer_dir": "trained_tokenizers",
+    "output_dir": "language_model",
+    "max_chars": 2000000,
+    "max_docs": 500,
+    "repeats": 3,
+    "no_references": false
+  },
+  "results": {
+    "nl": {
+      "merges": 7744,
+      "vocab_size": 8000,
+      "dfa": {
+        "states": 2706,
+        "transitions": 21016406,
+        "build_seconds": 50.124,
+        "build_peak_mb": 2181.87,
+        "retained_mb": 762.59
+      },
+      "transducer": {
+        "setup_seconds": 0.04,
+        "setup_peak_mb": 4.63,
+        "setup_kept_mb": 4.46,
+        "states": 79809,
+        "transitions": 108373,
+        "emitting_transitions": 39059,
+        "emitting_density": 0.360413,
+        "first_pass_seconds": 2.22,
+        "first_pass_peak_mb": 78.83,
+        "first_pass_kept_mb": 74.35
+      },
+      "equivalence": {
+        "docs": 490,
+        "chunks": 404629,
+        "pct_chunks_identical": 100.0,
+        "pct_docs_identical": 100.0,
+        "bpe_tokens": 563732,
+        "transducer_tokens": 563732,
+        "token_count_ratio": 1.0,
+        "lossless": true,
+        "array_matches_dict": true,
+        "tiktoken_pct_docs_identical_to_bpe": 100.0
+      },
+      "speed": {
+        "text_mb": 1.914,
+        "repeats": 3,
+        "regex_split_seconds": 0.126,
+        "byte_level_bpe": {
+          "seconds": 2.931,
+          "mb_per_s": 0.6531,
+          "encode_only_mb_per_s": 0.6823
+        },
+        "transducer_dict": {
+          "seconds": 0.54,
+          "mb_per_s": 3.5448,
+          "encode_only_mb_per_s": 4.6182
+        },
+        "transducer_array": {
+          "seconds": 0.419,
+          "mb_per_s": 4.5702,
+          "encode_only_mb_per_s": 6.526
+        },
+        "tiktoken_same_merges": {
+          "seconds": 0.157,
+          "mb_per_s": 12.2203
+        },
+        "wordpiece": {
+          "seconds": 0.868,
+          "mb_per_s": 2.2061
+        },
+        "unigram": {
+          "seconds": 0.183,
+          "mb_per_s": 10.4421
+        },
+        "word_level": {
+          "seconds": 0.458,
+          "mb_per_s": 4.1813
+        },
+        "transducer_first_pass": {
+          "seconds": 2.346,
+          "mb_per_s": 0.816,
+          "encode_only_mb_per_s": 0.8621
+        },
+        "speedup_first_pass_vs_bpe": 1.26,
+        "speedup_dict_vs_bpe": 6.77,
+        "speedup_array_vs_bpe": 9.56
+      }
+    },
+    "code": {
+      "merges": 7744,
+      "vocab_size": 8000,
+      "dfa": {
+        "states": 2690,
+        "transitions": 20629661,
+        "build_seconds": 45.941,
+        "build_peak_mb": 2105.85,
+        "retained_mb": 754.53
+      },
+      "transducer": {
+        "setup_seconds": 0.033,
+        "setup_peak_mb": 5.08,
+        "setup_kept_mb": 4.89,
+        "states": 77321,
+        "transitions": 97683,
+        "emitting_transitions": 29507,
+        "emitting_density": 0.302069,
+        "first_pass_seconds": 1.832,
+        "first_pass_peak_mb": 77.99,
+        "first_pass_kept_mb": 72.96
+      },
+      "equivalence": {
+        "docs": 264,
+        "chunks": 428726,
+        "pct_chunks_identical": 100.0,
+        "pct_docs_identical": 100.0,
+        "bpe_tokens": 637298,
+        "transducer_tokens": 637298,
+        "token_count_ratio": 1.0,
+        "lossless": true,
+        "array_matches_dict": true,
+        "tiktoken_pct_docs_identical_to_bpe": 100.0
+      },
+      "speed": {
+        "text_mb": 1.931,
+        "repeats": 3,
+        "regex_split_seconds": 0.137,
+        "byte_level_bpe": {
+          "seconds": 2.887,
+          "mb_per_s": 0.669,
+          "encode_only_mb_per_s": 0.7024
+        },
+        "transducer_dict": {
+          "seconds": 0.451,
+          "mb_per_s": 4.2777,
+          "encode_only_mb_per_s": 6.1486
+        },
+        "transducer_array": {
+          "seconds": 0.391,
+          "mb_per_s": 4.9454,
+          "encode_only_mb_per_s": 7.6294
+        },
+        "tiktoken_same_merges": {
+          "seconds": 0.176,
+          "mb_per_s": 10.9664
+        },
+        "wordpiece": {
+          "seconds": 0.761,
+          "mb_per_s": 2.5367
+        },
+        "unigram": {
+          "seconds": 0.158,
+          "mb_per_s": 12.2359
+        },
+        "word_level": {
+          "seconds": 0.382,
+          "mb_per_s": 5.0496
+        },
+        "transducer_first_pass": {
+          "seconds": 1.969,
+          "mb_per_s": 0.9809,
+          "encode_only_mb_per_s": 1.0545
+        },
+        "speedup_first_pass_vs_bpe": 1.5,
+        "speedup_dict_vs_bpe": 8.75,
+        "speedup_array_vs_bpe": 10.86
+      }
+    },
+    "noisy_nl": {
+      "merges": 7744,
+      "vocab_size": 8000,
+      "dfa": {
+        "states": 2676,
+        "transitions": 20770536,
+        "build_seconds": 46.602,
+        "build_peak_mb": 2181.87,
+        "retained_mb": 754.15
+      },
+      "transducer": {
+        "setup_seconds": 0.031,
+        "setup_peak_mb": 4.65,
+        "setup_kept_mb": 4.47,
+        "states": 88772,
+        "transitions": 123520,
+        "emitting_transitions": 46756,
+        "emitting_density": 0.37853,
+        "first_pass_seconds": 2.278,
+        "first_pass_peak_mb": 89.56,
+        "first_pass_kept_mb": 83.74
+      },
+      "equivalence": {
+        "docs": 490,
+        "chunks": 404616,
+        "pct_chunks_identical": 100.0,
+        "pct_docs_identical": 100.0,
+        "bpe_tokens": 574634,
+        "transducer_tokens": 574634,
+        "token_count_ratio": 1.0,
+        "lossless": true,
+        "array_matches_dict": true,
+        "tiktoken_pct_docs_identical_to_bpe": 100.0
+      },
+      "speed": {
+        "text_mb": 1.914,
+        "repeats": 3,
+        "regex_split_seconds": 0.102,
+        "byte_level_bpe": {
+          "seconds": 2.949,
+          "mb_per_s": 0.6492,
+          "encode_only_mb_per_s": 0.6726
+        },
+        "transducer_dict": {
+          "seconds": 0.474,
+          "mb_per_s": 4.0403,
+          "encode_only_mb_per_s": 5.1527
+        },
+        "transducer_array": {
+          "seconds": 0.405,
+          "mb_per_s": 4.7315,
+          "encode_only_mb_per_s": 6.3324
+        },
+        "tiktoken_same_merges": {
+          "seconds": 0.151,
+          "mb_per_s": 12.7091
+        },
+        "wordpiece": {
+          "seconds": 0.816,
+          "mb_per_s": 2.3455
+        },
+        "unigram": {
+          "seconds": 0.171,
+          "mb_per_s": 11.1738
+        },
+        "word_level": {
+          "seconds": 0.409,
+          "mb_per_s": 4.6861
+        },
+        "transducer_first_pass": {
+          "seconds": 2.38,
+          "mb_per_s": 0.8043,
+          "encode_only_mb_per_s": 0.8404
+        },
+        "speedup_first_pass_vs_bpe": 1.25,
+        "speedup_dict_vs_bpe": 7.66,
+        "speedup_array_vs_bpe": 9.42
+      }
+    },
+    "noisy_code": {
+      "merges": 7744,
+      "vocab_size": 8000,
+      "dfa": {
+        "states": 2707,
+        "transitions": 20737971,
+        "build_seconds": 44.531,
+        "build_peak_mb": 2102.68,
+        "retained_mb": 758.44
+      },
+      "transducer": {
+        "setup_seconds": 0.033,
+        "setup_peak_mb": 4.99,
+        "setup_kept_mb": 4.8,
+        "states": 77597,
+        "transitions": 98676,
+        "emitting_transitions": 30450,
+        "emitting_density": 0.308586,
+        "first_pass_seconds": 1.778,
+        "first_pass_peak_mb": 78.15,
+        "first_pass_kept_mb": 73.12
+      },
+      "equivalence": {
+        "docs": 256,
+        "chunks": 432268,
+        "pct_chunks_identical": 100.0,
+        "pct_docs_identical": 100.0,
+        "bpe_tokens": 641993,
+        "transducer_tokens": 641993,
+        "token_count_ratio": 1.0,
+        "lossless": true,
+        "array_matches_dict": true,
+        "tiktoken_pct_docs_identical_to_bpe": 100.0
+      },
+      "speed": {
+        "text_mb": 1.931,
+        "repeats": 3,
+        "regex_split_seconds": 0.137,
+        "byte_level_bpe": {
+          "seconds": 2.816,
+          "mb_per_s": 0.6855,
+          "encode_only_mb_per_s": 0.7205
+        },
+        "transducer_dict": {
+          "seconds": 0.447,
+          "mb_per_s": 4.3233,
+          "encode_only_mb_per_s": 6.2322
+        },
+        "transducer_array": {
+          "seconds": 0.391,
+          "mb_per_s": 4.9345,
+          "encode_only_mb_per_s": 7.5868
+        },
+        "tiktoken_same_merges": {
+          "seconds": 0.176,
+          "mb_per_s": 10.9929
+        },
+        "wordpiece": {
+          "seconds": 0.81,
+          "mb_per_s": 2.3833
+        },
+        "unigram": {
+          "seconds": 0.151,
+          "mb_per_s": 12.8062
+        },
+        "word_level": {
+          "seconds": 0.382,
+          "mb_per_s": 5.058
+        },
+        "transducer_first_pass": {
+          "seconds": 1.915,
+          "mb_per_s": 1.0083,
+          "encode_only_mb_per_s": 1.0858
+        },
+        "speedup_first_pass_vs_bpe": 1.51,
+        "speedup_dict_vs_bpe": 8.65,
+        "speedup_array_vs_bpe": 10.53
+      }
+    },
+    "mixed": {
+      "merges": 7744,
+      "vocab_size": 8000,
+      "dfa": {
+        "states": 2779,
+        "transitions": 21406789,
+        "build_seconds": 43.531,
+        "build_peak_mb": 2148.65,
+        "retained_mb": 781.61
+      },
+      "transducer": {
+        "setup_seconds": 0.032,
+        "setup_peak_mb": 4.76,
+        "setup_kept_mb": 4.59,
+        "states": 87309,
+        "transitions": 114591,
+        "emitting_transitions": 38017,
+        "emitting_density": 0.331763,
+        "first_pass_seconds": 2.066,
+        "first_pass_peak_mb": 85.9,
+        "first_pass_kept_mb": 80.87
+      },
+      "equivalence": {
+        "docs": 376,
+        "chunks": 420160,
+        "pct_chunks_identical": 100.0,
+        "pct_docs_identical": 100.0,
+        "bpe_tokens": 613370,
+        "transducer_tokens": 613370,
+        "token_count_ratio": 1.0,
+        "lossless": true,
+        "array_matches_dict": true,
+        "tiktoken_pct_docs_identical_to_bpe": 100.0
+      },
+      "speed": {
+        "text_mb": 1.914,
+        "repeats": 3,
+        "regex_split_seconds": 0.121,
+        "byte_level_bpe": {
+          "seconds": 2.785,
+          "mb_per_s": 0.6874,
+          "encode_only_mb_per_s": 0.7187
+        },
+        "transducer_dict": {
+          "seconds": 0.444,
+          "mb_per_s": 4.3102,
+          "encode_only_mb_per_s": 5.9252
+        },
+        "transducer_array": {
+          "seconds": 0.38,
+          "mb_per_s": 5.0396,
+          "encode_only_mb_per_s": 7.3971
+        },
+        "tiktoken_same_merges": {
+          "seconds": 0.166,
+          "mb_per_s": 11.5024
+        },
+        "wordpiece": {
+          "seconds": 0.778,
+          "mb_per_s": 2.4611
+        },
+        "unigram": {
+          "seconds": 0.165,
+          "mb_per_s": 11.5917
+        },
+        "word_level": {
+          "seconds": 0.392,
+          "mb_per_s": 4.8813
+        },
+        "transducer_first_pass": {
+          "seconds": 2.187,
+          "mb_per_s": 0.8753,
+          "encode_only_mb_per_s": 0.9266
+        },
+        "speedup_first_pass_vs_bpe": 1.29,
+        "speedup_dict_vs_bpe": 8.24,
+        "speedup_array_vs_bpe": 10.29
+      }
+    }
+  }
+}

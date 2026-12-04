@@ -1,0 +1,41 @@
+# Core pipeline dependencies (tokenizers, cleaning, LM training/eval, classifier, EDA, scraping).
+#
+# torch is deliberately NOT listed here - see the note below. Everything else
+# is safe to install the normal way:
+#   pip install -r requirements.txt
+
+numpy==2.2.6
+regex==2025.9.18
+sentencepiece==0.2.1
+tokenizers==0.23.1
+# exact BPE in Rust from the same merges, the compiled reference in automata/transducer_eval.py / automata/transducer_scaling.py
+tiktoken==0.11.0
+matplotlib==3.10.6
+pytest==8.4.2
+
+# code tokenization quality metrics (evaluation/code_tokenization_eval.py)
+tree-sitter==0.26.0
+tree-sitter-language-pack==1.19.1
+
+# scraping (scrapers/scrape_text.py, scrapers/scrape_code.py)
+requests==2.32.5
+beautifulsoup4==4.13.5
+datasets==4.8.4
+huggingface_hub==1.10.0
+
+# --- torch: install separately, matched to the GPU pod's CUDA version ---
+#
+# Do NOT just `pip install torch` here - on a fresh machine that can resolve
+# to a CPU-only wheel, and language_model/train_lm.py falls back to CPU
+# silently (no error) if torch.cuda.is_available() is False. That would burn
+# GPU rental time running on the CPU without anyone noticing.
+#
+# On the RunPod pod:
+#   1) check what CUDA version the pod image already has:      nvidia-smi
+#   2) if the PyTorch template's torch already reports CUDA available, skip
+#      this entirely - don't reinstall over it.
+#   3) otherwise install the matching CUDA build, e.g. for CUDA 12.1:
+#        pip install torch --index-url https://download.pytorch.org/whl/cu121
+#      (swap cu121 for whatever nvidia-smi reports)
+#   4) verify before training:
+#        python3 -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"

@@ -1,0 +1,315 @@
+{
+  "all_rankings_same": true,
+  "domains": {
+    "nl": {
+      "tokenizers": {
+        "byte_level_bpe": {
+          "overlapping_bpc": 2.34531,
+          "strided_bpc": 2.354427,
+          "change_pct": 0.389,
+          "overlapping_bpc_excl_unk": 2.34531,
+          "strided_bpc_excl_unk": 2.354427
+        },
+        "wordpiece": {
+          "overlapping_bpc": 2.302302,
+          "strided_bpc": 2.324544,
+          "change_pct": 0.966,
+          "overlapping_bpc_excl_unk": 2.302028,
+          "strided_bpc_excl_unk": 2.324255
+        },
+        "unigram": {
+          "overlapping_bpc": 2.369831,
+          "strided_bpc": 2.384367,
+          "change_pct": 0.613,
+          "overlapping_bpc_excl_unk": 2.36912,
+          "strided_bpc_excl_unk": 2.383697
+        },
+        "word_level": {
+          "overlapping_bpc": 1.756511,
+          "strided_bpc": 1.786394,
+          "change_pct": 1.701,
+          "overlapping_bpc_excl_unk": 2.107305,
+          "strided_bpc_excl_unk": 2.144114
+        }
+      },
+      "ranking_bits_per_char": {
+        "overlapping": [
+          "word_level",
+          "wordpiece",
+          "byte_level_bpe",
+          "unigram"
+        ],
+        "strided": [
+          "word_level",
+          "wordpiece",
+          "byte_level_bpe",
+          "unigram"
+        ],
+        "same": true
+      },
+      "ranking_bits_per_char_excl_unk": {
+        "overlapping": [
+          "word_level",
+          "wordpiece",
+          "byte_level_bpe",
+          "unigram"
+        ],
+        "strided": [
+          "word_level",
+          "wordpiece",
+          "byte_level_bpe",
+          "unigram"
+        ],
+        "same": true
+      }
+    },
+    "code": {
+      "tokenizers": {
+        "byte_level_bpe": {
+          "overlapping_bpc": 2.748724,
+          "strided_bpc": 2.758857,
+          "change_pct": 0.369,
+          "overlapping_bpc_excl_unk": 2.748724,
+          "strided_bpc_excl_unk": 2.758857
+        },
+        "wordpiece": {
+          "overlapping_bpc": 2.475538,
+          "strided_bpc": 2.48652,
+          "change_pct": 0.444,
+          "overlapping_bpc_excl_unk": 2.474356,
+          "strided_bpc_excl_unk": 2.485308
+        },
+        "unigram": {
+          "overlapping_bpc": 2.611641,
+          "strided_bpc": 2.634517,
+          "change_pct": 0.876,
+          "overlapping_bpc_excl_unk": 2.609915,
+          "strided_bpc_excl_unk": 2.63271
+        },
+        "word_level": {
+          "overlapping_bpc": 1.36569,
+          "strided_bpc": 1.381098,
+          "change_pct": 1.128,
+          "overlapping_bpc_excl_unk": 1.806532,
+          "strided_bpc_excl_unk": 1.826976
+        }
+      },
+      "ranking_bits_per_char": {
+        "overlapping": [
+          "word_level",
+          "wordpiece",
+          "unigram",
+          "byte_level_bpe"
+        ],
+        "strided": [
+          "word_level",
+          "wordpiece",
+          "unigram",
+          "byte_level_bpe"
+        ],
+        "same": true
+      },
+      "ranking_bits_per_char_excl_unk": {
+        "overlapping": [
+          "word_level",
+          "wordpiece",
+          "unigram",
+          "byte_level_bpe"
+        ],
+        "strided": [
+          "word_level",
+          "wordpiece",
+          "unigram",
+          "byte_level_bpe"
+        ],
+        "same": true
+      }
+    },
+    "noisy_nl": {
+      "tokenizers": {
+        "byte_level_bpe": {
+          "overlapping_bpc": 2.432975,
+          "strided_bpc": 2.441804,
+          "change_pct": 0.363,
+          "overlapping_bpc_excl_unk": 2.432975,
+          "strided_bpc_excl_unk": 2.441804
+        },
+        "wordpiece": {
+          "overlapping_bpc": 2.375173,
+          "strided_bpc": 2.400798,
+          "change_pct": 1.079,
+          "overlapping_bpc_excl_unk": 2.374844,
+          "strided_bpc_excl_unk": 2.400475
+        },
+        "unigram": {
+          "overlapping_bpc": 2.470667,
+          "strided_bpc": 2.48688,
+          "change_pct": 0.656,
+          "overlapping_bpc_excl_unk": 2.470003,
+          "strided_bpc_excl_unk": 2.486223
+        },
+        "word_level": {
+          "overlapping_bpc": 1.761183,
+          "strided_bpc": 1.796338,
+          "change_pct": 1.996,
+          "overlapping_bpc_excl_unk": 2.145112,
+          "strided_bpc_excl_unk": 2.187864
+        }
+      },
+      "ranking_bits_per_char": {
+        "overlapping": [
+          "word_level",
+          "wordpiece",
+          "byte_level_bpe",
+          "unigram"
+        ],
+        "strided": [
+          "word_level",
+          "wordpiece",
+          "byte_level_bpe",
+          "unigram"
+        ],
+        "same": true
+      },
+      "ranking_bits_per_char_excl_unk": {
+        "overlapping": [
+          "word_level",
+          "wordpiece",
+          "byte_level_bpe",
+          "unigram"
+        ],
+        "strided": [
+          "word_level",
+          "wordpiece",
+          "byte_level_bpe",
+          "unigram"
+        ],
+        "same": true
+      }
+    },
+    "noisy_code": {
+      "tokenizers": {
+        "byte_level_bpe": {
+          "overlapping_bpc": 2.769574,
+          "strided_bpc": 2.780604,
+          "change_pct": 0.398,
+          "overlapping_bpc_excl_unk": 2.769574,
+          "strided_bpc_excl_unk": 2.780604
+        },
+        "wordpiece": {
+          "overlapping_bpc": 2.47861,
+          "strided_bpc": 2.487467,
+          "change_pct": 0.357,
+          "overlapping_bpc_excl_unk": 2.477134,
+          "strided_bpc_excl_unk": 2.485964
+        },
+        "unigram": {
+          "overlapping_bpc": 2.618544,
+          "strided_bpc": 2.637086,
+          "change_pct": 0.708,
+          "overlapping_bpc_excl_unk": 2.616835,
+          "strided_bpc_excl_unk": 2.635245
+        },
+        "word_level": {
+          "overlapping_bpc": 1.373794,
+          "strided_bpc": 1.390985,
+          "change_pct": 1.251,
+          "overlapping_bpc_excl_unk": 1.812534,
+          "strided_bpc_excl_unk": 1.836067
+        }
+      },
+      "ranking_bits_per_char": {
+        "overlapping": [
+          "word_level",
+          "wordpiece",
+          "unigram",
+          "byte_level_bpe"
+        ],
+        "strided": [
+          "word_level",
+          "wordpiece",
+          "unigram",
+          "byte_level_bpe"
+        ],
+        "same": true
+      },
+      "ranking_bits_per_char_excl_unk": {
+        "overlapping": [
+          "word_level",
+          "wordpiece",
+          "unigram",
+          "byte_level_bpe"
+        ],
+        "strided": [
+          "word_level",
+          "wordpiece",
+          "unigram",
+          "byte_level_bpe"
+        ],
+        "same": true
+      }
+    },
+    "mixed": {
+      "tokenizers": {
+        "byte_level_bpe": {
+          "overlapping_bpc": 2.824181,
+          "strided_bpc": 2.844473,
+          "change_pct": 0.719,
+          "overlapping_bpc_excl_unk": 2.824181,
+          "strided_bpc_excl_unk": 2.844473
+        },
+        "wordpiece": {
+          "overlapping_bpc": 2.673358,
+          "strided_bpc": 2.700349,
+          "change_pct": 1.01,
+          "overlapping_bpc_excl_unk": 2.672945,
+          "strided_bpc_excl_unk": 2.699925
+        },
+        "unigram": {
+          "overlapping_bpc": 2.801621,
+          "strided_bpc": 2.829298,
+          "change_pct": 0.988,
+          "overlapping_bpc_excl_unk": 2.801545,
+          "strided_bpc_excl_unk": 2.829231
+        },
+        "word_level": {
+          "overlapping_bpc": 1.63617,
+          "strided_bpc": 1.662656,
+          "change_pct": 1.619,
+          "overlapping_bpc_excl_unk": 2.175719,
+          "strided_bpc_excl_unk": 2.210964
+        }
+      },
+      "ranking_bits_per_char": {
+        "overlapping": [
+          "word_level",
+          "wordpiece",
+          "unigram",
+          "byte_level_bpe"
+        ],
+        "strided": [
+          "word_level",
+          "wordpiece",
+          "unigram",
+          "byte_level_bpe"
+        ],
+        "same": true
+      },
+      "ranking_bits_per_char_excl_unk": {
+        "overlapping": [
+          "word_level",
+          "wordpiece",
+          "unigram",
+          "byte_level_bpe"
+        ],
+        "strided": [
+          "word_level",
+          "wordpiece",
+          "unigram",
+          "byte_level_bpe"
+        ],
+        "same": true
+      }
+    }
+  }
+}

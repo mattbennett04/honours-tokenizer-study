@@ -1,0 +1,50 @@
+{
+  "nl": {
+    "bpe_punct": {
+      "status": "ok",
+      "cross_entropy": 5.713598,
+      "perplexity": 302.9591,
+      "bits_per_char": 2.341564,
+      "top1_accuracy": 0.242676,
+      "top5_accuracy": 0.426873,
+      "tokens_per_char": 0.284068,
+      "bits_per_byte": 2.333157,
+      "unk_token_rate": 0.0,
+      "unk_char_rate": 0.0,
+      "cross_entropy_excl_unk": 5.713598,
+      "bits_per_char_excl_unk": 2.341564,
+      "top1_accuracy_excl_unk": 0.242676,
+      "stride": 0,
+      "n_batches": 22191,
+      "n_tokens": 727147776,
+      "n_chars": 10000000,
+      "n_bytes": 10036033,
+      "vocab_size": 8000,
+      "n_params": 13817856
+    }
+  },
+  "code": {
+    "bpe_punct": {
+      "status": "ok",
+      "cross_entropy": 5.356899,
+      "perplexity": 212.0663,
+      "bits_per_char": 2.638519,
+      "top1_accuracy": 0.376715,
+      "top5_accuracy": 0.561216,
+      "tokens_per_char": 0.341407,
+      "bits_per_byte": 2.629844,
+      "unk_token_rate": 0.0,
+      "unk_char_rate": 0.0,
+      "cross_entropy_excl_unk": 5.356899,
+      "bits_per_char_excl_unk": 2.638519,
+      "top1_accuracy_excl_unk": 0.376715,
+      "stride": 0,
+      "n_batches": 26671,
+      "n_tokens": 873935872,
+      "n_chars": 10000000,
+      "n_bytes": 10032984,
+      "vocab_size": 8000,
+      "n_params": 13817856
+    }
+  }
+}

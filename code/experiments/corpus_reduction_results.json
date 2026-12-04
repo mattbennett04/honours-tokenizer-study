@@ -1,0 +1,128 @@
+[
+  {
+    "corpus": "nl",
+    "vocab_size": 8000,
+    "seed": 42,
+    "max_chars": 250000000,
+    "tokenizer": "byte_level_bpe",
+    "comparisons": {
+      "25% vs 100%": {
+        "1000": {
+          "shared": 990,
+          "total": 1000,
+          "overlap_%": 99.0
+        },
+        "2000": {
+          "shared": 1965,
+          "total": 2000,
+          "overlap_%": 98.25
+        },
+        "4000": {
+          "shared": 3912,
+          "total": 4000,
+          "overlap_%": 97.8
+        },
+        "6000": {
+          "shared": 5854,
+          "total": 6000,
+          "overlap_%": 97.57
+        },
+        "7000": {
+          "shared": 6835,
+          "total": 7000,
+          "overlap_%": 97.64
+        }
+      },
+      "50% vs 100%": {
+        "1000": {
+          "shared": 996,
+          "total": 1000,
+          "overlap_%": 99.6
+        },
+        "2000": {
+          "shared": 1983,
+          "total": 2000,
+          "overlap_%": 99.15
+        },
+        "4000": {
+          "shared": 3950,
+          "total": 4000,
+          "overlap_%": 98.75
+        },
+        "6000": {
+          "shared": 5921,
+          "total": 6000,
+          "overlap_%": 98.68
+        },
+        "7000": {
+          "shared": 6900,
+          "total": 7000,
+          "overlap_%": 98.57
+        }
+      }
+    }
+  },
+  {
+    "corpus": "code",
+    "vocab_size": 8000,
+    "seed": 42,
+    "max_chars": 250000000,
+    "tokenizer": "byte_level_bpe",
+    "comparisons": {
+      "25% vs 100%": {
+        "1000": {
+          "shared": 987,
+          "total": 1000,
+          "overlap_%": 98.7
+        },
+        "2000": {
+          "shared": 1974,
+          "total": 2000,
+          "overlap_%": 98.7
+        },
+        "4000": {
+          "shared": 3925,
+          "total": 4000,
+          "overlap_%": 98.12
+        },
+        "6000": {
+          "shared": 5858,
+          "total": 6000,
+          "overlap_%": 97.63
+        },
+        "7000": {
+          "shared": 6815,
+          "total": 7000,
+          "overlap_%": 97.36
+        }
+      },
+      "50% vs 100%": {
+        "1000": {
+          "shared": 991,
+          "total": 1000,
+          "overlap_%": 99.1
+        },
+        "2000": {
+          "shared": 1981,
+          "total": 2000,
+          "overlap_%": 99.05
+        },
+        "4000": {
+          "shared": 3947,
+          "total": 4000,
+          "overlap_%": 98.67
+        },
+        "6000": {
+          "shared": 5911,
+          "total": 6000,
+          "overlap_%": 98.52
+        },
+        "7000": {
+          "shared": 6887,
+          "total": 7000,
+          "overlap_%": 98.39
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,40 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Segmentation of the NL example below by the tokenizers trained on the NL domain. Pieces are separated by \texttt{{\color{gray}|}}; {\color{blue!60!black}\textperiodcentered} marks a space and \texttt{\textbackslash{}n} a line break.}
+\label{tab:tokenization-nl}
+\begin{verbatim}
+The tokenizer was unbelievably helpful.
+\end{verbatim}
+\begin{tabular}{lrp{0.62\textwidth}}
+\toprule
+Tokenizer & Tokens & Pieces \\
+\midrule
+Byte-level BPE & 15 & \texttt{The {\color{gray}|} {\color{blue!60!black}\textperiodcentered}to {\color{gray}|} ken {\color{gray}|} iz {\color{gray}|} er {\color{gray}|} {\color{blue!60!black}\textperiodcentered}was {\color{gray}|} {\color{blue!60!black}\textperiodcentered}un {\color{gray}|} b {\color{gray}|} el {\color{gray}|} ie {\color{gray}|} v {\color{gray}|} ably {\color{gray}|} {\color{blue!60!black}\textperiodcentered}help {\color{gray}|} ful {\color{gray}|} .} \\
+WordPiece & 14 & \texttt{the {\color{gray}|} to {\color{gray}|} ken {\color{gray}|} ize {\color{gray}|} r {\color{gray}|} was {\color{gray}|} un {\color{gray}|} be {\color{gray}|} li {\color{gray}|} ev {\color{gray}|} ably {\color{gray}|} help {\color{gray}|} ful {\color{gray}|} .} \\
+Unigram & 14 & \texttt{{\color{blue!60!black}\textperiodcentered}The {\color{gray}|} {\color{blue!60!black}\textperiodcentered}to {\color{gray}|} ken {\color{gray}|} iz {\color{gray}|} er {\color{gray}|} {\color{blue!60!black}\textperiodcentered}was {\color{gray}|} {\color{blue!60!black}\textperiodcentered}un {\color{gray}|} be {\color{gray}|} li {\color{gray}|} ev {\color{gray}|} ably {\color{gray}|} {\color{blue!60!black}\textperiodcentered}help {\color{gray}|} ful {\color{gray}|} .} \\
+Word-level & 6 & \texttt{The {\color{gray}|} [UNK] {\color{gray}|} was {\color{gray}|} [UNK] {\color{gray}|} [UNK] {\color{gray}|} .} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Segmentation of the code example below by the tokenizers trained on the code domain. Pieces are separated by \texttt{{\color{gray}|}}; {\color{blue!60!black}\textperiodcentered} marks a space and \texttt{\textbackslash{}n} a line break.}
+\label{tab:tokenization-code}
+\begin{verbatim}
+def calculate_sum(values):
+    return sum(values)
+\end{verbatim}
+\begin{tabular}{lrp{0.62\textwidth}}
+\toprule
+Tokenizer & Tokens & Pieces \\
+\midrule
+Byte-level BPE & 14 & \texttt{def {\color{gray}|} {\color{blue!60!black}\textperiodcentered}c {\color{gray}|} alculate {\color{gray}|} \_s {\color{gray}|} um {\color{gray}|} ( {\color{gray}|} values {\color{gray}|} ):\textbackslash{}n {\color{gray}|} {\color{blue!60!black}\textperiodcentered}{\color{blue!60!black}\textperiodcentered}{\color{blue!60!black}\textperiodcentered} {\color{gray}|} {\color{blue!60!black}\textperiodcentered}return {\color{gray}|} {\color{blue!60!black}\textperiodcentered}sum {\color{gray}|} ( {\color{gray}|} values {\color{gray}|} )} \\
+WordPiece & 13 & \texttt{def {\color{gray}|} calculate {\color{gray}|} \_ {\color{gray}|} sum {\color{gray}|} ( {\color{gray}|} values {\color{gray}|} ) {\color{gray}|} : {\color{gray}|} return {\color{gray}|} sum {\color{gray}|} ( {\color{gray}|} values {\color{gray}|} )} \\
+Unigram & 13 & \texttt{{\color{blue!60!black}\textperiodcentered}def {\color{gray}|} {\color{blue!60!black}\textperiodcentered} {\color{gray}|} calculate {\color{gray}|} \_ {\color{gray}|} sum {\color{gray}|} ( {\color{gray}|} values {\color{gray}|} ): {\color{gray}|} {\color{blue!60!black}\textperiodcentered}return {\color{gray}|} {\color{blue!60!black}\textperiodcentered}sum {\color{gray}|} ( {\color{gray}|} values {\color{gray}|} )} \\
+Word-level & 10 & \texttt{def {\color{gray}|} [UNK] {\color{gray}|} ( {\color{gray}|} values {\color{gray}|} ): {\color{gray}|} return {\color{gray}|} sum {\color{gray}|} ( {\color{gray}|} values {\color{gray}|} )} \\
+\bottomrule
+\end{tabular}
+\end{table}

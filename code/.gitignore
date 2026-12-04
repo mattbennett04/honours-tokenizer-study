@@ -1,0 +1,45 @@
+# data and notes
+data/
+notes/
+
+# scraped / cleaned corpus files
+clean/
+corpus/
+
+# trained tokenizer artefacts
+trained_tokenizers/
+
+# GUI "Uploaded Data" node storage - raw uploads + derived corpus, per-node
+gui/backend/uploads/
+
+# generated plots
+plots/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Python packaging
+*.egg-info/
+dist/
+build/
+
+# frontend deps
+node_modules/
+
+# training data archive and pod-side backups - copied off the machine, never committed (see DATA.md)
+training_data.tar.gz
+*.tar.gz
+old_wordpiece*/
+wordpiece_training*.log
+
+# tables written on the GPU pod (report_tables.py --output-dir tables_out); the report uses ../report/tables/
+tables_out/
+
+# local working notes, not part of the repository
+CONTEXT.md
+
+
+# jupyter autosaves
+.ipynb_checkpoints/

@@ -1,0 +1,7 @@
+# Web server for the GUI back end (gui/backend/main.py), on top of the pipeline's ../../requirements.txt
+fastapi==0.116.1
+uvicorn==0.36.0
+# needed by FastAPI for the file uploads on "Uploaded Data" nodes
+python-multipart==0.0.20
+# WebSocket support for uvicorn - without it the /ws training-log stream is rejected with a 404
+websockets==15.0.1

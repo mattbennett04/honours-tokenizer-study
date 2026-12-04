@@ -1,0 +1,53 @@
+Paired tests over test documents (A - B; 95% bootstrap interval; Wilcoxon signed-rank on per-document values)
+
+Domain      A                      B                          dBPC   CI low  CI high  p boot    p Wilc  A<B docs   docs
+nl          Byte-level BPE         WordPiece               +0.0430  +0.0385  +0.0478  0.0000  0.00e+00     34.2%   2612
+nl          Byte-level BPE         Unigram                 -0.0209  -0.0251  -0.0162  0.0000  0.00e+00     64.5%   2612
+nl          WordPiece              Unigram                 -0.0639  -0.0682  -0.0596  0.0000  0.00e+00     77.1%   2612
+code        Byte-level BPE         WordPiece               +0.2733  +0.2419  +0.3095  0.0000  0.00e+00     10.6%   1299
+code        Byte-level BPE         Unigram                 +0.1450  +0.1178  +0.1820  0.0000  0.00e+00     21.4%   1299
+code        WordPiece              Unigram                 -0.1283  -0.1560  -0.1033  0.0000  0.00e+00     78.6%   1299
+noisy_nl    Byte-level BPE         WordPiece               +0.0578  +0.0533  +0.0626  0.0000  0.00e+00     30.4%   2612
+noisy_nl    Byte-level BPE         Unigram                 -0.0325  -0.0367  -0.0280  0.0000  0.00e+00     70.5%   2612
+noisy_nl    WordPiece              Unigram                 -0.0903  -0.0945  -0.0860  0.0000  0.00e+00     83.4%   2612
+noisy_code  Byte-level BPE         WordPiece               +0.2943  +0.2586  +0.3354  0.0000  0.00e+00      8.2%   1276
+noisy_code  Byte-level BPE         Unigram                 +0.1632  +0.1351  +0.2030  0.0000  0.00e+00     16.2%   1276
+noisy_code  WordPiece              Unigram                 -0.1310  -0.1612  -0.1014  0.0000  0.00e+00     77.1%   1276
+mixed       Byte-level BPE         WordPiece               +0.1510  +0.1223  +0.1782  0.0000  0.00e+00     42.2%   1734
+mixed       Byte-level BPE         Unigram                 +0.0258  +0.0075  +0.0422  0.0054  1.16e-03     55.2%   1734
+mixed       WordPiece              Unigram                 -0.1252  -0.1460  -0.1035  0.0000  0.00e+00     72.4%   1734
+
+Ablation (what the pair isolates in brackets)
+nl          Byte-level BPE         WordPiece (byte-level pre-tok.)  -0.0083  -0.0107  -0.0059  0.0000  0.00e+00     55.4%   2612   [algorithm, byte-level set-up]
+nl          BPE (BERT pre-tok.)    WordPiece               -0.0187  -0.0216  -0.0159  0.0000  0.00e+00     60.2%   2612   [algorithm, BERT set-up]
+nl          Byte-level BPE         BPE (BERT pre-tok.)     +0.0617  +0.0570  +0.0667  0.0000  0.00e+00     28.3%   2612   [set-up, BPE]
+nl          WordPiece (byte-level pre-tok.) WordPiece               +0.0513  +0.0468  +0.0560  0.0000  0.00e+00     30.9%   2612   [set-up, WordPiece]
+nl          Byte-level BPE         Byte-level BPE (punct. split)  +0.0037  +0.0017  +0.0059  0.0004  3.88e-04     47.1%   2612   [punctuation split, BPE]
+nl          Byte-level BPE (punct. split) BPE (BERT pre-tok.)     +0.0580  +0.0534  +0.0630  0.0000  0.00e+00     29.8%   2612   [lowercase + drop whitespace, BPE]
+code        Byte-level BPE         WordPiece (byte-level pre-tok.)  +0.0095  -0.0004  +0.0207  0.0622  1.13e-02     46.4%   1299   [algorithm, byte-level set-up]
+code        BPE (BERT pre-tok.)    WordPiece               -0.0011  -0.0093  +0.0071  0.8046  1.21e-01     51.2%   1299   [algorithm, BERT set-up]
+code        Byte-level BPE         BPE (BERT pre-tok.)     +0.2745  +0.2404  +0.3144  0.0000  0.00e+00     10.0%   1299   [set-up, BPE]
+code        WordPiece (byte-level pre-tok.) WordPiece               +0.2638  +0.2326  +0.2997  0.0000  0.00e+00     12.9%   1299   [set-up, WordPiece]
+code        Byte-level BPE         Byte-level BPE (punct. split)  +0.1103  +0.0994  +0.1217  0.0000  0.00e+00     19.5%   1299   [punctuation split, BPE]
+code        Byte-level BPE (punct. split) BPE (BERT pre-tok.)     +0.1642  +0.1325  +0.2014  0.0000  0.00e+00     21.7%   1299   [lowercase + drop whitespace, BPE]
+
+Clean-to-noisy degradation (%), nl -> noisy_nl, 2612 paired documents
+  Byte-level BPE          +3.738%  CI [+3.598, +3.876]  worse on 85.2% of docs
+  WordPiece               +3.165%  CI [+3.035, +3.292]  worse on 83.1% of docs
+  Unigram                 +4.196%  CI [+4.056, +4.330]  worse on 87.5% of docs
+  Difference of degradations (percentage points):
+  Byte-level BPE         - WordPiece               +0.573  CI [+0.443, +0.704]  p boot 0.0000  p Wilcoxon 0.00e+00
+  Byte-level BPE         - Unigram                 -0.458  CI [-0.587, -0.329]  p boot 0.0000  p Wilcoxon 0.00e+00
+  WordPiece              - Unigram                 -1.032  CI [-1.169, -0.897]  p boot 0.0000  p Wilcoxon 0.00e+00
+
+Clean-to-noisy degradation (%), code -> noisy_code, 1276 paired documents
+  Byte-level BPE          +0.461%  CI [-0.356, +1.643]  worse on 59.6% of docs
+  WordPiece               -0.151%  CI [-0.672, +0.551]  worse on 52.5% of docs
+  Unigram                 -0.074%  CI [-0.674, +0.739]  worse on 53.1% of docs
+  Difference of degradations (percentage points):
+  Byte-level BPE         - WordPiece               +0.612  CI [+0.076, +1.231]  p boot 0.0226  p Wilcoxon 2.10e-05
+  Byte-level BPE         - Unigram                 +0.535  CI [+0.055, +1.063]  p boot 0.0280  p Wilcoxon 1.90e-05
+  WordPiece              - Unigram                 -0.077  CI [-0.430, +0.263]  p boot 0.6690  p Wilcoxon 9.16e-01
+
+Per-document sums against each run's own BPC: largest gap 0.0000% over 26 models (should be ~0)
+Against results.json: largest gap 0.361% over 20 models (only Unigram should differ, by a few tenths of a percent; a large gap means a different --max-chars)

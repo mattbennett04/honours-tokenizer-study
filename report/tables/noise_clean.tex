@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{The models trained on clean text scored on the clean and on the noisy test text of their domain, so the change is the cost of the noise alone. Strided windows, as in Table~\ref{tab:strided-bpc}.}
+\label{tab:noise-clean}
+\begin{tabular}{llrrrr}
+\toprule
+Train $\to$ test & Tokenizer & BPC & Own test & Change (\%) & [UNK] chars (\%) \\
+\midrule
+NL $\to$ Noisy NL & Byte-level BPE & 2.533 & 2.354 & +7.6 & 0.0 \\
+ & WordPiece & 2.450 & 2.325 & +5.4 & 0.0 \\
+ & Unigram & 2.567 & 2.384 & +7.7 & 0.0 \\
+ & Word-level & 1.783 & 1.786 & -0.2 & 22.7 \\
+\midrule
+Code $\to$ Noisy code & Byte-level BPE & 2.928 & 2.759 & +6.1 & 0.0 \\
+ & WordPiece & 2.624 & 2.487 & +5.5 & 0.0 \\
+ & Unigram & 2.777 & 2.635 & +5.4 & 0.1 \\
+ & Word-level & 1.438 & 1.381 & +4.1 & 29.4 \\
+\bottomrule
+\end{tabular}
+\end{table}

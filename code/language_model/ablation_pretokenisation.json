@@ -1,0 +1,190 @@
+{
+  "timestamp": "2026-10-18T13:13:54.745312+00:00",
+  "args": {
+    "domain": [
+      "nl",
+      "code"
+    ],
+    "corpus_dir": "corpus",
+    "tokenizer_dir": "trained_tokenizers",
+    "max_chars": 250000000,
+    "vocab_size": 8000,
+    "eval_chars": 2000000,
+    "docs_per_lang": 100,
+    "code_jsonl": "data/clean/code/code_clean.jsonl",
+    "skip_train": true,
+    "force": false
+  },
+  "cells": {
+    "byte_level_bpe": {
+      "algorithm": "BPE",
+      "pretokenisation": "byte-level",
+      "label": "Byte-level BPE"
+    },
+    "bpe_bert": {
+      "algorithm": "BPE",
+      "pretokenisation": "BERT",
+      "label": "BPE (BERT pre-tok.)"
+    },
+    "wordpiece_bytelevel": {
+      "algorithm": "WordPiece",
+      "pretokenisation": "byte-level",
+      "label": "WordPiece (byte-level pre-tok.)"
+    },
+    "wordpiece": {
+      "algorithm": "WordPiece",
+      "pretokenisation": "BERT",
+      "label": "WordPiece"
+    },
+    "bpe_punct": {
+      "algorithm": "BPE",
+      "pretokenisation": "byte-level + punctuation split",
+      "label": "Byte-level BPE (punct. split)"
+    }
+  },
+  "training": {
+    "nl": {
+      "wordpiece_bytelevel": {
+        "vocab_size": 8000,
+        "train_seconds": 20.7
+      },
+      "bpe_bert": {
+        "vocab_size": 8000,
+        "train_seconds": 13.2
+      }
+    },
+    "code": {
+      "wordpiece_bytelevel": {
+        "vocab_size": 8000,
+        "train_seconds": 38.8
+      },
+      "bpe_bert": {
+        "vocab_size": 8000,
+        "train_seconds": 19.4
+      }
+    }
+  },
+  "intrinsic": {
+    "nl": {
+      "byte_level_bpe": {
+        "compression_rate": 3.5373,
+        "fertility_tokens_per_word": 1.7597,
+        "vocab_utilisation": 0.979,
+        "oov_rate": null,
+        "detok_exact_match_rate": 1.0,
+        "detok_mean_char_error_rate": 0.0,
+        "renyi_efficiency_alpha2": 0.5926
+      },
+      "bpe_bert": {
+        "compression_rate": 3.7764,
+        "fertility_tokens_per_word": 1.6482,
+        "vocab_utilisation": 0.795,
+        "oov_rate": 0.000582,
+        "detok_exact_match_rate": 0.0,
+        "detok_mean_char_error_rate": 0.089625,
+        "renyi_efficiency_alpha2": 0.5584
+      },
+      "wordpiece_bytelevel": {
+        "compression_rate": 3.5131,
+        "fertility_tokens_per_word": 1.7718,
+        "vocab_utilisation": 0.94775,
+        "oov_rate": 0.0,
+        "detok_exact_match_rate": 1.0,
+        "detok_mean_char_error_rate": 0.0,
+        "renyi_efficiency_alpha2": 0.5914
+      },
+      "wordpiece": {
+        "compression_rate": 3.8568,
+        "fertility_tokens_per_word": 1.6139,
+        "vocab_utilisation": 0.83075,
+        "oov_rate": 0.000546,
+        "detok_exact_match_rate": 0.0,
+        "detok_mean_char_error_rate": 0.070825,
+        "renyi_efficiency_alpha2": 0.5521
+      },
+      "bpe_punct": {
+        "compression_rate": 3.5051,
+        "fertility_tokens_per_word": 1.7758,
+        "vocab_utilisation": 0.979,
+        "oov_rate": null,
+        "detok_exact_match_rate": 1.0,
+        "detok_mean_char_error_rate": 0.0,
+        "renyi_efficiency_alpha2": 0.5866
+      }
+    },
+    "code": {
+      "byte_level_bpe": {
+        "compression_rate": 3.1343,
+        "fertility_tokens_per_word": 3.247,
+        "vocab_utilisation": 0.92275,
+        "oov_rate": null,
+        "detok_exact_match_rate": 1.0,
+        "detok_mean_char_error_rate": 0.0,
+        "renyi_efficiency_alpha2": 0.6663
+      },
+      "bpe_bert": {
+        "compression_rate": 3.2072,
+        "fertility_tokens_per_word": 3.1732,
+        "vocab_utilisation": 0.740625,
+        "oov_rate": 0.004283,
+        "detok_exact_match_rate": 0.0,
+        "detok_mean_char_error_rate": 0.3611,
+        "renyi_efficiency_alpha2": 0.4936
+      },
+      "wordpiece_bytelevel": {
+        "compression_rate": 3.0498,
+        "fertility_tokens_per_word": 3.3369,
+        "vocab_utilisation": 0.907,
+        "oov_rate": 0.0,
+        "detok_exact_match_rate": 1.0,
+        "detok_mean_char_error_rate": 0.0,
+        "renyi_efficiency_alpha2": 0.6784
+      },
+      "wordpiece": {
+        "compression_rate": 3.2459,
+        "fertility_tokens_per_word": 3.1354,
+        "vocab_utilisation": 0.770875,
+        "oov_rate": 0.004314,
+        "detok_exact_match_rate": 0.0,
+        "detok_mean_char_error_rate": 0.3464,
+        "renyi_efficiency_alpha2": 0.491
+      },
+      "bpe_punct": {
+        "compression_rate": 2.7433,
+        "fertility_tokens_per_word": 3.7097,
+        "vocab_utilisation": 0.889375,
+        "oov_rate": null,
+        "detok_exact_match_rate": 1.0,
+        "detok_mean_char_error_rate": 0.0,
+        "renyi_efficiency_alpha2": 0.5593
+      }
+    }
+  },
+  "code_alignment": {
+    "byte_level_bpe": {
+      "ast_boundary_alignment": 0.800855,
+      "mean_tokens_per_identifier": 2.4242,
+      "identifier_fragmentation_rate": 0.611696
+    },
+    "bpe_bert": {
+      "ast_boundary_alignment": 0.999982,
+      "mean_tokens_per_identifier": 2.2383,
+      "identifier_fragmentation_rate": 0.501636
+    },
+    "wordpiece_bytelevel": {
+      "ast_boundary_alignment": 0.773964,
+      "mean_tokens_per_identifier": 2.5892,
+      "identifier_fragmentation_rate": 0.654991
+    },
+    "wordpiece": {
+      "ast_boundary_alignment": 0.999915,
+      "mean_tokens_per_identifier": 2.1947,
+      "identifier_fragmentation_rate": 0.487525
+    },
+    "bpe_punct": {
+      "ast_boundary_alignment": 0.993194,
+      "mean_tokens_per_identifier": 2.4125,
+      "identifier_fragmentation_rate": 0.559795
+    }
+  }
+}

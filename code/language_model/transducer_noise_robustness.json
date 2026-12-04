@@ -1,0 +1,34 @@
+{
+  "NL: clean vs noisy": {
+    "byte_level_bpe": {
+      "status": "ok",
+      "n_docs_compared": 500,
+      "pct_docs_resegmented": 90.2,
+      "mean_token_edit_rate_on_changed_docs": 0.038944,
+      "mean_abs_token_count_delta": 3.986
+    },
+    "transducer": {
+      "status": "ok",
+      "n_docs_compared": 500,
+      "pct_docs_resegmented": 90.2,
+      "mean_token_edit_rate_on_changed_docs": 0.038944,
+      "mean_abs_token_count_delta": 3.986
+    }
+  },
+  "Code: clean vs noisy": {
+    "byte_level_bpe": {
+      "status": "ok",
+      "n_docs_compared": 500,
+      "pct_docs_resegmented": 87.8,
+      "mean_token_edit_rate_on_changed_docs": 0.080252,
+      "mean_abs_token_count_delta": 5.094
+    },
+    "transducer": {
+      "status": "ok",
+      "n_docs_compared": 500,
+      "pct_docs_resegmented": 87.8,
+      "mean_token_edit_rate_on_changed_docs": 0.080252,
+      "mean_abs_token_count_delta": 5.094
+    }
+  }
+}

@@ -1,0 +1,5 @@
+MERGES:
+[('a', 'a'), ('a', 'b'), ('b', 'c'), ('ab', 'c'), ('bc', 'ab')]
+
+TEXT:
+aaaaacbcabc

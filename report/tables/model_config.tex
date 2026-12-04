@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Language model and training configuration, identical for all 20 runs.}
+\label{tab:model-config}
+\begin{tabular}{lp{0.6\textwidth}}
+\toprule
+Setting & Value \\
+\midrule
+Architecture & GPT-style decoder, pre-LayerNorm, tied input/output embeddings \\
+Layers / heads / embedding size & 6 / 6 / 384 \\
+Context length & 256 tokens \\
+Vocabulary size & \num{8000} (all tokenizers) \\
+Dropout & 0.1 \\
+Optimiser & AdamW, learning rate $3\times10^{-4}$, weight decay 0.1, gradient clipping 1.0 \\
+Learning-rate schedule & Cosine annealing over the maximum number of epochs \\
+Batch size & 128 \\
+Training text & First 10 million characters of each domain's training file \\
+Validation & Last 10\% of the token sequence, separated by a context-length gap \\
+Early stopping & Stop after 3 epochs with $<0.5\%$ relative validation improvement (max.\ 20) \\
+Evaluation text & First 10 million characters of each domain's test file \\
+\bottomrule
+\end{tabular}
+\end{table}

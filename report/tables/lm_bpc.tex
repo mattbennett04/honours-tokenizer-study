@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Test-set bits per character by domain. The lower block scores only the positions whose target is not [UNK], over the characters those tokens cover.}
+\label{tab:lm-bpc}
+\begin{tabular}{lrrrrr}
+\toprule
+Tokenizer & NL & Code & Noisy NL & Noisy code & Mixed \\
+\midrule
+Byte-level BPE & 2.345 & 2.749 & 2.433 & 2.770 & 2.824 \\
+WordPiece & 2.302 & 2.476 & 2.375 & 2.479 & 2.673 \\
+Unigram & 2.370 & 2.612 & 2.471 & 2.619 & 2.802 \\
+Word-level & 1.757 & 1.366 & 1.761 & 1.374 & 1.636 \\
+\midrule
+Byte-level BPE (excl.\ [UNK]) & 2.345 & 2.749 & 2.433 & 2.770 & 2.824 \\
+WordPiece (excl.\ [UNK]) & 2.302 & 2.474 & 2.375 & 2.477 & 2.673 \\
+Unigram (excl.\ [UNK]) & 2.369 & 2.610 & 2.470 & 2.617 & 2.802 \\
+Word-level (excl.\ [UNK]) & 2.107 & 1.807 & 2.145 & 1.813 & 2.176 \\
+\bottomrule
+\end{tabular}
+\end{table}

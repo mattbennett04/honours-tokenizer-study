@@ -1,0 +1,21 @@
+sections/
+textforReport/
+notes/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+
+# Source files not for version control
+suncsbrief.cls
+
+# old report section text files (same as sections/)
+old_report/sections/

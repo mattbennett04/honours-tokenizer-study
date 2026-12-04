@@ -1,0 +1,36 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{BPC with overlapping windows (every position of every window scored, as in the main results) and with strided windows (windows every 128 tokens, each target scored once with 128--256 tokens of context). The ranking of the tokenizers is the same in every domain, with and without [UNK] targets.}
+\label{tab:strided-bpc}
+\begin{tabular}{llrrr}
+\toprule
+Domain & Tokenizer & Overlapping & Strided & Change (\%) \\
+\midrule
+NL & Byte-level BPE & 2.345 & 2.354 & +0.39 \\
+ & WordPiece & 2.302 & 2.325 & +0.97 \\
+ & Unigram & 2.370 & 2.384 & +0.61 \\
+ & Word-level & 1.757 & 1.786 & +1.70 \\
+\midrule
+Code & Byte-level BPE & 2.749 & 2.759 & +0.37 \\
+ & WordPiece & 2.476 & 2.487 & +0.44 \\
+ & Unigram & 2.612 & 2.635 & +0.88 \\
+ & Word-level & 1.366 & 1.381 & +1.13 \\
+\midrule
+Noisy NL & Byte-level BPE & 2.433 & 2.442 & +0.36 \\
+ & WordPiece & 2.375 & 2.401 & +1.08 \\
+ & Unigram & 2.471 & 2.487 & +0.66 \\
+ & Word-level & 1.761 & 1.796 & +2.00 \\
+\midrule
+Noisy code & Byte-level BPE & 2.770 & 2.781 & +0.40 \\
+ & WordPiece & 2.479 & 2.487 & +0.36 \\
+ & Unigram & 2.619 & 2.637 & +0.71 \\
+ & Word-level & 1.374 & 1.391 & +1.25 \\
+\midrule
+Mixed & Byte-level BPE & 2.824 & 2.844 & +0.72 \\
+ & WordPiece & 2.673 & 2.700 & +1.01 \\
+ & Unigram & 2.802 & 2.829 & +0.99 \\
+ & Word-level & 1.636 & 1.663 & +1.62 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,40 @@
+Pre-tokenisation ablation: algorithm (rows) x pre-tokenisation set-up (columns)
+
+=== NL ===
+              metric                  byte-level          BERT
+BPE           chars/token                  3.537         3.776
+              [UNK] rate                       -        0.0006
+              exact round-trip              1.00          0.00
+              char error rate              0.000         0.090
+WordPiece     chars/token                  3.513         3.857
+              [UNK] rate                  0.0000        0.0005
+              exact round-trip              1.00          0.00
+              char error rate              0.000         0.071
+BPE + punct.  chars/token                  3.505
+              [UNK] rate                       -
+              exact round-trip              1.00
+              char error rate              0.000
+
+=== CODE ===
+              metric                  byte-level          BERT
+BPE           chars/token                  3.134         3.207
+              [UNK] rate                       -        0.0043
+              exact round-trip              1.00          0.00
+              char error rate              0.000         0.361
+WordPiece     chars/token                  3.050         3.246
+              [UNK] rate                  0.0000        0.0043
+              exact round-trip              1.00          0.00
+              char error rate              0.000         0.346
+BPE + punct.  chars/token                  2.743
+              [UNK] rate                       -
+              exact round-trip              1.00
+              char error rate              0.000
+
+=== CODE: syntax alignment ===
+              metric                  byte-level          BERT
+BPE           AST aligned                 0.8009        1.0000
+              tokens/identifier             2.42          2.24
+WordPiece     AST aligned                 0.7740        0.9999
+              tokens/identifier             2.59          2.19
+BPE + punct.  AST aligned                 0.9932
+              tokens/identifier             2.41

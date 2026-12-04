@@ -1,0 +1,84 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Intrinsic tokenizer metrics, NL test text (first 2M characters). Fertility: tokens per whitespace word; Used: \% of the vocabulary that appears; Entropy: unigram token entropy (bits); R\'enyi: R\'enyi efficiency ($\alpha=2$); RT: \% of 200-character windows that round-trip exactly; CER: mean character error rate after decoding; MB/s: encoding speed.}
+\label{tab:tok-intrinsic-nl}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Tokenizer & Chars/tok & Fertility & Used & Entropy & R\'enyi & [UNK] & RT & CER & MB/s \\
+\midrule
+Byte-level BPE & 3.537 & 1.760 & 97.9 & 10.47 & 0.593 & -- & 100.0 & 0.000 & 0.27 \\
+WordPiece & 3.857 & 1.614 & 83.1 & 10.18 & 0.552 & 0.05 & 0.0 & 0.071 & 1.59 \\
+Unigram & 3.774 & 1.649 & 99.1 & 10.25 & 0.553 & 0.11 & 29.5 & 0.009 & 10.39 \\
+Word-level & 5.154 & 1.208 & 97.9 & 8.50 & 0.372 & 16.07 & 0.0 & 0.275 & 3.84 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Intrinsic tokenizer metrics, Code test text (first 2M characters). Fertility: tokens per whitespace word; Used: \% of the vocabulary that appears; Entropy: unigram token entropy (bits); R\'enyi: R\'enyi efficiency ($\alpha=2$); RT: \% of 200-character windows that round-trip exactly; CER: mean character error rate after decoding; MB/s: encoding speed.}
+\label{tab:tok-intrinsic-code}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Tokenizer & Chars/tok & Fertility & Used & Entropy & R\'enyi & [UNK] & RT & CER & MB/s \\
+\midrule
+Byte-level BPE & 3.134 & 3.247 & 92.3 & 10.51 & 0.666 & -- & 100.0 & 0.000 & 0.47 \\
+WordPiece & 3.246 & 3.135 & 77.1 & 8.80 & 0.491 & 0.43 & 0.0 & 0.346 & 1.70 \\
+Unigram & 3.430 & 2.967 & 85.8 & 9.61 & 0.529 & 0.61 & 0.0 & 0.175 & 10.66 \\
+Word-level & 5.349 & 1.903 & 66.7 & 7.65 & 0.357 & 17.66 & 0.0 & 0.568 & 3.78 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Intrinsic tokenizer metrics, Noisy NL test text (first 2M characters). Fertility: tokens per whitespace word; Used: \% of the vocabulary that appears; Entropy: unigram token entropy (bits); R\'enyi: R\'enyi efficiency ($\alpha=2$); RT: \% of 200-character windows that round-trip exactly; CER: mean character error rate after decoding; MB/s: encoding speed.}
+\label{tab:tok-intrinsic-noisy_nl}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Tokenizer & Chars/tok & Fertility & Used & Entropy & R\'enyi & [UNK] & RT & CER & MB/s \\
+\midrule
+Byte-level BPE & 3.470 & 1.794 & 98.1 & 10.49 & 0.598 & -- & 100.0 & 0.000 & 0.45 \\
+WordPiece & 3.807 & 1.635 & 83.0 & 10.21 & 0.556 & 0.06 & 0.0 & 0.073 & 1.72 \\
+Unigram & 3.697 & 1.683 & 99.1 & 10.29 & 0.558 & 0.10 & 30.5 & 0.009 & 8.85 \\
+Word-level & 5.154 & 1.208 & 97.8 & 8.40 & 0.360 & 17.35 & 0.0 & 0.299 & 3.66 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Intrinsic tokenizer metrics, Noisy code test text (first 2M characters). Fertility: tokens per whitespace word; Used: \% of the vocabulary that appears; Entropy: unigram token entropy (bits); R\'enyi: R\'enyi efficiency ($\alpha=2$); RT: \% of 200-character windows that round-trip exactly; CER: mean character error rate after decoding; MB/s: encoding speed.}
+\label{tab:tok-intrinsic-noisy_code}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Tokenizer & Chars/tok & Fertility & Used & Entropy & R\'enyi & [UNK] & RT & CER & MB/s \\
+\midrule
+Byte-level BPE & 3.111 & 3.233 & 91.3 & 10.49 & 0.664 & -- & 100.0 & 0.000 & 0.45 \\
+WordPiece & 3.240 & 3.105 & 76.7 & 8.83 & 0.494 & 0.38 & 0.0 & 0.344 & 1.58 \\
+Unigram & 3.413 & 2.948 & 84.4 & 9.59 & 0.528 & 0.73 & 0.0 & 0.173 & 10.02 \\
+Word-level & 5.335 & 1.886 & 66.2 & 7.64 & 0.357 & 17.69 & 0.0 & 0.554 & 3.98 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Intrinsic tokenizer metrics, Mixed test text (first 2M characters). Fertility: tokens per whitespace word; Used: \% of the vocabulary that appears; Entropy: unigram token entropy (bits); R\'enyi: R\'enyi efficiency ($\alpha=2$); RT: \% of 200-character windows that round-trip exactly; CER: mean character error rate after decoding; MB/s: encoding speed.}
+\label{tab:tok-intrinsic-mixed}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Tokenizer & Chars/tok & Fertility & Used & Entropy & R\'enyi & [UNK] & RT & CER & MB/s \\
+\midrule
+Byte-level BPE & 3.254 & 2.538 & 94.4 & 10.68 & 0.653 & -- & 100.0 & 0.000 & 0.44 \\
+WordPiece & 3.476 & 2.376 & 83.6 & 9.62 & 0.535 & 0.04 & 0.0 & 0.230 & 1.61 \\
+Unigram & 3.477 & 2.376 & 92.8 & 10.05 & 0.553 & 0.11 & 12.5 & 0.109 & 9.07 \\
+Word-level & 5.281 & 1.564 & 91.4 & 8.23 & 0.357 & 17.97 & 0.0 & 0.452 & 3.77 \\
+\bottomrule
+\end{tabular}
+\end{table}

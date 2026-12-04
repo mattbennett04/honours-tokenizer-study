@@ -1,0 +1,26 @@
+{
+  "domain": "nl",
+  "tokenizer": "bpe",
+  "tokenizer_dir": "gui_trained_tokenizers",
+  "vocab_size": 1000,
+  "n_params": 46816,
+  "best_val_loss": 7.768600702285767,
+  "best_val_ppl": 2365.1594,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 4.69131397369296,
+      "val_loss": 7.768600702285767,
+      "epoch_time_s": 1.4
+    }
+  ],
+  "train_wall_clock_s": 1,
+  "config": {
+    "vocab_size": 1000,
+    "context_len": 64,
+    "n_layer": 1,
+    "n_head": 1,
+    "n_embd": 32,
+    "dropout": 0.1
+  }
+}

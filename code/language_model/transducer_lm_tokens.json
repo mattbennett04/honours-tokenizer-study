@@ -1,0 +1,58 @@
+{
+  "args": {
+    "domain": [
+      "nl",
+      "code",
+      "noisy_nl",
+      "noisy_code",
+      "mixed"
+    ],
+    "corpus_dir": "corpus",
+    "tokenizer_dir": "trained_tokenizers",
+    "checkpoint_dir": "language_model/checkpoints",
+    "batch_size": 128,
+    "max_chars": 10000000,
+    "stride": 128,
+    "n_boot": 2000,
+    "seed": 42,
+    "output_dir": "language_model",
+    "tokens_only": true
+  },
+  "results": {
+    "nl": {
+      "chars": 10000000,
+      "chunks": 2041963,
+      "bpe_tokens": 2813890,
+      "chunks_different": 0,
+      "identical": true
+    },
+    "code": {
+      "chars": 10000000,
+      "chunks": 2105277,
+      "bpe_tokens": 2957177,
+      "chunks_different": 0,
+      "identical": true
+    },
+    "noisy_nl": {
+      "chars": 10000000,
+      "chunks": 2041986,
+      "bpe_tokens": 2869026,
+      "chunks_different": 0,
+      "identical": true
+    },
+    "noisy_code": {
+      "chars": 10000000,
+      "chunks": 2125108,
+      "bpe_tokens": 2999840,
+      "chunks_different": 0,
+      "identical": true
+    },
+    "mixed": {
+      "chars": 10000000,
+      "chunks": 2098351,
+      "bpe_tokens": 3036893,
+      "chunks_different": 0,
+      "identical": true
+    }
+  }
+}

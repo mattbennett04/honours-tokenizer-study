@@ -1,0 +1,48 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Paired tests over the test documents. Upper blocks: difference in bits per character (A $-$ B) with its 95\% paired bootstrap interval and the Wilcoxon signed-rank $p$-value on the per-document values, for the grid and the ablation. Lower blocks: difference in clean-to-noisy BPC degradation, in percentage points. The intervals cover test-set variance only (one training run per model).}
+\label{tab:lm-significance}
+\begin{tabular}{lllrrr}
+\toprule
+Domain & A & B & $\Delta$ & 95\% CI & Wilcoxon $p$ \\
+\midrule
+NL & Byte-level BPE & WordPiece & +0.043 & [+0.039, +0.048] & $<$0.001 \\
+NL & Byte-level BPE & Unigram & -0.021 & [-0.025, -0.016] & $<$0.001 \\
+NL & WordPiece & Unigram & -0.064 & [-0.068, -0.060] & $<$0.001 \\
+Code & Byte-level BPE & WordPiece & +0.273 & [+0.242, +0.309] & $<$0.001 \\
+Code & Byte-level BPE & Unigram & +0.145 & [+0.118, +0.182] & $<$0.001 \\
+Code & WordPiece & Unigram & -0.128 & [-0.156, -0.103] & $<$0.001 \\
+Noisy NL & Byte-level BPE & WordPiece & +0.058 & [+0.053, +0.063] & $<$0.001 \\
+Noisy NL & Byte-level BPE & Unigram & -0.032 & [-0.037, -0.028] & $<$0.001 \\
+Noisy NL & WordPiece & Unigram & -0.090 & [-0.095, -0.086] & $<$0.001 \\
+Noisy code & Byte-level BPE & WordPiece & +0.294 & [+0.259, +0.335] & $<$0.001 \\
+Noisy code & Byte-level BPE & Unigram & +0.163 & [+0.135, +0.203] & $<$0.001 \\
+Noisy code & WordPiece & Unigram & -0.131 & [-0.161, -0.101] & $<$0.001 \\
+Mixed & Byte-level BPE & WordPiece & +0.151 & [+0.122, +0.178] & $<$0.001 \\
+Mixed & Byte-level BPE & Unigram & +0.026 & [+0.008, +0.042] & 0.001 \\
+Mixed & WordPiece & Unigram & -0.125 & [-0.146, -0.103] & $<$0.001 \\
+\midrule
+NL & Byte-level BPE & WordPiece (byte-level) & -0.008 & [-0.011, -0.006] & $<$0.001 \\
+NL & BPE (BERT) & WordPiece & -0.019 & [-0.022, -0.016] & $<$0.001 \\
+NL & Byte-level BPE & BPE (BERT) & +0.062 & [+0.057, +0.067] & $<$0.001 \\
+NL & WordPiece (byte-level) & WordPiece & +0.051 & [+0.047, +0.056] & $<$0.001 \\
+NL & Byte-level BPE & BPE (punct.) & +0.004 & [+0.002, +0.006] & $<$0.001 \\
+NL & BPE (punct.) & BPE (BERT) & +0.058 & [+0.053, +0.063] & $<$0.001 \\
+Code & Byte-level BPE & WordPiece (byte-level) & +0.009 & [-0.000, +0.021] & 0.011 \\
+Code & BPE (BERT) & WordPiece & -0.001 & [-0.009, +0.007] & 0.121 \\
+Code & Byte-level BPE & BPE (BERT) & +0.274 & [+0.240, +0.314] & $<$0.001 \\
+Code & WordPiece (byte-level) & WordPiece & +0.264 & [+0.233, +0.300] & $<$0.001 \\
+Code & Byte-level BPE & BPE (punct.) & +0.110 & [+0.099, +0.122] & $<$0.001 \\
+Code & BPE (punct.) & BPE (BERT) & +0.164 & [+0.133, +0.201] & $<$0.001 \\
+\midrule
+NL noise & Byte-level BPE & WordPiece & +0.57 & [+0.44, +0.70] & $<$0.001 \\
+NL noise & Byte-level BPE & Unigram & -0.46 & [-0.59, -0.33] & $<$0.001 \\
+NL noise & WordPiece & Unigram & -1.03 & [-1.17, -0.90] & $<$0.001 \\
+\midrule
+Code noise & Byte-level BPE & WordPiece & +0.61 & [+0.08, +1.23] & $<$0.001 \\
+Code noise & Byte-level BPE & Unigram & +0.54 & [+0.06, +1.06] & $<$0.001 \\
+Code noise & WordPiece & Unigram & -0.08 & [-0.43, +0.26] & 0.916 \\
+\bottomrule
+\end{tabular}
+\end{table}

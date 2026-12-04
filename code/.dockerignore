@@ -1,0 +1,22 @@
+# Keep the build context small: data, models and generated files are mounted at run time
+# (see docker-compose.yml) or not needed in the images at all.
+.git
+**/__pycache__
+**/*.pyc
+*.tar.gz
+
+corpus/
+clean/
+data/
+notes/
+plots/
+experiments/
+
+trained_tokenizers/
+gui_trained_tokenizers/
+language_model/checkpoints/
+language_model/gui_checkpoints/
+gui/backend/uploads/
+
+gui/frontend/node_modules/
+gui/frontend/dist/

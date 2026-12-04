@@ -1,0 +1,47 @@
+
+NL
+  Tokenizer        Overlap BPC Strided BPC   Change  Overlap noUNK  Strided noUNK
+  byte_level_bpe        2.3453      2.3544   +0.39%         2.3453         2.3544
+  wordpiece             2.3023      2.3245   +0.97%         2.3020         2.3243
+  unigram               2.3698      2.3844   +0.61%         2.3691         2.3837
+  word_level            1.7565      1.7864   +1.70%         2.1073         2.1441
+  ranking by bits_per_char: same  overlapping=['word_level', 'wordpiece', 'byte_level_bpe', 'unigram']  strided=['word_level', 'wordpiece', 'byte_level_bpe', 'unigram']
+  ranking by bits_per_char_excl_unk: same  overlapping=['word_level', 'wordpiece', 'byte_level_bpe', 'unigram']  strided=['word_level', 'wordpiece', 'byte_level_bpe', 'unigram']
+
+CODE
+  Tokenizer        Overlap BPC Strided BPC   Change  Overlap noUNK  Strided noUNK
+  byte_level_bpe        2.7487      2.7589   +0.37%         2.7487         2.7589
+  wordpiece             2.4755      2.4865   +0.44%         2.4744         2.4853
+  unigram               2.6116      2.6345   +0.88%         2.6099         2.6327
+  word_level            1.3657      1.3811   +1.13%         1.8065         1.8270
+  ranking by bits_per_char: same  overlapping=['word_level', 'wordpiece', 'unigram', 'byte_level_bpe']  strided=['word_level', 'wordpiece', 'unigram', 'byte_level_bpe']
+  ranking by bits_per_char_excl_unk: same  overlapping=['word_level', 'wordpiece', 'unigram', 'byte_level_bpe']  strided=['word_level', 'wordpiece', 'unigram', 'byte_level_bpe']
+
+NOISY_NL
+  Tokenizer        Overlap BPC Strided BPC   Change  Overlap noUNK  Strided noUNK
+  byte_level_bpe        2.4330      2.4418   +0.36%         2.4330         2.4418
+  wordpiece             2.3752      2.4008   +1.08%         2.3748         2.4005
+  unigram               2.4707      2.4869   +0.66%         2.4700         2.4862
+  word_level            1.7612      1.7963   +2.00%         2.1451         2.1879
+  ranking by bits_per_char: same  overlapping=['word_level', 'wordpiece', 'byte_level_bpe', 'unigram']  strided=['word_level', 'wordpiece', 'byte_level_bpe', 'unigram']
+  ranking by bits_per_char_excl_unk: same  overlapping=['word_level', 'wordpiece', 'byte_level_bpe', 'unigram']  strided=['word_level', 'wordpiece', 'byte_level_bpe', 'unigram']
+
+NOISY_CODE
+  Tokenizer        Overlap BPC Strided BPC   Change  Overlap noUNK  Strided noUNK
+  byte_level_bpe        2.7696      2.7806   +0.40%         2.7696         2.7806
+  wordpiece             2.4786      2.4875   +0.36%         2.4771         2.4860
+  unigram               2.6185      2.6371   +0.71%         2.6168         2.6352
+  word_level            1.3738      1.3910   +1.25%         1.8125         1.8361
+  ranking by bits_per_char: same  overlapping=['word_level', 'wordpiece', 'unigram', 'byte_level_bpe']  strided=['word_level', 'wordpiece', 'unigram', 'byte_level_bpe']
+  ranking by bits_per_char_excl_unk: same  overlapping=['word_level', 'wordpiece', 'unigram', 'byte_level_bpe']  strided=['word_level', 'wordpiece', 'unigram', 'byte_level_bpe']
+
+MIXED
+  Tokenizer        Overlap BPC Strided BPC   Change  Overlap noUNK  Strided noUNK
+  byte_level_bpe        2.8242      2.8445   +0.72%         2.8242         2.8445
+  wordpiece             2.6734      2.7003   +1.01%         2.6729         2.6999
+  unigram               2.8016      2.8293   +0.99%         2.8015         2.8292
+  word_level            1.6362      1.6627   +1.62%         2.1757         2.2110
+  ranking by bits_per_char: same  overlapping=['word_level', 'wordpiece', 'unigram', 'byte_level_bpe']  strided=['word_level', 'wordpiece', 'unigram', 'byte_level_bpe']
+  ranking by bits_per_char_excl_unk: same  overlapping=['word_level', 'wordpiece', 'unigram', 'byte_level_bpe']  strided=['word_level', 'wordpiece', 'unigram', 'byte_level_bpe']
+
+Ranking unchanged in every domain: True

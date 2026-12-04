@@ -1,0 +1,5 @@
+MERGES:
+[('e', ' '), ('t', 'h'), ('th', 'e ')]
+
+TEXT:
+the the the

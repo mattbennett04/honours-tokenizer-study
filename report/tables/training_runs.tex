@@ -1,0 +1,36 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Language model training runs: epochs before early stopping and the best validation loss.}
+\label{tab:training-runs}
+\begin{tabular}{llrrrr}
+\toprule
+Domain & Tokenizer & Epochs & Best val.\ loss & Best val.\ PPL & Parameters \\
+\midrule
+NL & Byte-level BPE & 4 & 5.763 & 318.4 & \num{13817856} \\
+ & WordPiece & 4 & 6.173 & 479.8 & \num{13817856} \\
+ & Unigram & 4 & 6.358 & 577.1 & \num{13817856} \\
+ & Word-level & 4 & 6.139 & 463.5 & \num{13817856} \\
+\midrule
+Code & Byte-level BPE & 4 & 6.712 & 822.2 & \num{13817856} \\
+ & WordPiece & 4 & 5.948 & 383.1 & \num{13817856} \\
+ & Unigram & 4 & 6.851 & 944.8 & \num{13817856} \\
+ & Word-level & 4 & 5.198 & 180.9 & \num{13817856} \\
+\midrule
+Noisy NL & Byte-level BPE & 4 & 5.852 & 347.9 & \num{13817856} \\
+ & WordPiece & 4 & 6.272 & 529.5 & \num{13817856} \\
+ & Unigram & 4 & 6.488 & 657.2 & \num{13817856} \\
+ & Word-level & 4 & 6.144 & 466.1 & \num{13817856} \\
+\midrule
+Noisy code & Byte-level BPE & 4 & 6.568 & 711.8 & \num{13817856} \\
+ & WordPiece & 4 & 5.864 & 352.0 & \num{13817856} \\
+ & Unigram & 4 & 6.687 & 802.1 & \num{13817856} \\
+ & Word-level & 4 & 5.363 & 213.4 & \num{13817856} \\
+\midrule
+Mixed & Byte-level BPE & 4 & 6.433 & 622.1 & \num{13817856} \\
+ & WordPiece & 4 & 6.321 & 556.0 & \num{13817856} \\
+ & Unigram & 4 & 6.811 & 907.9 & \num{13817856} \\
+ & Word-level & 4 & 5.845 & 345.6 & \num{13817856} \\
+\bottomrule
+\end{tabular}
+\end{table}

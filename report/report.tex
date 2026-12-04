@@ -1,0 +1,1166 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper, textwidth=15cm, top=3cm, bottom=3cm]{geometry}
+\usepackage[%
+  backend=biber,
+  style=numeric-comp,
+  urldate=iso,
+  seconds=true,
+  mincitenames=1,
+  maxcitenames=3,
+  maxbibnames=99,
+]{biblatex}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta}
+\usepackage{array}
+\usepackage{siunitx}
+\sisetup{group-separator={\,}, group-minimum-digits=4}
+\usepackage{suncsaid}
+\usepackage[colorlinks=true, allcolors=blue!50!black]{hyperref}
+% ragged-right table columns, so narrow cells are not stretched or hyphenated
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% no single line stranded at the top or bottom of a page
+\widowpenalty=10000
+\clubpenalty=10000
+
+\addbibresource{refs.bib}
+% ragged-right bibliography, so long URLs are not stretched with spaces
+\appto{\bibsetup}{\raggedright}
+\graphicspath{{../26913348-BVDM1-src/plots/}}
+
+\title{Tokenizer Design and Its Impact on Downstream Language Model Performance}
+\author{Matthew Bennett \\ Student Number: 26913348 \\ Project Code: BVDM1 \\ Supervisor: Brink van der Merwe}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Large language models do not process raw text directly: a tokenizer converts the input into a sequence of token IDs. Despite being central to these models, tokenizer design is often inherited rather than chosen for a particular task. To what extent does this choice influence model performance? I aim to investigate this by comparing complete tokenization pipelines, including their normalisers, pre-tokenizers, subword algorithms and vocabularies, while keeping the training data, model architecture and training procedure fixed. Four tokenizers (byte-level BPE, WordPiece, Unigram and a word-level baseline) were trained with vocabularies of \num{8000} tokens across five domains: natural language (NL), source code, noisy versions of both and a 60/40 mixture. The datasets were constructed from approximately 1\,GB each of Wikipedia text and source code, and a 13.8-million-parameter GPT-style model was trained for each of the 20 tokenizer-domain combinations. The tokenizers were evaluated on compression ratio, [UNK] rate, stability under noise and alignment with code syntax, while model performance was measured in bits per character. Among the subword pipelines, BERT-style WordPiece performed best across all five domains, achieving 2.30 bits per character on NL and 2.48 on code, compared with 2.35 and 2.75 for byte-level BPE. However, a $2\times2$ ablation that exchanged the pre-tokenization configurations suggests that this advantage comes mainly from lowercasing, removing whitespace and splitting punctuation, rather than from the subword algorithm itself. The word-level baseline achieved the lowest scores overall, but 21--29\% of test characters were represented by [UNK] tokens, meaning that the model did not have to predict their original contents. The experiments show performance differences of up to 11\% between pipelines at a fixed model size. More importantly, they show that preprocessing choices can matter more than the subword algorithm, and that an improvement in bits per character may partly reflect information loss rather than better modelling.
+\end{abstract}
+
+%-------------------------------------------------------------------------------
+% 1. Introduction
+%-------------------------------------------------------------------------------
+
+\section{Introduction}
+
+Language models need a way to represent arbitrary text using a finite vocabulary.\footnote{This report uses British spelling, except for \textit{tokenizer} and its related words, which follow the spelling of the libraries and the literature it builds on.} Subword tokenization methods, such as Byte Pair Encoding (BPE)~\cite{sennrich2016bpe}, WordPiece~\cite{schuster2012japanese, wu2016gnmt} and Unigram~\cite{kudo2018subword}, address this problem by dividing text into smaller units. Although tokenization is an essential part of large language models, the tokenizer is often inherited from an existing design rather than developed for a particular task. Once a model has been pretrained, its tokenizer also cannot easily be changed. Despite this, the effects of tokenizer design have received relatively little attention~\cite{bostrom2020suboptimal}.
+
+Tokenizer choice matters because different ways of splitting text may preserve or obscure its underlying structure. For example, as shown in \S\ref{sec:method}, the word \textit{unbelievably} can be split into five or six tokens. Since the model processes these tokens rather than individual letters, even a task such as counting the letters in a word can become more difficult. Tokenization also determines the length of the input sequence, which affects computational cost, and may influence how well a model handles noisy text or changes in domain. The tokenizer is therefore not simply a neutral preprocessing step: the way it represents text can affect the behaviour of the model that uses it.
+
+This raises the central research question: how much of a large language model's performance and behaviour is actually determined by this fixed, overlooked layer? This project aims to answer this by isolating the tokenization pipeline as the primary experimental variable while keeping model architecture, training procedure and data fixed. A tokenization pipeline is more than a subword algorithm: it includes the normaliser (for example, lowercasing), the pre-tokenizer that splits text before the algorithm runs, and the vocabulary learned from the data. Each pipeline is compared as a whole based on how it is used in practice, and \S\ref{sec:method} lists how the pipelines differ.
+
+The second objective is to explore the theoretical foundations of tokenization. Recent work has shown that subword algorithms such as BPE can be formalised using finite automata and transducers. In particular, a fixed merge list gives a transducer of constant size that tokenizes text in linear time~\cite{berglund2024dfa}. This provides a formal framework for analysing tokenization behaviour.
+
+The broader motivation for this research project is that if tokenizer design significantly affects model performance, robustness, and efficiency, then selecting and improving a tokenization pipeline suited to the task and domain may provide a relatively low-cost way to improve large language models.
+
+Existing work either adopts a tokenizer without evaluating the choice, or compares tokenizers at a scale where each model is expensive to train, and the studies surveyed in \S\ref{sec:lit} do not compare strongly lossy pipelines, which lowercase text, drop whitespace or replace words with [UNK], with lossless ones, normaliser and pre-tokenizer included, across natural language, code and mixed text under otherwise identical conditions, and this project addresses that gap.
+
+This project addresses the following research questions:
+
+\begin{enumerate}
+  \item[\textbf{RQ1}] How does the choice of tokenization pipeline affect downstream model performance when model architecture and training conditions are held constant?
+  \item[\textbf{RQ2}] How does tokenizer design influence sequence length and computational efficiency?
+  \item[\textbf{RQ3}] How sensitive are different tokenizers to domain shifts between natural language (NL) and source code?
+  \item[\textbf{RQ4}] Can an automata-based tokenizer match or outperform standard tokenizers in efficiency and robustness? (A transducer built from the byte-level BPE merge rules is compared with byte-level BPE in \S\ref{sec:transducer-results}.)
+\end{enumerate}
+
+The main contributions are:
+\begin{itemize}
+  \item an empirical comparison of complete tokenization pipelines, normaliser and pre-tokenizer included, across natural language and source code, using a reproducible pipeline and a grid of 20 language models that differ only in their pipeline;
+  \item a $2\times2$ ablation showing that the advantage of the BERT-style WordPiece pipeline over byte-level BPE comes mostly from its normaliser and pre-tokenizer rather than from the subword algorithm, extending to a lossy BERT-style set-up and to code earlier findings that pre-tokenization matters more than the algorithm~\cite{velayuthan2025egalitarian, wegmann2025tokenization};
+  \item measurements of how much a pipeline's bits-per-character score improves when it discards information, such as case, whitespace or whole words, confirming that irreversible tokenization inflates language-model scores~\cite{mielke2021between}, so tokenizers have to be compared together with the share of text each one cannot represent;
+  \item an implementation of the tokenizing transducer of Berglund et al.~\cite{berglund2024dfa}, built from the byte-level BPE merges, which gives exactly the same tokens as BPE and is compared with it on speed.
+\end{itemize}
+
+%-------------------------------------------------------------------------------
+% 2. Literature Survey
+%-------------------------------------------------------------------------------
+
+\section{Literature Survey}
+\label{sec:lit}
+
+Tokenization plays an important role in how large language models represent and process text, and therefore influences downstream performance~\cite{bostrom2020suboptimal}. The tokenizer may fail to capture the underlying structure of text, meaning that tokenization is not necessarily a neutral preprocessing step and may introduce biases that affect model behaviour.
+
+Most existing work focuses on subword tokenization methods such as BPE, WordPiece, and Unigram. Sennrich et al.~\cite{sennrich2016bpe} introduced BPE-style subword segmentation for neural machine translation to address rare and unknown words. Devlin et al.~\cite{devlin2019bert} used WordPiece tokenization in BERT (Bidirectional Encoder Representations from Transformers), while Radford et al.~\cite{radford2019gpt2} used byte-level BPE in GPT-2 (Generative Pre-trained Transformer 2). However, these model papers mainly adopt a tokenizer rather than evaluate the choice of tokenizer. Kudo and Richardson~\cite{kudo2018sentencepiece} introduced SentencePiece, a language-independent tokenization framework that implements both Unigram~\cite{kudo2018subword} and BPE and allows tokenizers to be trained directly on raw text. However, their work primarily focused on developing and validating the framework rather than directly comparing tokenization methods across different tasks and domains.
+
+Comparative studies have shown that tokenizer choice can affect model performance. Bostrom and Durrett~\cite{bostrom2020suboptimal} found that BPE's greedy procedure can produce suboptimal segmentations, whereas Unigram tokenization produces subword units that align more closely with morphological structure and can improve downstream task performance.
+
+Two recent studies investigate tokenizer choice under controlled conditions. Ali et al.~\cite{ali2024tokenizer} trained large language models while varying the tokenizer algorithms and configurations, keeping the model architecture and other training settings fixed. They found that tokenizer choice can significantly affect downstream performance and training costs. They also found that common intrinsic metrics, such as fertility~\cite{rust2021good} and parity~\cite{petrov2023unfair}, do not always predict downstream performance, making them unreliable proxies for evaluating tokenizer quality~\cite{ali2024tokenizer}. Their models had 2.6 billion parameters, were trained mainly on English and multilingual European text and were evaluated on natural-language tasks. However, their study does not investigate how tokenizer choice behaves on source code or on text that mixes the two. Meister~\cite{meister2026tokeval} distinguishes between \emph{intrinsic} evaluation, which uses only the tokenizer and a corpus, and \emph{extrinsic} evaluation, which measures a model trained with the tokenizer, for example by its bits per byte. The TokEval suite introduces code-specific structural metrics, including the alignment of token boundaries with syntax tree leaves and the fragmentation of identifiers. Its controlled pretraining experiments found that information-theoretic metrics, such as R\'enyi efficiency~\cite{zouhar2023tokenization}, correlate strongly with language-modelling performance (Spearman $|\rho|$ up to 0.80), while structure-sensitive metrics correlated with downstream task accuracy. This project uses the same split between intrinsic and extrinsic evaluation and several of the same code metrics, but applies them to four tokenizer families across natural language, code and mixed text, at a model size small enough to train one model per tokenizer and domain.
+
+Other controlled studies have highlighted the importance of tokenizer design choices. Schmidt et al.~\cite{schmidt2024tokenization} found that reducing the number of tokens does not necessarily improve downstream performance and demonstrated the importance of pre-tokenization. Velayuthan and Sarveswaran~\cite{velayuthan2025egalitarian} found that pre-tokenization plays a more critical role than the subword algorithm when representing languages with complex scripts. Similarly, Wegmann et al.~\cite{wegmann2025tokenization} found that the pre-tokenizer had the largest overall effect on downstream performance among the tokenizer settings they investigated.
+
+Several studies have examined how tokenizer design affects the performance of models trained on source code. Dagan et al.~\cite{dagan2024getting} investigated the effects of vocabulary size, pre-tokenization rules and training data, finding that all three can influence generation speed, effective context length and downstream performance. They also proposed Punct, a pre-tokenization method that separates punctuation from words. However, their experiments did not provide conclusive evidence that separating syntax from semantics more explicitly improves model performance. Chirkova and Troshin~\cite{chirkova2023codebpe} considered a related question by comparing BPE and UnigramLM on source code, with particular attention to how punctuation is grouped. They found that grouping punctuation characters produced shorter token sequences without reducing downstream performance. UnigramLM was also generally preferable to BPE and gave more reasonable segmentations of some identifiers. More recently, TokSuite~\cite{altintas2026toksuite} examined tokenizer robustness by training fourteen models under the same conditions, changing only the tokenizer, and evaluating their performance on perturbed inputs across five languages.
+
+When comparing language models trained with different tokenizers, perplexity is not necessarily a fair measure of performance. Since perplexity is calculated per token, its value depends partly on how the tokenizer divides the text. One way to avoid this problem is to measure the total surprisal of the same text~\cite{mielke2019kind}, which can then be normalised by the number of characters or bytes. Radford et al.~\cite{radford2019gpt2} used byte-level BPE, which allows arbitrary text to be represented, and reported results in bits per byte and bits per character. I therefore use bits per character as the main evaluation metric in this project. However, this introduces another problem: tokenizers that discard information may achieve better scores simply because they have less information to predict. To account for this, I also measure the proportion of text represented by unknown tokens ([UNK]) and whether the original input can be reconstructed from the token sequence.
+
+Tokenizer design also affects computational efficiency. Transformer computational costs increase with sequence length, so tokenizers that produce shorter sequences can reduce training and inference costs. Ali et al.~\cite{ali2024tokenizer} found that training costs depend on both tokenizer fertility and vocabulary size, with inefficient tokenization increasing costs by up to 68\% in their multilingual experiments. However, reducing sequence length does not necessarily improve downstream performance or preserve the underlying structure of the text.
+
+A small change to the input text, such as a misspelled word, can change how a tokenizer splits that text into tokens. This is particularly relevant for deterministic tokenizers such as standard BPE, which always produce the same segmentation for a given input. Provilkov et al.~\cite{BPEDropout} investigated this problem by introducing BPE-dropout, a method that randomly skips merge operations during training. This allows the model to encounter different segmentations of the same word rather than always seeing a fixed sequence of tokens. They found that this approach improved translation quality and made models more robust to misspellings. These results suggest that the way a tokenizer segments noisy text is worth examining. In this project, this is investigated by measuring how token sequences change when noise is introduced and how these changes affect language-model performance.
+
+Natural language and source code differ in ways that may affect how well a tokenizer performs on each. Hindle et al.~\cite{hindle2012naturalness} used $n$-gram language models to show that source code is more repetitive and predictable than natural language. Code also relies more heavily on symbols and syntax, which gives it a different structure from ordinary text. These differences raise the question of whether tokenizers designed for natural language are equally suitable for code. Meister~\cite{meister2026tokeval} considers this by introducing evaluation metrics specific to code, including syntax alignment and identifier fragmentation. This provides further motivation for comparing tokenizer performance across both natural language and source code under controlled experimental conditions.
+
+Recent work has also explored tokenization from a formal perspective. Berglund and van der Merwe~\cite{berglund2023formalizing} formalised BPE tokenization as implemented by SentencePiece and Hugging Face, while Berglund et al.~\cite{berglund2024dfa} developed a method for constructing finite automata and subsequential transducers that represent BPE tokenization. Cognetta and Okazaki~\cite{cognetta2025tokenization} further demonstrated that both BPE and WordPiece's longest-match algorithm can be represented using finite-state transducers, with applications to guided generation. However, these studies primarily focus on formal representations and algorithmic construction rather than empirical comparisons of tokenization efficiency and downstream model performance.
+
+Taken together, the literature establishes three foundations on which this project builds: the development of widely used subword tokenization methods, evidence that tokenizer choice affects model performance and that intrinsic metrics do not always predict downstream results, and formal representations of BPE using finite automata. However, the studies reviewed here do not provide a systematic comparison of complete tokenization pipelines, including normalisation and pre-tokenization, that specifically examines information loss across natural language, source code and mixed text under identical experimental conditions. This project addresses this gap by comparing four tokenization pipelines across five domains, evaluating both downstream model performance and information preservation, and benchmarking an automata-based implementation of BPE against standard implementations.
+
+%-------------------------------------------------------------------------------
+% 3. Data Collection and Preprocessing
+%-------------------------------------------------------------------------------
+
+\section{Data Collection and Preprocessing}
+\label{sec:data}
+
+This section describes where the text comes from, how it was cleaned, how the noisy and mixed domains were built from it, and how it was split into training, validation and test files.
+
+\subsection{Data Sources}
+
+This project uses two kinds of text: natural language (NL) and source code. Both were collected with scrapers written for the project that stream a public dataset from the Hugging Face Hub~\cite{HuggingFaceDatasets} and write each document to disk until a byte target of about 1\,GB per domain is reached. This is large enough to train an \num{8000}-token vocabulary and still leaves most of the text unused by any single model, so the training, validation and test text never have to overlap.
+
+\textbf{Natural language.} The NL corpus comes from the English Wikipedia snapshot of 1 November 2023 (\texttt{wikimedia/wikipedia}, config \texttt{20231101.en})~\cite{WikipediaHF, WikipediaDumps}. Streaming stopped at \num{1024.0}\,MB, which gave \num{246834} articles. Wikipedia was chosen because it is well edited, covers many topics and is openly licensed.
+
+\textbf{Source code.} The code corpus comes from \texttt{codeparrot/github-code-clean}~\cite{CodeParrotGithubClean}, a cleaned collection of public GitHub files. It was used instead of The Stack~\cite{TheStack} because The Stack is gated behind a login and acceptance of its terms of use, while this collection can be streamed without one. Seven languages were kept: Python, JavaScript, Java, C\#, C++, PHP and C. These are the languages that the mirror offers as separate subsets, and each receives a share of the 1\,GB target in proportion to fixed weights (JavaScript 28\%, Python 22\%, Java 13\%, C\# 12\%, C++ 10\%, PHP 8\%, C 7\%). Streaming stopped at \num{1024.5}\,MB.
+
+\subsection{Cleaning}
+
+Separate cleaning scripts are used for each domain, as the type of noise that needs to be removed differs between natural language and code.
+
+\textbf{NL cleaning.} The NL cleaning script removes the content of each article from the first appendix heading (``References'', ``See also'', ``External links'' and similar) onwards, as these sections usually contain lists of links rather than natural language. It then removes URLs, citation markers such as \texttt{[1]}, \texttt{[edit]} links and bullet characters, drops lines that do not contain a word of at least three letters, and collapses repeated spaces and blank lines. Articles shorter than 200 characters after cleaning are dropped, and exact duplicates are removed by comparing SHA-256 hashes. After cleaning, 91.5\% of the raw natural language characters remained.
+
+\textbf{Code cleaning.} Cleaning source code requires a different approach from cleaning natural language. In particular, indentation and line breaks cannot be removed without potentially changing the structure of the code. The cleaning script therefore leaves the contents of each file unchanged and instead filters out files that could introduce unwanted patterns during tokenizer training. These include very short or unusually large files, minified or generated code, copies of third-party code and exact duplicates. Appendix~\ref{app:dataset} describes the six filters and the reasoning behind each.
+
+After cleaning, the NL corpus holds \num{243827} documents and the code corpus \num{137545}. Every corpus file stores its documents separated by a \texttt{<|endofdoc|>} marker.
+
+\subsection{Noise Augmentation and Mixed Corpus}
+
+Two noisy domains were created to see how each tokenizer handles noisy input. They were produced by taking copies of the original corpus and injecting changes into a proportion of the data. Different types of noise were applied to each domain to account for the difference between the structure of natural language and code. The specific operations used for each domain are described in Appendix~\ref{app:dataset}.
+
+Four noise levels were generated: 0\%, 1\%, 3\% and 5\%. The experiments focus on the medium noise level of 3\%, which affected 95.4\% of NL training documents and 98.7\% of code training documents. Still, most of the content within each document remained unchanged. Only the medium level is generated by default, because the code noise script runs at only around 0.11\,MB/s and all four levels over the full code corpus take about twelve hours.
+
+The \emph{mixed} domain combines NL and code at a 60/40 ratio by characters. Documents were shuffled with a fixed seed and then interleaved in blocks of 20 documents. This allows the mixed text to alternate between prose and code at document boundaries rather than mid-document. This keeps both domains intact and gives a more realistic mix than splicing sentences together.
+
+Therefore, there are five domains used within this report: NL, code, noisy NL, noisy code and mixed.
+
+\subsection{Train, Validation and Test Splits}
+
+Both corpora were shuffled using a fixed seed of 42 and divided by document into training, test and validation sets, with an 80/10/10 split. The noisy datasets use the same documents as their corresponding clean splits, while the mixed datasets are constructed from the matching clean splits. This ensures that no test document appears in a training set. However, only exact duplicates were removed during cleaning. Near-duplicates, such as different versions of the same source code file, may therefore appear in both training and test sets. Table~\ref{tab:dataset-splits} in Appendix~\ref{app:dataset} gives the size of each split. The NL training set contains 782 million characters, compared with 841 million for code. Since collecting the data again from the original sources may produce slightly different corpora, I froze the datasets and recorded their checksums in a manifest (Appendix~\ref{app:dataset}).
+
+%-------------------------------------------------------------------------------
+% 4. Exploratory Data Analysis
+%-------------------------------------------------------------------------------
+
+\section{Exploratory Data Analysis}
+\label{sec:eda}
+
+Before training the tokenizers, I examined the full cleaned corpora using exploratory data analysis (EDA). The aim was to identify differences in the text that might affect how the tokenizers use their fixed vocabulary. I measured word lengths, counting words as whitespace-separated strings, along with the frequency of non-alphanumeric symbols and the rate at which new words appeared. For both corpora, I also examined indentation and identifier naming styles. Repeated text segments were measured across the corpora. These properties are useful when comparing tokenizers because they affect what can be represented by a single token. A long identifier, for example, may need to be split into several smaller units, whereas frequently occurring symbols may be included directly in the vocabulary. I use the EDA results in \S\ref{sec:results} to help explain differences in fragmentation, [UNK] rates and alignment with code syntax. The corresponding figures are in Appendix~\ref{app:figures}.
+
+\subsection{Corpus Statistics}
+
+The NL corpus contains 157.8 million whitespace-separated words across 6.1 million lines, while the code corpus contains 98.3 million words across 30.8 million lines. Code has roughly five times as many lines, despite having fewer words overall. This is not surprising, since individual lines of code are often short and may contain only a single statement. We also find a difference in average word length: 5.20 characters for NL compared with 7.86 for code.
+
+Figure~\ref{fig:eda-overview} compares three properties of the two corpora that may help explain their different tokenization behaviour. Panel (a) shows the distribution of word lengths. In NL, three-character words are the most frequent, making up 17.9\% of all words, and only 0.4\% are longer than 15 characters. This distribution is expected, as short words such as ``the'' and ``of'' appear often in natural language. The distribution for code looks quite different. Single-character words account for 17.4\% of the corpus, partly due to operators, brackets and single-letter variable names. But code also contains a much larger proportion of long words, with 14.3\% containing at least 15 characters. Many of these are compound identifiers or dotted paths, such as \texttt{System.out.println} and \texttt{calculateTokenFrequency}. Given a vocabulary size of \num{8000}, we would expect more code words than NL words to be split into multiple tokens.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{nl_eda/eda_overview.pdf}
+\caption{NL against code on the full cleaned corpora: (a) share of whitespace-separated words of each length, (b) share of all non-alphanumeric characters taken by the most common symbols, (c) unique words against documents read.}
+\label{fig:eda-overview}
+\end{figure}
+
+\subsection{Natural Language vs Source Code}
+
+Panel (b) shows the most frequent non-alphanumeric characters in the two corpora. In NL, commas (31.6\%) and full stops (25.1\%) together account for more than half of all symbols. Code is rather different. Despite containing fewer words, it has 135 million symbols compared with 31 million in NL, and these are spread more evenly across different characters. Full stops account for 10.8\%, brackets for 9.8\% each, commas for 7.7\%, equals signs for 6.6\% and semicolons for 5.9\%, all of which have structural meanings in programming languages, unlike punctuation in text. Therefore, how a tokenizer splits or groups them affects how closely its token boundaries correspond to the syntax of the code. I examine this in \S\ref{sec:code-results}.
+
+
+The vocabulary growth curves in panel (c) show another difference between the two domains. After processing \num{243827} NL documents, we obtain 4.07 million unique words. The rate at which new words appear also decreases as more documents are added. For code, however, the vocabulary reaches 12.5 million unique words after only \num{137545} documents. This is roughly three times the NL vocabulary, even though the code corpus contains about half as many documents. New words also continue to appear at a constant rate, with the curve remaining close to linear until an increase after approximately \num{110000} documents. This could be due to a change in programming language at this point, since the cleaned code corpus is organised by language. With only \num{8000} vocabulary entries available, covering such a large number of distinct words is difficult. This is particularly evident in the word-level baseline, where 29\% of code characters fall on [UNK] tokens, compared with 21\% for NL. Code also tends to require more tokens per word.
+
+
+I examined three further characteristics of the corpora, the first being indentation. In code, 75.1\% of lines begin with whitespace, whereas almost no NL lines do, which matters because indentation often carries structural information in code. The second is identifier naming style. We find that 13.2\% of code words use camelCase, 5.1\% use snake\_case and 4.6\% use ALL\_CAPS. The corresponding figures for NL are only 0.2\%, 0.0\% and 1.2\%. These conventions allow several words to be combined into a single identifier, which a subword tokenizer can divide into smaller units. A word-level tokenizer cannot do this: it must either have the complete identifier in its vocabulary or replace it with [UNK].
+
+Finally, I looked at how much text is repeated across documents. Repeated segments make up 7.6\% of code, compared with 0.6\% of NL sentences. Most of the repetition in code comes from licence headers, particularly Apache 2.0 and GNU GPL notices. In NL, repeated sentences are mainly found in the template text used for Wikipedia articles about towns.
+
+
+\subsection{Effect of Noise Augmentation}
+
+At the medium noise level, at least one modification was made to 95.4\% of NL documents and 98.7\% of code documents. Code may be higher due to the longer files and the fact that five independent noise operations were applied, increasing the chance that a document would be modified. The changes themselves, however, were fairly small. I tested this on 500 documents and found that noise changed the token sequences in 81--90\% of cases, depending on the tokenizer. Yet only 2--8\% of tokens within each affected document were changed (Table~\ref{tab:tok-noise}). Thus, although most documents are affected by noise, much of their original content remains unchanged, which is worth considering when interpreting the robustness results. In particular, the 3\% word modification rate may be too low to produce substantial differences between tokenizers, which could explain the small differences observed in \S\ref{sec:robustness}.
+
+%-------------------------------------------------------------------------------
+% 5. Methodology
+%-------------------------------------------------------------------------------
+
+\section{Methodology}
+\label{sec:method}
+
+This section describes the experimental set-up, including the four tokenization pipelines, the automata-based tokenizer and the language model used to evaluate them. I also describe the training procedure, the controls used to ensure a fair comparison and the metrics used to measure tokenizer performance.
+
+\subsection{Pipeline Overview}
+
+Figure~\ref{fig:pipeline} gives an overview of the experimental pipeline, from the raw text to the trained tokenizers, language models and evaluation results. Each stage is implemented in a separate script with command-line options, and a Makefile runs these scripts in the required order. This is to ensure that the experiments can be reproduced from the original data. To keep the set-up consistent, I use a configuration file that specifies the domains, tokenizers and corpus files. For example, changing the noise level only requires an update to this file rather than changes to the individual scripts. Most scripts also have options to limit the number of characters or documents processed. This allowed me to test the pipeline on smaller datasets before running the full experiments.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=center, font=\footnotesize, minimum height=1.3cm, text width=2.45cm, fill=gray!8, execute at begin node=\hyphenpenalty=10000},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  node distance=0.45cm
+]
+\node[box] (scrape) {Scrape\\Wikipedia + code\\(1\,GB each)};
+\node[box, right=of scrape] (clean) {Clean, dedupe,\\80/10/10 split};
+\node[box, right=of clean] (aug) {Noise (3\%)\\and 60/40 mix\\$\to$ 5 domains};
+\node[box, right=of aug] (tok) {Train 4 tokenizers\\per domain\\(vocab \num{8000})};
+\node[box, below=0.9cm of tok] (lm) {Train 20 GPT\\models (13.8M)};
+\node[box, left=of lm] (eval) {Language model\\evaluation: BPC,\\speed, robustness};
+\node[box, left=of eval] (intr) {Intrinsic, noise\\and code-syntax\\tokenizer metrics};
+\node[box, left=of intr] (clf) {NL-vs-code\\classifier};
+\draw[arr] (scrape) -- (clean);
+\draw[arr] (clean) -- (aug);
+\draw[arr] (aug) -- (tok);
+\path (tok.south) ++(0,-0.45) coordinate (split);
+\draw[arr] (tok.south) -- (lm.north);
+\draw[arr] (split) -| (intr.north);
+\draw[arr] (split) -| (clf.north);
+\fill (split) circle (1.3pt);
+\draw[arr] (lm) -- (eval);
+\end{tikzpicture}
+\caption{The experiment pipeline. The tokenization pipeline (normaliser, pre-tokenizer, algorithm and vocabulary) is the only part that changes between the 20 language model runs on a domain.}
+\label{fig:pipeline}
+\end{figure}
+
+The main downstream task is language modelling, but the tokenizers were also tested on an NL-versus-code classification task, which requires considerably less computation. However, all four tokenizers achieved classification accuracies between 0.98 and 1.00, making it difficult to draw useful conclusions about their relative performance. Classification results alone are consequently not sufficient to answer RQ1.
+
+\textbf{Code and data availability.} The source code for the experiments is available in the Git repository \nolinkurl{26913348-BVDM1-src}. This includes the Makefile, shared configuration file and scripts used to generate the tables and figures from the experimental results. I do not redistribute the corpus itself, but it can be reconstructed from the two public Hugging Face datasets described in \S\ref{sec:data}. To ensure that the reconstructed data matches the original corpus, I included a SHA-256 manifest. The trained tokenizers and all 20 language-model checkpoints are also archived with the project.
+
+\subsection{Tokenizers}
+
+I compare four tokenization pipelines, each trained separately on five domains with a vocabulary size of \num{8000} tokens, which gives 20 trained tokenizers in total. Appendix~\ref{app:tokenizers} describes the algorithms, how they were implemented and the training procedures.
+
+The pipelines are named after their subword algorithms, but they also differ in how the text is processed before tokenization. Table~\ref{tab:pipelines} lists these differences, taken from the trained tokenizer files. They are part of what I compare in the experiments. Therefore, when I refer to WordPiece, I mean the complete BERT-style WordPiece pipeline, not just the subword algorithm on its own.
+
+I did not choose these configurations specifically for this project. Each pipeline uses the defaults associated with the tokenizer and the model family it derives from. Byte-level BPE uses the GPT-4 regular expression from tiktoken~\cite{tiktoken}, WordPiece uses the uncased BERT normaliser and pre-tokenizer from Hugging Face tokenizers~\cite{HuggingFaceTokenizers}, and Unigram uses the SentencePiece defaults. One alternative would be to apply the same normalisation and pre-tokenization rules to all four algorithms, or to have them operate directly on raw bytes. This would allow us to compare the subword algorithms more directly, since the text entering each algorithm would be prepared in the same way. However, doing this would remove some of the differences between the tokenizers as they are normally used. For RQ1, we are interested in comparing these complete pipelines.
+
+The main experiments therefore use each pipeline with its own configuration. I investigate the effect of preprocessing separately in \S\ref{sec:ablation}, where I swap the pre-tokenization set-ups of BPE and WordPiece to see whether their performance difference comes from the subword algorithms or the processing before them. This ablation also allows us to examine punctuation splitting separately from the information lost through other parts of the BERT-style configuration.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{The four tokenization pipelines. Lossless: the original text can be rebuilt exactly from the tokens.}
+\label{tab:pipelines}
+\vspace{4pt}
+\begin{tabular}{L{0.13\textwidth}L{0.19\textwidth}L{0.24\textwidth}L{0.17\textwidth}L{0.13\textwidth}}
+\toprule
+Pipeline & Normaliser & Pre-tokenizer & Whitespace & Unknown text \\
+\midrule
+Byte-level BPE & none & GPT-4 regular expression (words, numbers, punctuation runs, whitespace) & kept, attached to the next word & none (bytes); lossless \\
+WordPiece & BERT: lowercase, strip accents, clean control characters & BERT: split on every whitespace and punctuation character & dropped & [UNK] for a whole word \\
+Unigram & SentencePiece NFKC~\cite{UAX15} & split on whitespace and script changes; spaces become \texttt{\_} & runs of spaces collapsed & [UNK] below 99.95\% character coverage \\
+Word-level & none & split into words and punctuation & dropped & [UNK] outside the top \num{7999} words \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tables~\ref{tab:tokenization-nl} and~\ref{tab:tokenization-code} in Appendix~\ref{app:tokenization-examples} show how the trained NL and code tokenizers handle the same input. I use a natural language sentence and a line of Python code to illustrate the differences between the pipelines. For the NL example, the three subword tokenizers produce 14--15 tokens, with each splitting \textit{unbelievably} into five or six pieces, which may be because the word is relatively uncommon in the training corpus. Byte-level BPE and Unigram also include spaces in the following token, written as {\color{blue!60!black}\textperiodcentered}\texttt{was}, where the dot represents a space. WordPiece behaves differently: it lowercases \texttt{The} and removes the spaces entirely. The word-level tokenizer produces only six tokens, although three of these are [UNK], replacing \textit{tokenizer}, \textit{unbelievably} and \textit{helpful}.
+
+The Python example reveals further differences. WordPiece splits brackets and colons into separate tokens and discards indentation. Byte-level BPE, in contrast, preserves the three leading spaces as a single token; however, it merges \texttt{):} with the following line break and splits \texttt{calculate\_sum} into \texttt{{\color{blue!60!black}\textperiodcentered}c}, \texttt{alculate}, \texttt{\_s} and \texttt{um}. The word-level tokenizer cannot represent the function name and replaces it with [UNK]. Therefore, even when given the same input, the pipelines differ in more than just the number of tokens they produce: some preserve spaces and other parts of the original code, while others remove them during preprocessing.
+
+\subsection{Automata-Based Tokenizer}
+\label{sec:transducer-method}
+
+The automata-based tokenizer uses the same vocabulary as byte-level BPE, but applies it through a different implementation. For each domain, I construct the tokenizer from the merge rules of the corresponding BPE model, keeping the same \num{8000} tokens and their IDs. I do not train another language model for this tokenizer, because wherever it produces the same tokens as BPE, a model trained on them would be identical. Therefore, I instead compare its output directly with BPE to see whether the two implementations produce identical token sequences, and measure how their processing speeds differ. I also test this equivalence on the language-model evaluation data and measure the transducer's stability under noise using the same procedure as for the other tokenizers.
+
+Speed is not the only reason to use this approach: a transducer reads the input from left to right in a single pass, which makes it useful for streaming text. It is also a finite-state machine and can therefore be composed with other automata, for example to match patterns in token sequences or support constrained generation. Our implementation follows the method proposed by Berglund et al.~\cite{berglund2024dfa}. First, I construct a merge-by-merge deterministic finite automaton (DFA) over tokens. This is then used to build a subsequential transducer, which processes each input byte with a single table lookup. The two stages of the construction are described in Appendix~\ref{app:tokenizers}.
+
+The DFA applies merges in the same order as BPE, allowing the transducer to produce exactly the same tokenization, given that the merge list is valid. To show the importance of order, consider a merge list where $b + c$ is learned before $a + b$. Given the input \texttt{abc}, BPE first merges \texttt{b} and \texttt{c}, producing \texttt{a}, \texttt{bc}. The transducer does the same, whereas a greedy longest-match tokenizer would produce \texttt{ab}, \texttt{c}, even though it uses the same vocabulary. Therefore, two tokenizers with the same vocabulary will not necessarily split identical text in the same way.
+
+For a vocabulary of \num{8000} tokens, constructing the entire transducer would require a large number of states. This was avoided by creating states only when necessary during tokenization and storing them for reuse. Parts of the automaton that are never encountered are therefore not constructed. This does not change the behaviour of the transducer, which still follows the same merge rules as the complete machine. Nevertheless, we test whether its output agrees with BPE rather than relying on the construction alone.
+
+The evaluation has two parts, described in Appendix~\ref{app:tokenizers}. First, we compare the transducer against byte-level BPE across all domains, measuring tokenization agreement, automaton size and encoding speed. Five encoders are tested on identical input text. We then construct both automata incrementally, adding one merge at a time using the NL and code tokenizers, and examine how encoding time varies with chunk length and input size.
+
+\subsection{Language Model and Training}
+
+For the language-modelling experiments, I implemented a GPT-style decoder-only transformer~\cite{vaswani2017attention, radford2019gpt2} in PyTorch~\cite{paszke2019pytorch}, training a separate model from scratch for each of the 20 domain-tokenizer combinations. The model has 6 transformer layers, 6 attention heads, 384-dimensional embeddings and a context length of 256 tokens. It uses pre-LayerNorm blocks~\cite{ba2016layer, xiong2020layer} and GELU activations~\cite{hendrycks2016gelu}, with feed-forward layers four times the embedding width. The input and output embedding weights are shared, so in total the model has \num{13817856} parameters. Table~\ref{tab:model-config} in Appendix~\ref{app:config} gives the full configuration.
+
+Each model was trained on the first 10 million characters of its domain's training file. A fixed character budget was used to ensure every model would see the same amount of text, despite the tokenizers producing different sequence lengths. This constraint was also necessary because the pure-Python byte-level BPE encoder processes text at only around 0.27--0.47\,MB/s, so encoding an entire 800\,MB training file would take approximately 45 minutes. Once the text had been tokenized, we split the resulting sequence by position, reserving the final 10\% for validation. A gap of one context length was left between the training and validation sets to prevent windows from overlapping across the split. A random split would not be appropriate here, since neighbouring windows share all but one token (Appendix~\ref{app:challenges}).
+
+We trained the models using AdamW~\cite{loshchilov2019adamw}, with an initial learning rate of $3\times10^{-4}$, weight decay of 0.1 and gradient clipping at 1.0. The learning rate followed a cosine schedule~\cite{loshchilov2017sgdr}, and each batch contained 128 windows. Training was limited to 20 epochs, with early stopping if validation loss did not improve by at least 0.5\% for three consecutive epochs. Interestingly, all 20 models reached their lowest validation loss after the first epoch, so training stopped after epoch 4 in every case.
+
+This may be due to the construction of the training windows. A new window is generated at every token position, so a single token can appear in up to 256 different windows within a single epoch. There is therefore considerable overlap in the training data seen by the model. One possible explanation is that the 13.8-million-parameter transformer had already fitted much of this data after the first epoch, with further training providing little benefit. Since early stopping restored the checkpoint from epoch 1, the following three epochs added computation without improving the final model. All 20 runs behaved in the same way, so differences in the number of training epochs were not a factor in the comparison.
+
+\subsection{Experimental Controls}
+
+The tokenization pipeline is the only thing that differs between two runs on the same domain (Table~\ref{tab:controls} in Appendix~\ref{app:config} lists what is held fixed and what changes). Between domains the training text changes too, so results are compared across tokenizers within a domain first, and only then across domains. The corpus was shuffled and split with a fixed seed (42), and the noisy and mixed files are rebuilt from the splits with fixed seeds, so every run sees the same text. Model initialisation and batch order use the same seed (42) in every run, and each of the 20 runs was trained once.
+
+\subsection{Evaluation Metrics}
+\label{sec:metrics}
+
+\textbf{Language model quality.} The main metric is bits per character (BPC) on the first 10 million characters of each domain's test file:
+\begin{equation*}
+\text{BPC} = \frac{\text{cross-entropy per token (nats)}}{\ln 2} \times \frac{\text{number of tokens}}{\text{number of characters}}.
+\end{equation*}
+Perplexity, the most common measure of language model quality, is $\mathrm{PPL} = \exp(H)$, where $H$ is the mean cross-entropy per token in nats, and can be read as the number of tokens the model is effectively choosing between at each step. It is useful for comparing models that share a tokenizer, which is how the validation loss is used for early stopping here. However, a token is a different amount of text for each tokenizer: one with long tokens has fewer, harder predictions, and one with short tokens has many easy ones, so per-token scores cannot be compared across tokenizers. BPC converts the loss into the cost of encoding each character of the original text, which is the same for every tokenizer. Bits per byte (BPB) is also reported, which only differs from BPC for non-ASCII text. The test text is cut into the same overlapping 256-token windows as the training text and every position in every window is scored, so each token is predicted from contexts of every length from 1 to 256 tokens. The same procedure is used for every model. To check that it does not decide the ranking, every model was also scored with windows that start every 128 tokens, so each token is scored once with 128 to 256 tokens of context. BPC rises by 0.4--2.0\%, and the ranking of the tokenizers is the same in every domain, with and without [UNK] targets (Table~\ref{tab:strided-bpc} in Appendix~\ref{app:full-results}). The newer evaluations below use these strided windows.
+
+BPC has one weakness. A tokenizer that maps a rare word to [UNK] only has to predict that an unknown word comes next, which is much easier than predicting the word itself. A tokenizer can therefore lower its BPC by leaving text out. To show this, the evaluation also reports the share of test tokens and test characters that fall on [UNK], and a second BPC that scores only the positions whose target is not [UNK], divided by only the characters those tokens cover:
+\begin{equation*}
+\text{BPC}^{*} = \frac{H^{*}}{\ln 2} \times \frac{N - N_{U}}{C - C_{U}},
+\end{equation*}
+where $H^{*}$ is the mean cross-entropy over the targets that are not [UNK], $N$ and $C$ are the numbers of tokens and characters, and $N_U$ and $C_U$ are the number of [UNK] tokens and the characters they cover. Top-1 and top-5 next-token accuracy are reported as well, but like perplexity they are per token and are only compared within one tokenizer.
+
+\textbf{Intrinsic tokenizer metrics.} Compression (characters per token), fertility (tokens per word), vocabulary utilisation, token entropy, R\'enyi efficiency, the [UNK] rate, round-trip fidelity and encoding speed are computed on the first 2 million characters of each test file, without any model (Appendix~\ref{app:metrics} defines them).
+
+\textbf{Noise robustness.} This is measured twice. For the language models, each model trained on clean text is scored on both the clean and the noisy test file of its domain, so the percentage change in BPC is the cost of the noise alone. The models trained on noisy text are also compared with their clean counterparts, but that comparison changes the model as well as the input. For the tokenizers alone, 500 test documents are encoded in their clean and noisy versions, and the evaluation records the share of documents whose token sequence changes, the normalised token edit distance between the two sequences, and the change in token count.
+
+\textbf{Domain shift.} The NL models are scored on the code test file and the code models on the NL test file, each with its own tokenizer.
+
+\textbf{Code structure.} This is measured with the abstract syntax tree (AST) alignment and identifier fragmentation metrics defined in TokEval~\cite{meister2026tokeval}, using tree-sitter~\cite{treesitter} parsers on 100 test documents per language (700 in total). Each leaf of the syntax tree (identifiers, keywords and literals) counts as aligned when both its start and end fall on token boundaries. Token spans are trimmed of surrounding whitespace first, because byte-level BPE and Unigram attach a leading space to most tokens and would otherwise count as misaligned purely because of how they store spaces. The evaluation also records the share of identifiers split into more than one token and the mean number of tokens per identifier.
+
+\textbf{Efficiency.} This is measured on the idle GPU with a batch of 128: inference throughput in tokens and characters per second, training throughput in tokens per second, peak GPU memory, and the wall-clock time of each training run.
+
+\textbf{Statistical testing.} Every model is scored on the same test documents, so two tokenizers can be compared document by document. The evaluation records the summed loss of every document in the first 10 million characters of each test file (\num{2612} documents for NL and \num{1299} for code), and \num{10000} bootstrap resamples~\cite{efron1993bootstrap, koehn2004significance} of these documents give a 95\% interval for the difference in BPC between two tokenizers. A Wilcoxon signed-rank test~\cite{wilcoxon1945individual} on the per-document differences is reported as well, because it does not assume that the differences are normally distributed. The same method is applied to the change in BPC from clean to noisy text, using the documents that both files hold in full. The trade-off is that these intervals only cover the variation between test documents. Each model was trained once, so they cannot show how much the results would change with another training run.
+
+%-------------------------------------------------------------------------------
+% 6. Results
+%-------------------------------------------------------------------------------
+
+\section{Results}
+\label{sec:results}
+
+This section reports the results in the order of the research questions: the tokenizers on their own, the language models (RQ1), the pre-tokenization ablation, domain shift and robustness to noise (RQ3), efficiency (RQ2), the tokenization of code and the automata-based tokenizer (RQ4). Two secondary experiments, the NL-vs-code classifier and a corpus reduction test, are reported in Appendix~\ref{app:secondary}.
+
+\subsection{Intrinsic Tokenizer Evaluation}
+
+Without any model, the three subword tokenizers compress text similarly (Figure~\ref{fig:tokenizer-intrinsic} in Appendix~\ref{app:figures}, left panel). They are close together, at 3.1--3.9 characters per token, and all of them compress code worse than NL, because code has more symbols and more rare identifiers (\S\ref{sec:eda}) that have to be spelled out in short pieces. Unigram compresses code best of the subword tokenizers (3.43 characters per token) and WordPiece compresses NL best (3.86). Word-level covers 5.2--5.3 characters per token, but only by replacing words it does not know with a single [UNK]. Entropy, R\'enyi efficiency and domain parity are reported in Appendix~\ref{app:full-results}.
+
+The middle panel of Figure~\ref{fig:tokenizer-intrinsic} shows the cost of this. Word-level maps 16--18\% of the tokens in these 2 million characters to [UNK]. On the 10 million characters the language models are scored on, the share is 15--18\%, and these tokens cover 21\% of NL text and 29\% of code text (Table~\ref{tab:unk-rates}), because the words it cannot represent are the long ones. WordPiece and Unigram stay below 0.8\% and byte-level BPE has no [UNK] token at all. The right panel of Figure~\ref{fig:tokenizer-intrinsic} shows that byte-level BPE and Unigram use 84--99\% of their vocabulary on test text, while WordPiece uses 77--84\%.
+
+\subsection{Language Model Performance}
+\label{sec:lm-results}
+
+The BPC of all 20 models (Table~\ref{tab:lm-bpc}) answers RQ1: the pipeline changes BPC by 2--11\% at a fixed model size, and the same pipeline wins in every domain. Among the three subword tokenizers, WordPiece has the lowest BPC in every domain. The gap is small on NL (2.302 against 2.345 for byte-level BPE and 2.370 for Unigram, 2--3\%) and large on code (2.476 against 2.612 for Unigram and 2.749 for byte-level BPE, 5--11\%). Byte-level BPE is the worst subword tokenizer on code, noisy code and mixed text, and Unigram is the worst on NL and noisy NL. All of these differences are larger than the variation between test documents: for every pair of subword tokenizers in every domain, the 95\% interval of the difference excludes zero (Table~\ref{tab:lm-significance} in Appendix~\ref{app:full-results}). The smallest is between byte-level BPE and Unigram on mixed text, 0.026 BPC (95\% interval 0.008 to 0.042), and on NL WordPiece is 0.043 BPC better than byte-level BPE (0.039 to 0.048). The ablation in \S\ref{sec:ablation} shows that WordPiece's lead over byte-level BPE comes from its pipeline's set-up rather than from the WordPiece algorithm.
+
+\input{tables/lm_bpc}
+
+The word-level tokenizer has by far the lowest BPC in every domain, at 1.37 on code and 1.76 on NL. This advantage is an artefact of the [UNK] token. Table~\ref{tab:unk-rates} shows that 15--18\% of its tokens in the scored test text are [UNK], covering 21--29\% of the test characters. The model only has to predict that an unknown word follows, and the characters of that word are never scored. When the [UNK] targets are left out (the lower block of Table~\ref{tab:lm-bpc}), its BPC rises to 2.11 on NL and 1.81 on code, but it is still being scored only on the text it can represent. The words it drops are the rare and long ones, which are the hardest to predict, so even this corrected number is not comparable with the subword tokenizers. For the subword tokenizers the two blocks are almost identical, because they almost never produce [UNK].
+
+\input{tables/unk_rates}
+
+On code, top-1 next-token accuracy follows the same order (Table~\ref{tab:lm-full-code} in Appendix~\ref{app:full-results}): WordPiece predicts 35.6\% of the next tokens correctly against 28.3\% for byte-level BPE and 27.1\% for Unigram. On NL it does not (23.7\% for byte-level BPE against 23.3\% for WordPiece), which is expected because accuracy is per token. Averaged over the five domains, WordPiece scores 2.46 BPC, Unigram 2.57 and byte-level BPE 2.62, and bits per byte gives the same order (word-level's 1.57 is flattered by its [UNK] rate).
+
+
+Perplexity (Figure~\ref{fig:heatmap-ppl}) ranks the tokenizers differently, with byte-level BPE best on NL at 323. This shows why perplexity cannot be used here: byte-level BPE produces more tokens per character on NL (0.281 against 0.259 for WordPiece), so each of its predictions covers less text and is easier.
+
+The loss curves (Figure~\ref{fig:loss-curves}) show why every run stopped after four epochs. The training loss keeps falling, to below 0.9 nats per token for the subword tokenizers, while the validation loss rises after the first epoch for every tokenizer. The gap is already large after the first epoch (around 1.7 against 6.1--6.6 nats), which suggests the model memorises much of its 10 million training characters within one pass, most likely because the training windows start at every position, so each token is seen up to 256 times per epoch. These losses are per token, so they only show that every tokenizer's model followed the same pattern, not how the tokenizers rank. The trade-off of this set-up is that the models may be limited by the amount of training text rather than by their size, which Appendix~\ref{sec:limitations} returns to.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{lm/loss_curves.pdf}
+\caption{Training and validation loss per epoch, averaged over domains (nats per token). Per-token losses are only comparable within one tokenizer.}
+\label{fig:loss-curves}
+\end{figure}
+
+
+Every subword tokenizer finds code harder than NL, and the mixed domain harder than either. WordPiece's BPC rises by 0.17 from NL to code and byte-level BPE's by 0.40. On mixed text, all three subword tokenizers score 0.08--0.20 BPC worse than on code, the harder of the two domains.
+
+\subsection{Pre-tokenization Ablation}
+\label{sec:ablation}
+
+The main grid changes the subword algorithm and the rest of the pipeline together (Table~\ref{tab:pipelines}). To separate them, two more tokenizers were trained on the NL and code training text, with the same vocabulary size (\num{8000}) and the same 250 million training characters. The first, BPE with the BERT set-up, uses WordPiece's normaliser and pre-tokenizer (lowercasing, accent removal, and a split on whitespace and every punctuation character). The second, WordPiece with the byte-level set-up, uses byte-level BPE's GPT-4 regex split and works on bytes, without a normaliser. WordPiece marks a piece inside a word with a prefix, normally \texttt{\#\#}. In the byte-level set-up the byte \texttt{\#} is itself a token character, so \texttt{\#\#\#} could mean either \texttt{\#\#\#} at the start of a word or \texttt{\#} inside one. A prefix character that is not one of the 256 byte characters was used instead. The trainer does not learn the in-word form of a byte it never sees in that position, and a word containing one would become [UNK], so the missing in-word forms were added to the vocabulary, still keeping \num{8000} entries in total. Together with the two grid tokenizers this gives a $2\times2$ design, algorithm (BPE or WordPiece) against set-up (byte-level or BERT). The BERT set-up still changes three things at once: it lowercases, drops whitespace and splits on every punctuation character. A fifth tokenizer, BPE with punctuation splitting, separates the last of these from the other two. It uses byte-level BPE's set-up, but its regular expression also makes every punctuation and symbol character a pre-token of its own, while keeping case and whitespace, so it is still lossless. This is close to the \textit{Punct} pre-tokenization that Dagan et al.~\cite{dagan2024getting} introduced for code, though Punct keeps a run of punctuation together as one pre-token.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Pre-tokenization ablation on the first 2M characters of the NL and code test text, and on the syntax trees of up to 100 code documents in each of the seven languages. Byte-level BPE and WordPiece with the BERT set-up are the grid tokenizers; the other three are new. BPE + punct.: byte-level BPE whose split also isolates every punctuation character. CER: character error rate after decoding. Language model BPC: bits per character of the language model trained with each tokenizer, on the first 10 million characters of the test text.}
+\label{tab:ablation}
+\begin{tabular}{llrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{BPE} & \multicolumn{2}{c}{WordPiece} & BPE + punct. \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-7}
+Domain & Metric & Byte-level & BERT & Byte-level & BERT & Byte-level \\
+\midrule
+NL & Chars/token & 3.54 & 3.78 & 3.51 & 3.86 & 3.51 \\
+ & [UNK] rate (\%) & -- & 0.06 & 0.00 & 0.05 & -- \\
+ & CER & 0.000 & 0.090 & 0.000 & 0.071 & 0.000 \\
+\midrule
+Code & Chars/token & 3.13 & 3.21 & 3.05 & 3.25 & 2.74 \\
+ & [UNK] rate (\%) & -- & 0.43 & 0.00 & 0.43 & -- \\
+ & CER & 0.000 & 0.361 & 0.000 & 0.346 & 0.000 \\
+ & Syntax alignment (\%) & 80.1 & 100.0 & 77.4 & 100.0 & 99.3 \\
+ & Tokens/identifier & 2.42 & 2.24 & 2.59 & 2.19 & 2.41 \\
+\midrule
+NL & Language model BPC & 2.345 & 2.284 & 2.354 & 2.302 & 2.342 \\
+Code & Language model BPC & 2.749 & 2.474 & 2.739 & 2.476 & 2.639 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For every measure the tokenizers can be scored on without a model, the set-up matters much more than the algorithm (Table~\ref{tab:ablation}). Changing the set-up from byte-level to BERT raises compression by 7--10\% on NL for both algorithms, while changing the algorithm moves it by at most 3\%. Syntax alignment depends only on the set-up: both algorithms align with all syntax-tree leaves with the BERT pre-tokenizer and with 77--80\% with the byte-level one, so WordPiece's perfect alignment in \S\ref{sec:code-results} comes from its pre-tokenizer. Exact round-trips and character error rate follow the set-up too, because lowercasing and dropping whitespace are part of it.
+
+The language models give the same answer (the last two rows of Table~\ref{tab:ablation}). Moving from the byte-level set-up to the BERT set-up lowers BPC by 0.05--0.06 on NL and by 0.26--0.27 on code, for both algorithms, while changing the algorithm with the set-up fixed moves BPC by at most 0.02. The WordPiece pipeline's lead over byte-level BPE in \S\ref{sec:lm-results} therefore comes almost entirely from its set-up, and BPE with the same set-up does as well or slightly better. Over the test documents, the set-up effect is far outside the noise: for BPE its 95\% interval is 0.057 to 0.067 BPC on NL and 0.240 to 0.314 on code (Table~\ref{tab:lm-significance}). The algorithm effect is small. On NL it is still detectable (0.008 and 0.019 BPC, both intervals clear of zero), but on code both intervals include zero, $-$0.000 to 0.021 BPC with the byte-level set-up and $-$0.009 to 0.007 with the BERT set-up, although the Wilcoxon test still detects the difference with the byte-level set-up ($p = 0.011$). These intervals only cover the test documents, so a difference of 0.01--0.02 BPC could still change with another training run. The fifth tokenizer splits the set-up effect in two. Splitting on punctuation alone, with the text kept lossless, aligns byte-level BPE with 99.3\% of syntax-tree leaves and lowers its BPC on code by 0.110 (95\% interval 0.099 to 0.122), about 40\% of the set-up effect, even though it compresses code less (2.74 against 3.13 characters per token). The remaining 0.164 BPC on code (0.133 to 0.201) comes from lowercasing, accent removal and dropping whitespace, the parts of the BERT set-up that lose information. On NL, punctuation splitting changes BPC by only 0.004, and almost all of the set-up effect (0.058) comes from the lossy steps.
+
+\subsection{Domain Shift}
+\label{sec:domain-shift}
+
+A model trained on one domain does much worse on the other (Table~\ref{tab:cross-domain} in Appendix~\ref{app:full-results}). Scored on code, the NL models reach 4.54 BPC with WordPiece, 5.13 with Unigram and 8.19 with byte-level BPE, against 2.32--2.38 on their own test text, and the code models reach 4.92--5.28 BPC on NL. WordPiece transfers best in both directions, and byte-level BPE trained on NL is hit hardest by code, where its BPC rises by 248\%. From code to NL the three subword tokenizers lose about the same share (+91\% to +98\%). The word-level models only look stable because 46--47\% of the other domain's characters fall on [UNK]. These scores use the strided windows, so they are compared with the strided in-domain BPC rather than with Table~\ref{tab:lm-bpc}.
+
+\subsection{Robustness to Noise}
+\label{sec:robustness}
+
+Character noise is a much smaller shift than the change of domain. A model trained on clean text loses 5.4--7.7\% BPC on noisy NL and 5.4--6.1\% on noisy code (Figure~\ref{fig:robustness}a in Appendix~\ref{app:figures}, Table~\ref{tab:noise-clean}). On NL, WordPiece is the most robust (+5.4\%), while byte-level BPE (+7.6\%) and Unigram (+7.7\%) are hurt about equally. On code, the three subword tokenizers are within 0.7 percentage points of each other (+5.4\% to +6.1\%). Each of these numbers comes from one model scored on both test files, so the change is the cost of the noise alone, but they have no confidence intervals, because the noisy files were not scored document by document.
+
+The word-level model barely changes on NL ($-$0.2\%). This is again the [UNK] effect: a misspelt word simply becomes one more [UNK], which costs the same as any other unknown word, and the share of NL characters that fall on [UNK] rises from 21\% to 23\%.
+
+The models trained on the noisy text lose much less: 3.2--4.3\% against the clean models on NL, and less than 1\% on code (Table~\ref{tab:lm-robustness}), so training on noisy text removes about half of the cost of the noise on NL and almost all of it on code. WordPiece is again the most robust on NL (+3.17\%, against +3.74\% for byte-level BPE and +4.25\% for Unigram), and on the \num{2612} NL documents that both files hold in full every 95\% interval of the differences between these degradations excludes zero (Table~\ref{tab:lm-significance}). On code none of them can be told apart from no change: on the \num{1276} code documents that both files hold in full, the degradation is +0.46\% for byte-level BPE (95\% interval $-$0.36 to +1.64), $-$0.15\% for WordPiece ($-$0.67 to +0.55) and $-$0.07\% for Unigram ($-$0.67 to +0.74).
+
+The tokenizers' own segmentations tell the same story (Figure~\ref{fig:robustness}b, Table~\ref{tab:tok-noise}). Noise changes the segmentation of 81--90\% of documents for every tokenizer. On NL, the share of tokens changed is lowest for word-level (0.018) and WordPiece (0.031) and highest for Unigram (0.046), which matches the order of the language model results. On code, every tokenizer changes more tokens (0.056--0.080), because the code noise adds whole comment lines and renames identifiers everywhere they appear, and byte-level BPE is the least stable (0.080).
+
+
+\subsection{Efficiency}
+
+For RQ2, the model's cost per token is the same for every tokenizer, because every model has the same size, so its speed depends only on how many characters each token covers. Inference runs at around \num{970000} tokens per second and training at around \num{342000} tokens per second in every run, with the same peak memory of 2.2\,GB for inference and 11.6\,GB for training (Table~\ref{tab:efficiency}).
+
+Word-level processes 5.0--5.2 million characters per second (Figure~\ref{fig:lm-efficiency} in Appendix~\ref{app:figures}), 33--60\% more than the subword tokenizers (3.2--3.8 million), because its tokens are longer. Among the subword tokenizers, WordPiece is fastest on NL (3.75 million characters per second) and Unigram on code (3.52 million), which matches their compression in Figure~\ref{fig:tokenizer-intrinsic} (Appendix~\ref{app:figures}). Training time follows the same order: around 1.5 hours per run for word-level, 2.1 hours for Unigram and 2.1--2.5 hours for WordPiece and byte-level BPE, all for four epochs.
+
+Tokenizer encoding speed differs far more than model speed. In the intrinsic evaluation, Unigram (SentencePiece, C++) encodes at 8.9--10.7\,MB/s, word-level at 3.7--4.0\,MB/s, WordPiece at 1.6--1.7\,MB/s and byte-level BPE at 0.27--0.47\,MB/s. These were measured in a separate run from the transducer comparison (Table~\ref{tab:transducer-speed} in Appendix~\ref{app:tokenizers}), which gives byte-level BPE 0.65--0.69\,MB/s on the same machine, so the absolute numbers vary between runs and only the order should be compared across tables. In this pipeline, byte-level BPE was the slowest tokenizer in every evaluation.
+
+\subsection{Code Tokenization}
+\label{sec:code-results}
+
+Token boundaries match the syntax of the code most closely for WordPiece (Figure~\ref{fig:code-tokenization} in Appendix~\ref{app:figures}). WordPiece aligns with 100.0\% of syntax-tree leaves, word-level with 95.7\%, Unigram with 93.2\% and byte-level BPE with only 80.1\% (Table~\ref{tab:code-tok-code}). WordPiece's perfect score comes from its pre-tokenizer (\S\ref{sec:ablation}), which splits on every punctuation character and space before WordPiece runs, so a token can never cross from an identifier into a bracket or an operator. Byte-level BPE, on the other hand, learns merges such as \texttt{):} and \texttt{\_s}, which cross the boundary between two syntax elements (see the code example in Table~\ref{tab:tokenization-code}). Identifier fragmentation and the results per programming language are in Appendix~\ref{app:full-results}.
+
+\subsection{Automata-Based Tokenizer}
+\label{sec:transducer-results}
+
+\textbf{Agreement and size.} The transducer gives exactly the same token IDs as the byte-level BPE it was built from in every domain (Table~\ref{tab:transducer}).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Transducer against byte-level BPE. DFA: the merge-by-merge token DFA (reachable states); Transducer states: the states built for the first 2M characters of the test file; Chunks and Docs: \% of pre-tokenized chunks and of documents with identical token IDs; Ratio: transducer tokens / BPE tokens.}
+\label{tab:transducer}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Domain & DFA states & DFA transitions & DFA build (s) & Transducer states & Chunks (\%) & Docs (\%) & Ratio \\
+\midrule
+NL & \num{2706} & \num{21016406} & 50.1 & \num{79809} & 100.00 & 100.0 & 1.000 \\
+Code & \num{2690} & \num{20629661} & 45.9 & \num{77321} & 100.00 & 100.0 & 1.000 \\
+Noisy NL & \num{2676} & \num{20770536} & 46.6 & \num{88772} & 100.00 & 100.0 & 1.000 \\
+Noisy code & \num{2707} & \num{20737971} & 44.5 & \num{77597} & 100.00 & 100.0 & 1.000 \\
+Mixed & \num{2779} & \num{21406789} & 43.5 & \num{87309} & 100.00 & 100.0 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every pre-tokenized chunk and every document come out identical, so the token counts are equal and the output always joins back into the input bytes. The DFA has \num{2676}--\num{2779} reachable states and takes 44--50\,s to build, and the 2 million characters of each test file need only \num{77300}--\num{88800} states of the transducer, which the first pass over the text builds in 1.8--2.3\,s. The tiktoken encoder, loaded with the same merge ranks, also reproduces byte-level BPE exactly in every domain, which confirms that it runs the same algorithm.
+
+\textbf{Through the language model.} On the first 10 million characters of each test file, the text the models are scored on, none of the 2.0--2.1 million chunks differs (Table~\ref{tab:transducer-lm} in Appendix~\ref{app:full-results}), so the byte-level BPE models receive the same input and score the same BPC on the transducer's tokens as on BPE's. Under noise the transducer also behaves exactly like BPE: noise changes 90.2\% of NL documents and 87.8\% of code documents for both, with the same share of tokens changed (0.039 on NL and 0.080 on code).
+
+\textbf{Encoding speed.} Once its states are built, the transducer encodes 5.5--6.4 times faster than byte-level BPE in Python with dictionary transitions and 7.0--7.4 times faster with lists, and even the first pass, which also builds the states, is 1.2--1.5 times faster than BPE. BPE compiled in Rust is still 2.2--2.7 times faster (Table~\ref{tab:transducer-speed} in Appendix~\ref{app:tokenizers}).
+
+\textbf{Scalability.} The DFA gains exactly one state per merge, of which about a third stay reachable (Figure~\ref{fig:transducer} in Appendix~\ref{app:figures}), within the bound of Berglund et al.~\cite{berglund2024dfa}. An earlier version of the merge step redirected the transitions of the original states but not of their fresh copies, and passed a million states after only 55 merges; following the paper exactly removed this blow-up. Byte-level BPE's time per byte rises with the length of a chunk while the transducer's stays flat, but real chunks are short (99.9\% are at most 47 bytes), so the speed-up on real text comes from cheaper work per byte.
+
+\subsection{Summary of Results}
+
+The main result of each evaluation is collected in Table~\ref{tab:summary}, with the best of the three subword tokenizers in bold. Word-level is left out, because its scores depend on the text it drops.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Summary of the main results for the three subword tokenizers. The best value in each row is in bold; the second column says whether lower or higher is better. WordPiece's scores come from a lossy pipeline that drops case and whitespace: only byte-level BPE rebuilds its input exactly.}
+\label{tab:summary}
+\begin{tabular}{L{0.36\textwidth}lccc}
+\toprule
+Evaluation & Better & WordPiece & Unigram & Byte-level BPE \\
+\midrule
+BPC, NL & lower & \textbf{2.30} & 2.37 & 2.35 \\
+BPC, code & lower & \textbf{2.48} & 2.61 & 2.75 \\
+Code penalty (code $-$ NL BPC) & lower & \textbf{+0.17} & +0.24 & +0.40 \\
+BPC increase on noisy text, NL (clean models) & lower & \textbf{+5.4\%} & +7.7\% & +7.6\% \\
+BPC increase on noisy text, code (clean models) & lower & +5.5\% & \textbf{+5.4\%} & +6.1\% \\
+BPC of the NL model on code & lower & \textbf{4.54} & 5.13 & 8.19 \\
+Compression, NL (characters per token) & higher & \textbf{3.86} & 3.77 & 3.54 \\
+Compression, code (characters per token) & higher & 3.25 & \textbf{3.43} & 3.13 \\
+Syntax-tree leaves aligned, code & higher & \textbf{100.0\%} & 93.2\% & 80.1\% \\
+Exact round-trip & higher & 0\% & 0--30\% & \textbf{100\%} \\
+Classifier accuracy, code & higher & \textbf{0.999} & 0.996 & 0.998 \\
+\midrule
+\multicolumn{5}{L{0.93\textwidth}}{\emph{Ablation:} changing the set-up moves BPC by 0.05--0.27, changing the algorithm by at most 0.02 (its interval includes zero on code); syntax alignment is 100\% with the BERT set-up against 77--80\% with the byte-level one. Splitting off punctuation losslessly recovers 0.110 of the 0.274 BPC set-up effect on code.} \\
+\multicolumn{5}{L{0.93\textwidth}}{\emph{Transducer against byte-level BPE:} identical tokens on every chunk; 7.0--7.4$\times$ faster than BPE in Python, 2.2--2.7$\times$ slower than BPE in Rust; the models score the same BPC on its tokens.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%-------------------------------------------------------------------------------
+% 7. Discussion
+%-------------------------------------------------------------------------------
+
+\section{Discussion}
+\label{sec:discussion}
+
+Table~\ref{tab:summary} collects the main numbers, so this section only interprets them.
+
+\textbf{RQ1: performance.} The choice of tokenization pipeline changes model quality clearly even when everything else is fixed, and the ranking is the same in all five domains, so it is not an accident of one dataset. The paired tests also show that none of the differences between the subword pipelines comes from which test documents happened to be scored, although they cannot rule out variation between training runs. In the main grid the WordPiece pipeline's longest-match encoding, its punctuation-splitting pre-tokenizer, and its lowercasing and whitespace removal all change together, so the grid alone cannot say which of them is responsible. The ablation (\S\ref{sec:ablation}) shows that it is the set-up and not the algorithm: with the BERT normaliser and pre-tokenizer, BPE matches WordPiece (2.28 against 2.30 BPC on NL and 2.47 against 2.48 on code), and with the byte-level set-up WordPiece is no better than byte-level BPE. This is consistent with how the two were trained: the Hugging Face WordPiece trainer learns its vocabulary with the same frequency-based merges as BPE, so the two algorithms differ mainly in how they encode a word, by longest match rather than by merge order. The size of the effect agrees with Ali et al.~\cite{ali2024tokenizer}, who found that the tokenizer changed both downstream performance and training cost in large models, and shows the same for a small model trained from scratch.
+
+Part of the set-up's advantage likely comes from what it throws away. WordPiece lowercases text and does not store whitespace, so its model never has to predict case or indentation, while the characters those would cost are still counted in the BPC denominator. This should matter most on code, where 75\% of lines are indented (\S\ref{sec:eda}), and code is also where the BERT set-up's advantage is largest (0.26--0.27 BPC, against 0.05--0.06 on NL). The punctuation-splitting tokenizer in the ablation shows how much: on code, about 60\% of the set-up's advantage remains when punctuation is split off losslessly, so it comes from lowercasing and dropping whitespace (\S\ref{sec:ablation}). The word-level baseline is the extreme case of the same effect, where the missing text is a fifth to a third of the input. BPC therefore rewards a tokenizer for leaving out text that is hard to predict, and a fair comparison has to report what each tokenizer loses alongside its score. The only tokenizer that loses nothing is byte-level BPE, and its lower ranking may partly be the price of representing the text exactly. A smaller effect of the fixed 256-token context, which lets tokenizers with longer tokens see more text, is discussed in Appendix~\ref{app:config}.
+
+\textbf{RQ2: efficiency.} With the vocabulary size fixed, tokenizer design affects the model's cost only through sequence length, so a tokenizer that covers more characters per token is proportionally faster. Word-level gains its speed only by dropping text, and among the subword tokenizers sequence lengths differ by at most 9\% within a domain, so the efficiency differences between them are small and follow compression. Encoding speed matters more in practice than model speed here, because it differs by a factor of 15--40 between Unigram and the pure-Python byte-level BPE, but it depends largely on the implementation of the tokenizer rather than on the algorithm: tiktoken runs the same byte-level BPE around 17 times faster than the Python version (Table~\ref{tab:transducer-speed} in Appendix~\ref{app:tokenizers}). The byte-level BPE speed in this pipeline therefore reflects its pure-Python encoder rather than the algorithm itself, because GPT-style models use compiled implementations of the same method~\cite{tiktoken}.
+
+\textbf{RQ3: domain shift.} Every tokenizer finds code harder than NL, and the size of the gap depends on the tokenizer. Scoring each model on the other domain shows the cost of a real shift: BPC roughly doubles, and more than triples for the NL byte-level BPE model on code (\S\ref{sec:domain-shift}), while WordPiece transfers best in both directions. The EDA helps explain why code is harder: its vocabulary grows three times faster, its symbols are spread across many characters, and its words are longer (\S\ref{sec:eda}). The syntax-alignment results fit the size of each tokenizer's gap: byte-level BPE, which has the largest gap, is also the tokenizer that merges most across syntax boundaries, especially on Python. That Python is the hardest language is consistent with its reliance on indentation: it has fewer brackets and semicolons to act as boundaries, so more merges run across syntax elements, and even byte-level BPE, the only tokenizer that keeps indentation, has probably learned single tokens for common runs of spaces, which would explain why its indentation tokens barely follow the nesting depth. Bits per character were not measured per language, so this link is a correlation rather than a proven cause.
+
+Character noise is a much smaller shift than the change of domain. For a model trained on clean text it costs 5--8\% BPC in both domains, but a model trained on the noisy text recovers about half of that cost on NL and almost all of it on code. The most likely reason is that a misspelt word such as ``tokenzier'' is not in any subword vocabulary, so it is split into new, shorter pieces that the model has rarely seen in that order, while much of the code noise adds whitespace and a small set of repeated comment lines such as \texttt{\# TODO: refactor}, which the models trained on noisy code evidently learn, since they recover almost all of the cost of the noise. WordPiece is barely affected on code, which is consistent with it throwing away the added whitespace and already lowercasing everything, so much of the noise never reaches its model, although this was not measured separately. Unigram's greater sensitivity on NL is consistent with how it picks the most probable segmentation of the whole word, so one changed letter can move every boundary, while WordPiece's longest-match rule keeps the start of the word intact. Mixing the domains is also costly: the mixed tokenizers and models do worse than on either domain alone, probably because the mixed tokenizers have to share \num{8000} entries between prose and code, so neither domain receives as many useful pieces as it does in its own tokenizer, and the model has to learn both kinds of text in the same 10 million characters.
+
+\textbf{RQ4: automata-based tokenizer.} The transducer follows the construction of Berglund et al.~\cite{berglund2024dfa} and gave exactly the same tokens as byte-level BPE on every chunk in every domain, so the language models score the same on its tokens and it is exactly as robust to noise as BPE. It encoded 7.0--7.4 times faster than the pure-Python BPE encoder in its list form because it reads each byte once with a table lookup, while BPE repeatedly scans each chunk for the best pair to merge. Only 14--29\% of this comes from the list layout, so the automaton itself is responsible for most of the gain. BPE's cost on a chunk of $n$ bytes grows faster than $O(n)$ while the transducer's is $O(n)$, but real chunks are so short (99.9\% are 47 bytes or less) that this has little practical effect. The comparison with tiktoken puts the result in proportion: the same BPE written in Rust is still 2.2--2.7 times faster than the Python transducer on real text, although on a single chunk of \num{4096} bytes the Python transducer is about nine times faster, so a compiled transducer would be needed to show whether the automaton also beats compiled BPE on real text. The memory cost has moved to the DFA: its states grow linearly with the merges, but each state has a transition on almost every token, so the full DFA has about 21 million transitions and keeps 754--782\,MB, while the transducer only builds the states the text reaches, 73--84\,MB for 2 million characters. The complete transducer is far larger than any text needs, and how large it gets is the question Berglund et al.\ leave open. The answer to RQ4 is therefore that an exact automaton for BPE is practical at a vocabulary of \num{8000}: it reproduces byte-level BPE exactly and encodes much faster than BPE in the same language, but not faster than BPE in a compiled language on real text; a fair speed comparison would put both in the same compiled language, such as a Rust transducer against Rust BPE.
+
+\textbf{Choice of downstream task.} The classifier cannot separate the tokenizers: every tokenizer reaches 0.98--1.00 accuracy in every domain, so telling prose from code is too easy a task to show a difference. A first version of the classifier did rank them differently from the language model, but that ranking came from a fault in its feature selection rather than from the tokenizers (Appendix~\ref{app:challenges}). A classifier rewards features that separate two classes, such as a symbol that only appears in code, while a language model rewards pieces that make the next piece easy to predict, so a harder task, such as identifying the programming language of a code file, would be needed to show whether the downstream task changes which tokenizer looks best.
+
+\textbf{What this means in practice.} For a small model trained from scratch on code, the results favour a tokenizer that splits on punctuation before learning subwords, which keeps tokens aligned with the syntax, although part of WordPiece's advantage may come from the text it drops. If the text has to be reproduced exactly, as in code generation, WordPiece's lowercasing and dropped whitespace rule it out, and byte-level BPE or Unigram with whitespace kept is the safer choice, at a measured cost of 5--11\% BPC on code, part of which is WordPiece not having to predict whitespace. Giving byte-level BPE a pre-tokenizer that splits off punctuation keeps it lossless and recovers about 40\% of WordPiece's lead on code (\S\ref{sec:ablation}), so a lossless pipeline does not have to give up all of that lead. A word-level tokenizer is not a sensible choice for either domain at this vocabulary size, because it cannot represent a fifth of the text.
+
+\textbf{What this means for comparing tokenizers.} The ablation also has a methodological consequence. A comparison of subword algorithms is only a comparison of algorithms if the normaliser and pre-tokenizer are held fixed, or varied as separate factors as TokEval does~\cite{meister2026tokeval}. Otherwise it is a comparison of pipelines, and the set-up can account for all of the difference, as it did here.
+
+Taken together, the results support the motivation in the introduction, with one qualification: at a fixed model size the pipeline alone moves model quality by up to 11\%, but some of that gain comes from what a tokenizer leaves out, so the best pipeline depends on the task, the domain and whether the original text must be preserved.
+
+%-------------------------------------------------------------------------------
+% 8. Conclusion
+%-------------------------------------------------------------------------------
+
+\section{Conclusion}
+
+This project trained four tokenization pipelines on five domains and 20 language models that differ only in their pipeline, and compared them per character of text. The pipeline alone moved BPC by up to 11\% at a fixed model size, and BERT-style WordPiece had the lowest BPC in every domain. The main finding is that this lead comes from the preprocessing, the normaliser and pre-tokenizer, rather than from the subword algorithm, and that part of it comes from information the pipeline discards: WordPiece lowercases text and drops whitespace, so it cannot rebuild the original input, while byte-level BPE is lossless. A byte-level BPE that only splits off punctuation stays lossless and recovers about 40\% of WordPiece's lead on code, so the rest of that lead comes from discarding case and whitespace. There is therefore no single best tokenizer. Where the original text must be preserved, as in code generation, a lossless pipeline such as byte-level BPE is the safer choice despite its higher BPC, and tokenizers should be compared as whole pipelines, per character, and together with the share of text each one cannot represent. A finite-state transducer built as Berglund et al.\ describe reproduced byte-level BPE's tokens exactly and encoded 7.0--7.4 times faster than BPE in Python, but compiled BPE was faster still on real text. These results have limitations, which Appendix~\ref{sec:limitations} discusses in full. Each configuration was trained once, with a 13.8M-parameter model on 10 million characters that was best after its first epoch, so the small differences on NL could change with another seed, and the ranking may not hold for larger pretrained models. The pre-tokenization ablation covered only BPE and WordPiece on NL and code, so fully separating the algorithm from its set-up would need every algorithm to use the same normaliser and pre-tokenizer. Future work should repeat the grid with several seeds and at a larger model size, train lossless versions of WordPiece and Unigram, and compare the transducer with BPE in the same compiled language. The tokenizer is a small part of a language model, but it is worth choosing for the task and domain rather than inheriting.
+
+\printbibliography[title={References}]
+
+%-------------------------------------------------------------------------------
+% Appendices
+%-------------------------------------------------------------------------------
+
+\newpage
+\appendix
+\part*{Appendices}
+\addcontentsline{toc}{part}{Appendices}
+
+The appendices give the detail behind the main text: how the project meets the module's requirements, the lines of code, the tokenizer algorithms and examples, the dataset, the model configuration, the full results and figures, the deployment, and the problems met during implementation.
+
+\section{Engagement with Data Science Project Requirements}
+\label{app:ds}
+
+Table~\ref{tab:ds-aspects} lists the six Data Science aspects of the module and the evidence for each in this project. Aspects i--v are covered, and vi only lightly.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Evidence for each Data Science aspect.}
+\label{tab:ds-aspects}
+\begin{tabular}{L{0.22\textwidth}L{0.7\textwidth}}
+\toprule
+Aspect & Evidence \\
+\midrule
+i. Data collection and preprocessing & Streaming scrapers (Wikipedia and GitHub code, about 1\,GB each); separate NL and code cleaning; SHA-256 deduplication; noise augmentation; a 60/40 mixed corpus; seeded 80/10/10 splits; a checksum manifest (\S\ref{sec:data}, Appendix~\ref{app:dataset}) \\
+ii. EDA and feature engineering & Word length, symbol, vocabulary growth, indentation, identifier and repetition statistics (\S\ref{sec:eda}); tokenizer features such as compression, fertility, entropy, R\'enyi efficiency and [UNK] rate (\S\ref{sec:metrics}); TF-IDF features for the classifier \\
+iii. Model development, tuning and evaluation & 20 GPT-style models and 6 ablation models; a leakage-free validation split; early stopping; per-character, [UNK]-aware evaluation; paired bootstrap and Wilcoxon tests; strided, cross-domain and noise checks; a logistic regression classifier with calibration metrics \\
+iv. Scalability and performance & GPU training on an RTX 5090; parallel tokenizer training; throughput and memory for every model and tokenizer; scaling experiments for the automata (\S\ref{sec:transducer-results}); a corpus reduction experiment; frozen, checksummed data archives \\
+v. Deployment & FastAPI back end and React front end in two Docker containers with Docker Compose (health check, restart policy, mounted models); live generation; a pipeline image for every stage, in CPU and CUDA builds (Appendix~\ref{app:deployment}) \\
+vi. Continuous updating pipeline & A Makefile that runs every stage in order and skips runs that already have a checkpoint; no automatic retraining or continuous integration \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lines of Code}
+\label{app:loc}
+
+Table~\ref{tab:loc} counts the non-blank lines of the source files tracked in the repository on 20 October 2026, grouped by folder. Code that comes from other projects is listed separately. In total, \num{12883} lines were written for the project and \num{5086} come from or adapt other projects.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Non-blank lines of code by folder.}
+\label{tab:loc}
+\begin{tabular}{lrp{0.5\textwidth}}
+\toprule
+Folder & Lines & Origin \\
+\midrule
+\texttt{scrapers/} & 593 & Written for the project \\
+\texttt{cleaning/} & 343 & Written for the project \\
+\texttt{augmentation/} & 403 & Written for the project \\
+\texttt{tokenization/} & 599 & Written for the project (tokenizer training, pre-tokenization ablation, corpus reduction) \\
+\texttt{evaluation/} & \num{1424} & Written for the project (intrinsic, noise and code evaluations, classifier) \\
+\texttt{analysis/} & 873 & Written for the project (data and tokenizer EDA) \\
+\texttt{automata/} & \num{1090} & Written for the project (transducer evaluation and scaling) \\
+\texttt{language\_model/} & \num{2220} & Written for the project (GPT model, training, evaluation, cross-domain and transducer tests, significance tests, plots) \\
+\texttt{reporting/} & 518 & Written for the project (report tables and figure style) \\
+Makefile, shared configuration, run script & 298 & Written for the project \\
+\texttt{scripts/} & 529 & Written for the project (data checks, WordPiece recovery, transducer tests) \\
+\texttt{gui/backend/} & 513 & Written for the project (FastAPI) \\
+\texttt{gui/frontend/src/} & \num{2205} & Written for the project (React, TypeScript) \\
+\texttt{gui/frontend/src/} stylesheets & \num{1170} & Written for the project (CSS) \\
+\texttt{docker/} and \texttt{docker-compose.yml} & 105 & Written for the project (Dockerfiles, nginx, Compose) \\
+\texttt{tokenizers/*.py} & 868 & Wrappers adapted from Hugging Face tokenizers, SentencePiece and minbpe, with attribution headers \\
+\texttt{tokenizers/*.rs} & \num{2624} & Rust reference versions adapted from Hugging Face tokenizers \\
+\texttt{tokenizers/transducer/} (excl.\ minbpe) & 977 & Extends transducer code from CS345 \\
+\texttt{tokenizers/transducer/minbpe/} & 617 & Copied from minbpe~\cite{minbpe} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Most of the computation in several stages is done by external libraries that are not counted above: Hugging Face tokenizers and datasets, SentencePiece, PyTorch, NumPy, tree-sitter, Matplotlib, FastAPI and React Flow.
+
+\section{Tokenizer Algorithm Descriptions}
+\label{app:tokenizers}
+
+\subsection*{BPE and Byte-Level BPE}
+
+BPE is a frequency-based, deterministic subword tokenization algorithm~\cite{sennrich2016bpe, kudo2018subword}. It starts with a base vocabulary of single symbols. During training, it repeatedly finds the most frequent pair of neighbouring symbols and merges them into a new token, and it stops when the vocabulary reaches the target size. At inference time, text is tokenized by applying the learned merges in the order they were learned.
+
+BPE is entirely data-driven, so the merges depend on the training corpus. A tokenizer trained on code learns merges for common keywords and operators, and one trained on prose learns common word endings. More merges give a larger vocabulary and shorter sequences. Because it is driven only by frequency, BPE can learn pieces that do not match any meaningful unit, such as \texttt{):} in code or \texttt{\_s} in \texttt{calculate\_sum}.
+
+Byte-level BPE runs the same algorithm on bytes rather than characters~\cite{radford2019gpt2}. The base vocabulary is the 256 possible byte values, so any input can be represented and there is never an unknown token. The trade-off is that a non-ASCII character takes two to four bytes, and a rare one may be split across tokens: on code, 87\% of multi-byte characters are split this way. The version used here first splits text with the GPT-4 regular expression, so merges never cross from a word into punctuation or whitespace, and spaces are attached to the start of the following word.
+
+\subsection*{WordPiece}
+
+WordPiece~\cite{schuster2012japanese, wu2016gnmt} builds its vocabulary in a similar way to BPE. In its original form it chooses each merge by how much it improves the likelihood of the training data rather than by raw frequency~\cite{kudo2018subword}. The Hugging Face trainer used in this project learns its vocabulary with frequency-based merges, so here the differences from BPE come from how WordPiece prepares and encodes the text.
+
+At inference time, WordPiece uses a greedy longest-match-first rule. For each word, it takes the longest prefix that is in the vocabulary, then the longest match for the rest, and so on. Pieces inside a word are marked with \texttt{\#\#}, so \texttt{token} and \texttt{\#\#token} are different entries. If part of a word cannot be matched at all, the whole word becomes [UNK]. The BERT set-up~\cite{BERTCode} used here lowercases the text, removes accents and splits on whitespace and punctuation before WordPiece runs. This makes its segmentation predictable and aligned with words, but means it cannot reproduce the original text.
+
+\subsection*{Unigram}
+
+Unigram tokenization~\cite{kudo2018subword} uses a probabilistic model instead of merges. It starts with a large set of candidate pieces, gives each piece a probability, and repeatedly removes the pieces whose removal lowers the likelihood of the training text the least, until the vocabulary reaches the target size.
+
+A word can usually be split in several ways, and Unigram picks the split with the highest total probability using the Viterbi algorithm. SentencePiece works directly on raw text and marks spaces with a special character, so it needs no language-specific pre-tokenizer. Unigram can also sample other segmentations during training as a form of regularisation, but this was not used here. Its trade-off is that training is slower and a small change to a word can change the whole segmentation, which is why it was the least stable tokenizer under noise.
+
+\subsection*{Word-Level}
+
+The word-level tokenizer splits text on whitespace and punctuation and gives each distinct word its own token. With a vocabulary of \num{8000}, only the most frequent \num{7999} words are kept and every other word becomes [UNK]. It does not capture any structure inside words, so \texttt{token}, \texttt{tokens} and \texttt{tokenizer} are unrelated entries. This gives short sequences but loses rare words entirely. It is included as the baseline that subword methods were introduced to improve on.
+
+\subsection*{Automata-Based Tokenizer}
+
+The automata-based tokenizer represents BPE as a finite-state machine~\cite{berglund2024dfa}. Instead of applying merge rules one after another to each input, the merges are compiled once into a state machine whose transitions read input symbols, and the input is then read once from left to right.
+
+The construction starts from a trivial automaton that accepts any byte string unchanged, and then applies each merge rule in the order it was learned. For example, with the merges \texttt{u}~+~\texttt{n}~$\to$~\texttt{un} and \texttt{un}~+~\texttt{believable}~$\to$~\texttt{unbelievable}, the first merge adds a transition that reads \texttt{un} as one symbol and removes the path that reads \texttt{u} and then \texttt{n} as separate tokens, and the second does the same for \texttt{un} followed by \texttt{believable}. After all merges, the automaton only accepts token sequences that are consistent with the merges it has applied. Formally, the DFA starts from a single accepting state $q_0$ with a loop on each symbol of the base alphabet, here the 256 byte values, so it accepts any sequence of bytes. For each merge $u + v \to uv$, in the order the merges were learned, it:
+\begin{enumerate}
+  \item finds every path $s_1 \xrightarrow{u} s_2 \xrightarrow{v} s_3$ in the current DFA;
+  \item adds a transition $s_1 \xrightarrow{uv} s_3$ and adds $uv$ to the alphabet;
+  \item creates a fresh copy $s_2'$ of each such $s_2$, accepting if $s_2$ is, with all of $s_2$'s outgoing transitions except the one on $v$ (and the one on $uv$ when $u = v$);
+  \item redirects every transition on $u$ into such an $s_2$, including those of the fresh copies, to $s_2'$.
+\end{enumerate}
+This means that once the DFA has read $u$ as a separate token, it can no longer read $v$ as the next separate token, because BPE would have merged the two into $uv$.
+
+To encode text rather than check a token sequence, the project builds the tokenizing transducer of Berglund et al.~\cite{berglund2024dfa} from this DFA in two steps. First, every transition $p \xrightarrow{u} q$ of the DFA becomes a run that reads the bytes of $u$ one at a time, outputs nothing until the last byte and then outputs the token $u$ (their Observation~3). The runs that leave the same state share their first bytes, as in a trie of the vocabulary, which gives the same relation between strings and tokenizations with fewer states. This transducer maps each string to its BPE tokenization, but it is not deterministic in its input: after reading \texttt{a}, for example, it cannot yet tell whether it has read the token \texttt{a} or the start of \texttt{ab}. Berglund et al.\ prove that a deterministic (subsequential) transducer for the same function exists, because BPE tokenization has bounded variation, and it is obtained with a subset construction that delays output: each of its states is a set of positions in the first transducer, each with the tokens it would still output. On each byte, every position moves forward, the tokens that all positions agree on are output and the rest stay pending, and a final-output function writes out what is left at the end of the input. Encoding is then one table lookup per byte, so its time is $O(n)$ for an input of $n$ bytes, while BPE's merge loop makes repeated passes over each chunk.
+
+The deterministic transducer has far more states than the DFA. Built in full, it has 383 states at 50 merges, \num{7360} at 200 and \num{65257} at 500 on NL (941 to \num{94024} on code), so it grows much faster than the number of merges and cannot be written out for all \num{7744} in Python. Its states are therefore built the first time the input reaches them and kept after that, which is the same machine with the same output, but only the part the text visits is built. Building the DFA itself takes 44--50\,s, because every merge searches all current states, and the states a merge leaves unreachable are removed once all merges are applied, since the transducer never visits them. The code is in \texttt{tokenizers/transducer/} and is evaluated by \texttt{transducer\_eval.py}.
+
+\subsection*{Evaluation of the Automata-Based Tokenizer}
+
+The evaluation has two parts. The first (\texttt{transducer\_eval.py}) compares the full-size transducer with byte-level BPE in each domain, with both given the same GPT-4 regex pre-split. It records the DFA's states, transitions, build time and memory, the transducer states built for the test text and the time of the first pass that builds them, and, on the test documents in those 2 million characters (up to 500), the share of chunks and documents where both give exactly the same token IDs, the ratio of their token counts and whether the transducer's output always joins back into the input bytes. It then times encoding on the first 2 million characters of each test file (median of three runs) for the five encoders in Table~\ref{tab:encoders}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{The five encoders timed in the transducer evaluation and what each comparison isolates.}
+\label{tab:encoders}
+\begin{tabular}{L{0.22\textwidth}L{0.13\textwidth}L{0.22\textwidth}L{0.31\textwidth}}
+\toprule
+Encoder & Language & Rule & What the comparison isolates \\
+\midrule
+Byte-level BPE (Py) & Python & exact BPE merge loop & baseline; the encoder the language models used \\
+Transducer (dict) & Python & exact BPE, as an automaton & the automaton (nested dictionaries) \\
+Transducer (array) & Python & exact BPE, as an automaton & the data structure (flat integer lists) \\
+tiktoken~\cite{tiktoken} & Rust & exact BPE, same merge ranks & the implementation language \\
+WordPiece, Unigram, word-level & Rust, C++, Rust & own vocabularies & reference points from the grid \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The second part (\texttt{transducer\_scaling.py}) measures how the approach scales on the NL and code tokenizers. It builds the DFA and the transducer from the first 250, 500, \num{1000}, \num{2000}, \num{4000} and all \num{7744} merges, and records the DFA's states, build time and memory, the transducer states a sample of \num{200000} characters needs, and encoding speed at each size. It builds the complete transducer for the first 50, 100, 200 and 500 merges to measure its full size, and runs the merge-by-merge DFA over all \num{7744} merges, recording every 100 merges the states it has made, the states still reachable, its transitions and its elapsed time. It also times the encoding of a single chunk of letters from 8 to \num{4096} bytes long, and of text prefixes from \num{10000} to 2 million characters, to check how the time grows with the chunk and with the input. A small test script (\texttt{scripts/test\_transducer.py}) checks losslessness, vocabulary membership, exact agreement with BPE, Examples 1 and 7 of Berglund et al., the \texttt{abc} example above and the agreement between the two transducer versions before either part is run.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Encoding speed (MB/s, including pre-tokenization) on the first 2M characters of each test file. BPE (Py): byte-level BPE in pure Python; Tr (first): the dictionary transducer's first pass, which also builds its states; Tr (dict) and Tr (array): the transducer with dictionary and list transitions once its states are built; tiktoken: exact BPE with the same merges in Rust.}
+\label{tab:transducer-speed}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Domain & BPE (Py) & Tr (first) & Tr (dict) & Tr (array) & tiktoken & WordPiece & Unigram & Word-level \\
+\midrule
+NL & 0.65 & 0.82 & 3.55 & 4.57 & 12.22 & 2.21 & 10.44 & 4.18 \\
+Code & 0.67 & 0.98 & 4.28 & 4.95 & 10.97 & 2.54 & 12.24 & 5.05 \\
+Noisy NL & 0.65 & 0.80 & 4.04 & 4.73 & 12.71 & 2.35 & 11.17 & 4.69 \\
+Noisy code & 0.69 & 1.01 & 4.32 & 4.93 & 10.99 & 2.38 & 12.81 & 5.06 \\
+Mixed & 0.69 & 0.88 & 4.31 & 5.04 & 11.50 & 2.46 & 11.59 & 4.88 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With the regex pre-split included, the dictionary transducer encodes 3.5--4.3\,MB/s once its states are built and the list version 4.6--5.0\,MB/s, against 0.65--0.69\,MB/s for byte-level BPE in Python, so the transducer is 5.5--6.4 times faster in its dictionary form and 7.0--7.4 times faster as lists. Its first pass over the 2 million characters, which also builds the \num{77300}--\num{88800} states the text needs, runs at 0.80--1.01\,MB/s, still 1.2--1.5 times faster than BPE. The list layout on its own adds 14--29\%, so most of the speed-up comes from the automaton rather than the data structure. The tiktoken encoder, running exact BPE in Rust, is still 2.2--2.7 times faster than the list transducer and 16--20 times faster than the same BPE in Python. This means that, for BPE, moving to a compiled language gains more than changing the algorithm while staying in Python. Among the grid tokenizers, the Python transducer is faster than WordPiece (2.2--2.5\,MB/s), about as fast as word-level (4.2--5.1\,MB/s) and slower than Unigram (10.4--12.8\,MB/s).
+
+\subsection*{Implementations and Training Settings}
+
+\textbf{Byte-level BPE.} Byte-level BPE~\cite{sennrich2016bpe, radford2019gpt2} starts from the 256 possible byte values and repeatedly merges the most frequent pair of neighbouring symbols. The text is first split with the GPT-4 regular expression, which separates words, numbers, punctuation and whitespace, so merges never cross those boundaries. The encoder is an adaptation of Karpathy's minbpe~\cite{minbpe}. Its pure-Python training loop was too slow for 250 million characters, so training uses the Rust BPE trainer from Hugging Face tokenizers~\cite{HuggingFaceTokenizers} on the same pre-split chunks, and the learned merges are converted back into minbpe's format. Encoding still runs in pure Python. Byte-level BPE is the only tokenizer that can represent any input exactly, because every string is a sequence of bytes.
+
+\textbf{WordPiece.} WordPiece~\cite{wu2016gnmt, devlin2019bert} uses the BERT set-up from Hugging Face tokenizers. The text is lowercased and normalised, split on whitespace and punctuation, and each word is then matched greedily against the vocabulary from its longest prefix, with \texttt{\#\#} marking pieces inside a word. The original WordPiece algorithm chooses merges by how much they improve the likelihood of the training data~\cite{kudo2018subword}. The Hugging Face trainer used here builds its vocabulary with the same frequency-based merges as its BPE trainer, so in this project WordPiece differs from BPE mainly in its normaliser, its pre-tokenizer and its longest-match encoding.
+
+\textbf{Unigram.} Unigram~\cite{kudo2018subword} uses SentencePiece~\cite{kudo2018sentencepiece, SentencePiece}. It starts from a large set of candidate pieces, gives each a probability, and repeatedly removes the pieces that contribute least to the likelihood of the training text. Text is segmented with the Viterbi algorithm~\cite{viterbi1967error, kudo2018subword}, which picks the most probable split. Character coverage was left at the SentencePiece default of 99.95\%, so extremely rare characters become [UNK] instead of taking up vocabulary slots.
+
+\textbf{Word-level.} The word-level tokenizer splits on whitespace and punctuation and keeps the \num{7999} most frequent words plus an [UNK] token. It is the baseline: it has no way to build an unseen word from smaller pieces.
+
+\textbf{Training text.} Byte-level BPE, WordPiece and Unigram were trained on the first 250 million characters of the NL and code training files, and on the first 120 million characters of the noisy and mixed files. These caps were needed because byte-level BPE training peaked at 6.3\,GB of RAM and took around 9--10 minutes on 250 million characters, and the five domains are trained in parallel. Table~\ref{tab:tok-train-cost} in Appendix~\ref{app:full-results} gives the training time and memory of every tokenizer: WordPiece and word-level train in under 80 seconds on every domain, while byte-level BPE takes the longest, probably because the text is pre-split into chunks in Python before the Rust trainer runs. The word-level tokenizer reads the whole training file. This was kept because its language models had already been trained with it and a new vocabulary would have meant retraining them, and a larger sample only helps it pick the most frequent words more accurately.
+
+\textbf{Vocabulary size.} A vocabulary of \num{4000} was tried first, but at that size the word-level baseline mapped over a quarter of NL tokens to [UNK], which made it a weak baseline, so \num{8000} was used instead. \num{8000} is still small enough that the embedding table ($\num{8000} \times 384 = 3.1$M weights) is less than a quarter of the 13.8M-parameter model. Using the same size for every tokenizer means every model has exactly the same number of parameters (Table~\ref{tab:training-runs}).
+
+\textbf{WordPiece alphabet limit.} The WordPiece trainer is given an initial alphabet of the \num{1000} most frequent characters (the default in the upstream BERT set-up). Without this limit, the \num{6000}--\num{8000} distinct characters in the corpus fill almost the whole vocabulary before any subword is learned (Appendix~\ref{app:challenges}). With it, the WordPiece vocabularies hold \num{6453}--\num{6647} multi-character entries out of \num{8000}.
+
+\subsection*{Metric Definitions}
+\label{app:metrics}
+
+The intrinsic tokenizer metrics are computed on the first 2 million characters of each test file, without any model. They are characters per token (compression), fertility (tokens per whitespace word), vocabulary utilisation (share of the vocabulary that appears), unigram token entropy, R\'enyi efficiency with $\alpha=2$ (a measure of how evenly the vocabulary is used, normalised by $\log_2$ of the vocabulary size), the [UNK] rate, round-trip fidelity (the share of 200 evenly spaced 200-character windows that decode back to exactly the original text, and the mean character error rate (CER) after decoding) and encoding speed. For a text of $C$ characters, $W$ whitespace-separated words and $N$ tokens, with $p(t)$ the share of tokens equal to $t$ and $V$ the vocabulary,
+\begin{equation*}
+\text{compression} = \frac{C}{N}, \qquad \text{fertility} = \frac{N}{W}, \qquad \mathrm{Eff}_2 = \frac{-\log_2 \sum_t p(t)^2}{\log_2 |V|}, \qquad \text{CER} = \frac{d(x, \hat{x})}{|x|},
+\end{equation*}
+where $d(x, \hat{x})$ is the edit distance between a window $x$ and its decoded version $\hat{x}$. Compression, fertility, vocabulary utilisation, entropy and R\'enyi efficiency follow the definitions in TokEval~\cite{meister2026tokeval}, which also gives the UTF-8 completeness measure used to count how often byte-level BPE splits a multi-byte character across tokens (Appendix~\ref{app:tokenizers}).
+
+\section{Tokenization Examples}
+\label{app:tokenization-examples}
+
+The real output of the trained tokenizers on one sentence and one line of Python, which \S\ref{sec:method} discusses, is given in Tables~\ref{tab:tokenization-nl} and~\ref{tab:tokenization-code}. The rest of this appendix gives a worked example of how BPE applies its merges.
+
+\input{tables/tokenization_examples}
+
+\subsection*{Step-by-step BPE example}
+
+Suppose the following merges were learned during training, in this order: \texttt{u}~+~\texttt{n}~$\to$~\texttt{un}, \texttt{a}~+~\texttt{b}~$\to$~\texttt{ab}, \texttt{l}~+~\texttt{e}~$\to$~\texttt{le}, \texttt{v}~+~\texttt{ab}~$\to$~\texttt{vab}, \texttt{b}~+~\texttt{e}~$\to$~\texttt{be}, \texttt{vab}~+~\texttt{le}~$\to$~\texttt{vable}, \texttt{l}~+~\texttt{i}~$\to$~\texttt{li}, \texttt{li}~+~\texttt{e}~$\to$~\texttt{lie}, \texttt{be}~+~\texttt{lie}~$\to$~\texttt{belie} and \texttt{belie}~+~\texttt{vable}~$\to$~\texttt{believable}. Applying them in order to \textit{unbelievable} gives:
+
+\begin{center}
+\begin{tabular}{l}
+$\texttt{unbelievable}$ \\
+$\rightarrow \texttt{[un]believable}$ \\
+$\rightarrow \texttt{[un]believ[ab]le}$ \\
+$\rightarrow \texttt{[un]believ[ab][le]}$ \\
+$\rightarrow \texttt{[un]belie[vab][le]}$ \\
+$\rightarrow \texttt{[un][be]lie[vab][le]}$ \\
+$\rightarrow \texttt{[un][be]lie[vable]}$ \\
+$\rightarrow \texttt{[un][be][li]e[vable]}$ \\
+$\rightarrow \texttt{[un][belie][vable]}$ \\
+$\rightarrow \texttt{[un][believable]}$
+\end{tabular}
+\end{center}
+
+The final tokenization is \texttt{[un] + [believable]}. The exact result depends on the merges learned from the training corpus, so the real NL tokenizers in Table~\ref{tab:tokenization-nl} split the word differently.
+
+\section{Dataset Details}
+\label{app:dataset}
+
+\input{tables/dataset_splits}
+
+\textbf{Code languages.} The code scraper streams one subset per language from the Parquet mirror of \texttt{codeparrot/github-code-clean}. The byte target of each language is set by a weight: JavaScript 63, Python 49, Java 30, C\# 27, C++ 23, PHP 18 and C 17. TypeScript, Go, Rust, Ruby and Shell were in the original language list but have no separate subset in the mirror, so they were dropped.
+
+For NL, each word of at least three letters is changed with probability equal to the noise rate. A changed word receives one of five random edits: delete a character, insert a character, substitute a character, swap two neighbouring characters, or flip the case of random letters. For code, each operation is applied at the noise rate: identifiers used more than once are shortened by removing inner vowels (\texttt{counter} becomes \texttt{cntr}), camelCase names are lowercased, extra indentation, trailing spaces or blank lines are added, \texttt{\# TODO} comments are inserted, and punctuation is added to the end of comments. These edits keep the code readable, so the noisy corpus still looks like real code rather than random bytes.
+
+\textbf{Noise examples.} For NL, ``the tokenizer splits words'' can become ``the tokeniezr splits wrods'' (swap) or ``the tOKeNizer splits words'' (case). For code, a repeated identifier such as \texttt{counter} can become \texttt{cntr} everywhere it appears, \texttt{maxValue} can become \texttt{maxvalue}, and a line can gain a comment such as \texttt{\# FIXME: review later} above it.
+
+Rebuilding the corpus from its sources is not guaranteed to give identical files, because the code files are read in file-system order before shuffling and the source datasets are not pinned to a version. The data was therefore frozen instead: a SHA-256 manifest of every file the pipeline reads is kept in the repository, and \texttt{make verify-data} checks a copy against it before any results are produced.
+
+\textbf{Reproducibility.} \texttt{make data-manifest} writes the SHA-256 hash of every corpus file the pipeline reads. The noisy and mixed files are rebuilt from the base splits with fixed seeds, so only the base splits and the cleaned code file need to be archived.
+
+\textbf{Code cleaning filters.} The code cleaning script removes:
+\begin{itemize}
+  \item \textbf{Fewer than 50 characters or fewer than 5 lines.} These are mostly empty stubs and one-line configuration files, which hold almost no syntax to learn from.
+  \item \textbf{More than \num{1000000} characters.} Files this large are usually data dumps or bundled libraries, and a single one would count as much as over a hundred average files (around \num{7600} characters each) in the pair counts that BPE and WordPiece use.
+  \item \textbf{Average line length above 200 characters.} This catches minified JavaScript and CSS, where a whole program sits on a few lines with its whitespace removed. Keeping these would teach the tokenizer long merges of symbols that never appear in code written by a person.
+  \item \textbf{``auto-generated'', ``autogenerated'' or ``generated'' together with ``do not edit'' in the first \num{2000} characters.} Generated files such as parsers and API bindings repeat the same template many times, which would push their identifiers into the vocabulary.
+  \item \textbf{Files in folders such as \texttt{node\_modules}, \texttt{dist}, \texttt{build} and \texttt{vendor}.} These hold third-party or compiled copies of code, so they are duplicates of other projects rather than new code.
+  \item \textbf{Exact duplicates.} These are found by hashing the raw text with SHA-256. Forks and copied files are common on GitHub, and a duplicate would inflate the frequency of its tokens and could appear in both the training and test splits.
+\end{itemize}
+
+\textbf{Ethical and legal considerations.} All data comes from public datasets. Wikipedia text is released under the CC BY-SA licence, and the code dataset is made of files from public GitHub repositories under a range of open-source licences. The data is used only for research, and neither the corpus nor the trained models are redistributed; the corpus is not stored in the repository. The streaming scrapers download from the Hugging Face Hub rather than crawling websites, so no website terms of service or \texttt{robots.txt} rules are involved.
+
+No personal data was collected on purpose, in line with the Protection of Personal Information Act (POPIA)~\cite{popia2013}. However, source code can contain author names and e-mail addresses in comments and licence headers, and Wikipedia articles describe real people. This information was not removed. It is already public, and the models trained here are small (13.8M parameters), but memorisation was not tested, so it would have to be filtered before any model was released.
+
+\section{Model and Training Configuration}
+\label{app:config}
+
+\input{tables/model_config}
+\input{tables/training_runs}
+
+The full grid is trained with \texttt{./run\_all\_lm\_training.sh}, which skips pairs that already have a checkpoint, and evaluated with \texttt{make evaluate-lm}, \texttt{make robustness-delta-lm} and \texttt{make lm-efficiency}. Table~\ref{tab:training-runs} shows the best validation loss of each run. These are per-token numbers, so like perplexity they can only be compared within one tokenizer.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{What is fixed and what changes across the 20 language model runs.}
+\label{tab:controls}
+\begin{tabular}{L{0.25\textwidth}L{0.45\textwidth}L{0.17\textwidth}}
+\toprule
+Factor & Setting & Status \\
+\midrule
+Model size & \num{13817856} parameters, the same architecture & held fixed \\
+Vocabulary size & \num{8000} & held fixed \\
+Context length & 256 tokens & held fixed \\
+Optimiser and schedule & AdamW, cosine schedule, batch 128, early stopping & held fixed \\
+Training text & first 10 million characters of the domain & held fixed \\
+Test text & first 10 million characters of the test file & held fixed \\
+Hardware & one RTX 5090 & held fixed \\
+Tokenization pipeline & the four of Table~\ref{tab:pipelines} & changes \\
+Domain & five & changes \\
+Parts of a pipeline & normaliser, pre-tokenizer and algorithm change together (except in \S\ref{sec:ablation}) & not controlled \\
+Random seed & 42, one run per configuration & not controlled \\
+Word-level training text & the whole training file & not controlled \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each layer starts with causal self-attention. Every position builds a query, a key and a value vector, and scores itself against the keys of the other positions in the window. Before the softmax, a lower-triangular mask sets every score for a later position to $-\infty$, so each token can only use itself and the tokens before it. This is what makes the model a next-token predictor: without the mask, the position predicting token $i+1$ could simply look at it, and the loss and bits per character would be meaningless. The mask also explains an effect that matters for comparing tokenizers. Every token is compared with every earlier token, so the cost of attention is $O(n^2)$ for a sequence of $n$ tokens, and a tokenizer that covers more characters per token needs less attention work for the same text.
+
+There is a second, smaller effect in the set-up. Every model has a context of 256 tokens, not 256 characters. A tokenizer with longer tokens therefore lets its model see more text before each prediction: 256 tokens cover around 990 characters of NL for WordPiece but only around 910 for byte-level BPE, and around \num{1300} for word-level. More context generally makes the next token easier to predict, so the context limit should give a small advantage to the tokenizers that compress best, although its size was not measured. This is not a flaw in the comparison, because it is how a fixed-size model would use each tokenizer in practice, but it means compression helps a tokenizer twice: once through shorter sequences and once through longer context. Bostrom and Durrett~\cite{bostrom2020suboptimal} found that Unigram matched or outperformed BPE for pretraining. In this project Unigram beats byte-level BPE on code, noisy code and mixed text but not on NL or noisy NL, so their result only partly carries over to a small model trained from scratch and scored per character.
+
+A model this small cannot produce fluent text. However, the aim is to compare tokenizers under identical conditions, not to build a good language model, and the differences between tokenizers are still clear and have the same order in every domain.
+
+\section{Full Results Tables}
+\label{app:full-results}
+
+This appendix gives the full tables behind the results in \S\ref{sec:results}: the language models, the tokenizer evaluation, the tokenization of code and the secondary experiments.
+
+\subsection{Language Model Results}
+\input{tables/lm_full}
+\input{tables/strided_bpc}
+\input{tables/noise_clean}
+\input{tables/lm_robustness}
+\input{tables/cross_domain}
+\input{tables/transducer_lm}
+\input{tables/lm_significance}
+\input{tables/efficiency}
+
+\subsection{Tokenizer Evaluation Results}
+
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Selected intrinsic metrics on the NL and Code test text. Fertility: tokens per whitespace word; Entropy: unigram token entropy (bits); R\'enyi: R\'enyi efficiency ($\alpha=2$); RT: \% of windows that round-trip exactly; CER: character error rate after decoding. Full tables for all domains are in Tables~\ref{tab:tok-intrinsic-nl}--\ref{tab:tok-intrinsic-mixed}.}
+\label{tab:intrinsic-summary}
+\begin{tabular}{llrrrrrr}
+\toprule
+Domain & Tokenizer & Chars/tok & Fertility & Entropy & R\'enyi & RT & CER \\
+\midrule
+NL & Byte-level BPE & 3.54 & 1.76 & 10.47 & 0.593 & 100.0 & 0.000 \\
+ & WordPiece & 3.86 & 1.61 & 10.18 & 0.552 & 0.0 & 0.071 \\
+ & Unigram & 3.77 & 1.65 & 10.25 & 0.553 & 29.5 & 0.009 \\
+ & Word-level & 5.15 & 1.21 & 8.50 & 0.372 & 0.0 & 0.275 \\
+\midrule
+Code & Byte-level BPE & 3.13 & 3.25 & 10.51 & 0.666 & 100.0 & 0.000 \\
+ & WordPiece & 3.25 & 3.14 & 8.80 & 0.491 & 0.0 & 0.346 \\
+ & Unigram & 3.43 & 2.97 & 9.61 & 0.529 & 0.0 & 0.175 \\
+ & Word-level & 5.35 & 1.90 & 7.65 & 0.357 & 0.0 & 0.568 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The tokenizers also differ in how evenly they use their vocabulary (Table~\ref{tab:intrinsic-summary}). Byte-level BPE has the highest token entropy (10.5 bits in both domains) and the highest R\'enyi efficiency (0.59 on NL and 0.67 on code). This means its tokens are spread most evenly over the vocabulary. Word-level has the lowest R\'enyi efficiency (0.36--0.37), because a few common tokens, [UNK] above all, take up a large share of all positions. On code, fertility nearly doubles for every tokenizer compared with NL (from 1.6--1.8 to 3.0--3.3 tokens per word for the subword tokenizers), which matches the longer code words found in the EDA.
+
+Borrowing the idea of parity from multilingual tokenization~\cite{petrov2023unfair, meister2026tokeval}, the ratio $\mathrm{fertility}_{\text{code}} / \mathrm{fertility}_{\text{NL}}$ shows how evenly each tokenizer treats the two domains: it is 1.58 for word-level, 1.80 for Unigram, 1.84 for byte-level BPE and 1.94 for WordPiece. WordPiece, which gives the best models on both domains, is therefore also the least even across them. On code, R\'enyi efficiency also points the wrong way: byte-level BPE has the highest efficiency on code and the worst language model on code (\S\ref{sec:lm-results}).
+
+\textbf{Intrinsic metrics.} R\'enyi efficiency was the strongest intrinsic predictor of language modelling quality on natural language in the TokEval experiments~\cite{meister2026tokeval}, but it did not predict code performance there, and with only four tokenizers it points the wrong way on code here too (\S\ref{sec:results}). This is consistent with TokEval's finding that code quality depends on structural properties that information-theoretic metrics do not capture, such as how tokens line up with the syntax (\S\ref{sec:code-results}). Two smaller intrinsic results fit the same picture. WordPiece is the least even tokenizer across the two domains (its code fertility is 1.94 times its NL fertility), probably because its pre-tokenizer turns every code symbol into a separate token, and it uses the smallest share of its vocabulary on test text, which is consistent with it keeping around \num{1400} rare single characters to guarantee coverage. The trade-off is that intrinsic metrics are fast to compute without a GPU but do not replace training a model.
+
+The cost of training each tokenizer on each domain is given in Table~\ref{tab:tok-train-cost}. The memory figures only count memory used on the Python side, so they miss what the Rust and C++ libraries allocate, and are only a lower bound for WordPiece, Unigram and word-level.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Tokenizer training time (seconds) and peak Python memory (MB). NL and Code use 250M training characters, the other domains 120M (word-level uses the whole file).}
+\label{tab:tok-train-cost}
+\begin{tabular}{lrrrrrr}
+\toprule
+Tokenizer & NL & Code & Noisy NL & Noisy code & Mixed & Peak MB (NL) \\
+\midrule
+Byte-level BPE & 527 & 591 & 170 & 199 & 191 & \num{6315} \\
+WordPiece & 26 & 32 & 16 & 18 & 15 & 9 \\
+Unigram & 188 & 254 & 130 & 220 & 189 & 954 \\
+Word-level & 24 & 41 & 39 & 64 & 77 & $<$1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{tables/tokenizer_intrinsic}
+\input{tables/tokenizer_noise}
+
+\subsection{Code Tokenization Results}
+
+Identifiers show a different side of this. Word-level keeps 99.7\% of identifiers whole (1.00 tokens per identifier), because it only ever outputs whole words, but many of those whole words are [UNK]. The subword tokenizers split around half of all identifiers: WordPiece uses 2.19 tokens per identifier, Unigram 2.28 and byte-level BPE 2.42. Splitting an identifier is not bad in itself, because \texttt{calculate\_sum} split into \texttt{calculate}, \texttt{\_} and \texttt{sum} keeps the parts the model has already learned. Byte-level BPE's split of the same name into \texttt{{\color{blue!60!black}\textperiodcentered}c}, \texttt{alculate}, \texttt{\_s} and \texttt{um} is probably harder for a model to use, although this was not measured directly.
+
+Python is the hardest language for every tokenizer except WordPiece (Table~\ref{tab:code-by-language} in Appendix~\ref{app:full-results}): byte-level BPE aligns with only 68.2\% of its syntax-tree leaves and Unigram with 84.9\%. Indentation itself is only kept by byte-level BPE, and even there the number of indentation tokens barely follows the nesting depth (Spearman $\rho=0.16$). Unigram folds indentation into one token regardless of its size, and WordPiece and word-level discard it.
+\input{tables/code_by_language}
+\input{tables/code_tokenization}
+
+\subsection{Secondary Experiments}
+\label{app:secondary}
+
+\textbf{Downstream classifier.} The NL-vs-code classifier reaches 0.981--0.999 accuracy with every tokenizer in every domain (Table~\ref{tab:classifier-accuracy}), so the task is too easy to separate them. Word-level is slightly less accurate than the subword tokenizers on NL (0.98 against 0.99--1.00). Noise changes the accuracy by at most 0.1 percentage points, and the predicted probabilities are reasonably calibrated, with Brier scores of 0.019--0.037 and expected calibration errors of 0.10--0.15 (Table~\ref{tab:classifier-full} in Appendix~\ref{app:full-results}).
+
+\input{tables/classifier_accuracy}
+
+\textbf{Corpus size reduction.} A tokenizer trained on less text learns almost the same vocabulary (Table~\ref{tab:corpus-reduction}). Byte-level BPE was trained on 25\% and 50\% of the 250 million training characters and compared with the tokenizer trained on all of them. With 25\% of the text, 97.4--99.0\% of the merged tokens match the full tokenizer, and with 50\% they match 98.4--99.6\%. The first \num{1000} merges, which are the most common pieces, match best. This means the tokenizer vocabulary is already close to stable at around 60 million characters, so training on 250 million characters costs about four times as long but changes only 1--3\% of the vocabulary. The trade-off is that the last few percent of merges, which are the rarer pieces, do change, and these matter most for rare words.
+
+\input{tables/corpus_reduction}
+
+\subsection{Downstream Classifier Results}
+
+
+The classifier uses a tokenizer to turn each document into token counts, weights them with TF-IDF~\cite{manning2008introduction}, keeps the \num{3000} most frequent tokens in the training documents as features, and trains a logistic regression written in NumPy (batch gradient descent, learning rate 0.5, 300 epochs, L2 penalty $10^{-4}$) to decide whether a document is NL or code. It is trained on \num{2000} documents per class and tested on another \num{2000} per class, and the settings are the same for every run, so the only change between runs is the tokenizer.
+\input{tables/classifier_full}
+
+
+\section{Supplementary Figures}
+
+\label{app:figures}
+
+This appendix holds the figures that support the main text: the tokenizer exploratory data analysis, the language model training and results, and the automata-based tokenizer.
+
+\subsection{Tokenizer Exploratory Data Analysis}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{tokenizer_eval/tokenizer_intrinsic.pdf}
+\caption{Characters per token, [UNK] rate and vocabulary utilisation on each domain's test text.}
+\label{fig:tokenizer-intrinsic}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{tokenizer_eda/token_length_report.pdf}
+\caption{Distribution of token lengths in characters, on \num{2000} test documents per domain. Word-level's peak at 5 characters is its [UNK] token.}
+\label{fig:token-length}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{tokenizer_eda/top_tokens_report.pdf}
+\caption{The ten most frequent tokens of each tokenizer, as a share of all tokens. $\textvisiblespace$ marks a space and $\hookleftarrow$ a line break.}
+\label{fig:top-tokens}
+\end{figure}
+
+\subsection{Language Model}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{lm/lm_efficiency.pdf}
+\caption{Language model inference throughput in characters per second, and total training time.}
+\label{fig:lm-efficiency}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{lm/robustness_combined.pdf}
+\caption{Effect of medium noise: (a) increase in BPC from clean to noisy text for the language models trained on clean text, (b) normalised token edit distance between the clean and noisy segmentations of the same documents (500 documents, changed documents only).}
+\label{fig:robustness}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{lm/heatmap_bpc.pdf}
+\caption{Bits per character, all domain and tokenizer combinations.}
+\label{fig:heatmap-bpc}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{lm/heatmap_bpc_excl_unk.pdf}
+\caption{Bits per character with [UNK] targets excluded.}
+\label{fig:heatmap-bpc-excl-unk}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{lm/heatmap_bpb.pdf}
+\caption{Bits per byte, all domain and tokenizer combinations.}
+\label{fig:heatmap-bpb}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{lm/generalization_gap.pdf}
+\caption{Best validation perplexity against test perplexity for each run.}
+\label{fig:generalisation}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{lm/heatmap_perplexity.pdf}
+\caption{Test perplexity per token. Not comparable across tokenizers, because each tokenizer's token covers a different amount of text.}
+\label{fig:heatmap-ppl}
+\end{figure}
+
+
+\subsection{Code Tokenization}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{tokenizer_eval/code_tokenization.pdf}
+\caption{Share of syntax-tree leaves whose boundaries align with token boundaries, and mean tokens per identifier.}
+\label{fig:code-tokenization}
+\end{figure}
+
+\subsection{Automata-Based Tokenizer}
+
+How the two automata grow with the number of merges (panels a and b) and how encoding time depends on the length of a chunk (panel c) are plotted in Figure~\ref{fig:transducer}.
+
+The DFA gains exactly one state per merge, so it has \num{7745} states after all \num{7744} merges, of which \num{2706} on NL and \num{2690} on code, about 35\%, can still be reached from the start state, in line with the linear bound of Berglund et al.~\cite{berglund2024dfa}. Each reachable state has a transition on almost every token, so its transitions grow roughly with the square of the number of merges, from 1.7 million at \num{2000} merges to 21 million at all \num{7744}, and so do its build time (1.9 to 46\,s) and the memory it keeps (54 to 763\,MB on NL).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{transducer/transducer_report.pdf}
+\caption{Scaling of the automata-based tokenizer on the NL (solid) and code (dashed) tokenizers, log scales: (a) states and (b) memory kept against the number of merges, for the merge-by-merge DFA (reachable states and, lighter, all states it has made) and the transducer states built for a \num{200000}-character sample; (c) encoding time per byte against the length of a single chunk; a flat line means time grows linearly with the chunk.}
+\label{fig:transducer}
+\end{figure}
+
+The transducer states that the \num{200000}-character sample needs grow far more slowly than the DFA, from \num{2802} at 250 merges to \num{22588} at all \num{7744} on NL and from \num{2289} to \num{12736} on code, using 21\,MB and 12\,MB. Built in full, the transducer instead grows much faster than the DFA, from 383 states at 50 merges to \num{65257} at 500 on NL and from 941 to \num{94024} on code, which is why its states are only built when the text needs them.
+
+An earlier version of step 4 (Appendix~\ref{app:tokenizers}) redirected the $u$-transitions of the original states only, and left those of the fresh copies pointing at the old $s_2$. That run had 15 states after 10 merges, \num{8288} after 40 and \num{1048779} after 55, when it passed the 8\,GB limit and was stopped, and on code it reached \num{561359} states after 370 merges. Removing the states that were no longer reachable after every merge kept that version linear (\num{1096} states after \num{2000} merges on NL), so the blow-up was first put down to them, but the automaton still differed from the paper's, which has 767 reachable states at that point. Redirecting every $u$-transition, as Algorithm~2 of Berglund et al.\ does, removes the blow-up without removing any states during the build.
+
+In panel (c), byte-level BPE's time per byte rises steadily with the length of the chunk, from 1.6\,\textmu s at 8 bytes to 63\,\textmu s at \num{4096} bytes on NL, so its total time on a chunk of $n$ bytes grows faster than $O(n)$. The transducer stays at 0.06--0.14\,\textmu s per byte at every length in its list form (0.09--0.21 for the dictionary version), so on a \num{4096}-byte chunk it is about 600 times faster. The tiktoken encoder also slows on long chunks, from 0.08--0.11\,\textmu s per byte at 32--128 bytes to about 1.0 at \num{4096}, so on the longest chunk the Python transducer is about nine times faster than compiled BPE. Each chunk here is a separate call, so tiktoken's per-call overhead from Python counts against it on short chunks.
+
+In real text, however, long chunks are rare. The GPT-4 pre-split cuts NL into chunks of 4.9 bytes on average and code into chunks of 4.7 bytes, and 99.9\% of chunks are at most 15 bytes long on NL and 47 bytes on code. The transducer's 7.0--7.4 times speed-up on real text therefore comes from its cheaper work per byte, not from avoiding BPE's slowdown on long chunks, and on real text tiktoken stays faster. Figure~\ref{fig:transducer-speed-scaling} also shows that the encoding time of all four implementations grows linearly with the size of the input (on 2 million characters of NL, 2.8\,s for BPE, 0.30\,s for the list transducer and 0.15\,s for tiktoken), and that the transducer's speed changes little with its vocabulary (7.0--8.9\,MB/s on NL without the pre-split), while BPE slows from 0.89 to 0.68\,MB/s.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{transducer/transducer_speed_scaling.pdf}
+\caption{Encoding speed against vocabulary size, and encoding time against input size, for byte-level BPE, the two transducer versions and tiktoken.}
+\label{fig:transducer-speed-scaling}
+\end{figure}
+
+
+\section{Deployment}
+\label{app:deployment}
+
+The project includes a graphical interface for running and inspecting the pipeline. It is a node-based editor built with React and React Flow: the user places data, tokenizer and model nodes on a canvas and connects them, and each connection starts the matching training or evaluation script. The front end talks to a FastAPI back end with these endpoints:
+
+\begin{itemize}
+  \item \texttt{POST /api/uploads/\{node\_id\}}, \texttt{GET} and \texttt{DELETE}: upload, list and remove text files for a data node, so users can tokenize their own text.
+  \item \texttt{POST /api/jobs}: start a training or evaluation job as a subprocess.
+  \item \texttt{WebSocket /ws/\{job\_id\}}: stream the job's output live to the browser, so long runs can be followed without a terminal.
+  \item \texttt{POST /api/jobs/\{job\_id\}/cancel}: stop a running job.
+  \item \texttt{GET /api/checkpoints?source=main|gui}: load either the 20 models from this report, with their test-set BPC, or the models trained from the interface, onto the canvas.
+  \item \texttt{GET /api/results}: the test results of the 20 models, shown as a table of BPC (or another metric) by domain and tokenizer, with the best subword tokenizer in each domain highlighted and a warning on scores flattered by [UNK].
+  \item \texttt{POST /api/generate}: the \emph{Live run} view. The text is tokenized with one of the report's tokenizers, fed to the matching language model, and the model generates the next tokens one at a time, either greedily or by sampling. The response holds every intermediate step (the UTF-8 bytes, the token IDs, and for each generated token its probability and the model's five most likely candidates), and the interface animates them in order: text, bytes, tokens, the model's layers, the new tokens and the finished text. Each generated token takes around 10\,ms on the CPU once PyTorch is limited to four threads; with all 22 cores the same step took around 580\,ms, because the threads spend most of their time synchronising on such a small model.
+  \item \texttt{POST /api/tokenize}: split any text with every trained tokenizer of a chosen domain and return the pieces, the token counts, the [UNK] count and the characters per token. The interface shows the pieces side by side, which gives a live version of Tables~\ref{tab:tokenization-nl} and~\ref{tab:tokenization-code}.
+\end{itemize}
+
+Each model node shows its test-set bits per character rather than its perplexity, for the reasons given in \S\ref{sec:metrics}, and a model's side panel shows its parameter count as the settings change. A tokenizer node trains only its own tokenizer type, on the domain of the data node wired into it.
+
+The interface uses its own copies of the tokenizers and checkpoints, kept apart from the main results, so experiments in the interface cannot overwrite the reported models. The back end is started with \texttt{uvicorn} and the front end with \texttt{npm run dev}.
+
+\textbf{Containerisation and orchestration.} The interface runs as two Docker containers, described in \texttt{docker-compose.yml} and started with \texttt{docker compose up}:
+\begin{itemize}
+  \item \texttt{backend}: Python 3.10 with the FastAPI server, the pipeline code, its tokenizer libraries and a CPU build of PyTorch 2.12 (1.06\,GB). Only the packages the back end imports are installed; the scraping and dataset libraries used offline are left out, which cut the dependency download from over 20 minutes to about 5 on the test machine.
+  \item \texttt{frontend}: the React app built once with Vite in a Node 20 stage and served by nginx (49\,MB). nginx also forwards \texttt{/api} and the \texttt{/ws} WebSocket to the back end, so the browser only talks to one address.
+\end{itemize}
+Compose starts the front end only once the back end passes a health check, and restarts either container if it stops. The report's trained tokenizers, the 20 checkpoints and the corpus are mounted into the back end read-only rather than copied into the image, so the containers serve exactly the models this report is based on, and anything trained or uploaded from the interface is written to separate mounted folders so it survives a restart. The back end runs as the host user, so those files are not owned by root. All endpoints were tested through nginx, including the WebSocket, which first failed with HTTP 404 because the slim image lacked a WebSocket library for Uvicorn; adding \texttt{websockets} to the back end's requirements fixed it. Inside the container, Live run generates a token in about 3\,ms. There is no continuous integration.
+
+\textbf{Pipeline image.} The pipeline itself runs in a third image (\texttt{docker/pipeline.Dockerfile}), so every stage can be repeated with the same Python version and the same pinned packages on any machine. It installs all of \texttt{requirements.txt} and torch, and its entry point is \texttt{make}, so the container runs one Makefile target, for example \texttt{docker compose run --rm pipeline tokenizer-eval}. The repository is mounted into the container, so the corpus, tokenizers, checkpoints and results are read and written in the same folders as a local run, and the container runs as the host user, so the files it writes are not owned by root. A second service builds the same image with the CUDA 12.8 build of torch for training and evaluating the language models, and a \texttt{check-gpu} target confirms that torch can see the GPU before any time is spent, because the training script falls back to the CPU without an error. Both services are behind Compose profiles, so \texttt{docker compose up} still starts only the interface. The CPU image (1.5\,GB) was tested by running the transducer tests, training two small tokenizers and regenerating all 16 report tables, which came out identical to the ones in this report.
+
+
+\section{Implementation Issues and Their Resolution}
+\label{app:challenges}
+
+This appendix records the problems found while building and running the pipeline, why each one would have biased the results, and how it was fixed. All results in the report come from the fixed versions.
+
+\subsection{Alphabet Saturation in WordPiece Training}
+
+The first WordPiece tokenizers were trained on the whole training file (around 1\,GB) with no limit on the initial alphabet. WordPiece adds every character seen in training to its vocabulary before it learns any subword, and Wikipedia and GitHub text together contain \num{6000}--\num{8000} distinct Unicode characters, most of them rare scripts and symbols. These single characters filled almost the whole \num{8000}-entry vocabulary (\num{7418} single-character entries on NL), so the tokenizer was effectively character-level, at 0.74--0.84 tokens per character on the test text against 0.26--0.30 after the fix. This made WordPiece look much better per token, with a perplexity near 5, because predicting the next character is easy, and very poor per character, because it needed three times as many predictions as the other tokenizers. Its training runs also took 5.8--6.6 hours instead of around 2.
+
+The fix limits the initial alphabet to the \num{1000} most frequent characters, which is the default in the upstream BERT training script, and applies the same character cap as the other tokenizers (250 million characters for NL and code, 120 million for the other domains). Characters outside the alphabet become [UNK], which affects 0.02--0.10\% of test tokens. On the first 2 million characters of the code test file, used by the intrinsic evaluation, the share is 0.43\%, because one file in that sample contains Chinese text and accounts for 96\% of its [UNK] tokens. Because a model's embedding table is tied to the token IDs of its tokenizer, the five WordPiece language models could not be re-scored and had to be retrained from scratch. This was done twice: once after the fix, and again so that the WordPiece tokenizers were learned from exactly the same copy of the corpus as the other three. Each pass took around 11 hours of GPU time. Two of the unchanged checkpoints were re-scored after the second pass as a check, and both reproduced their earlier cross-entropy to four decimal places.
+
+\subsection{Train--Validation Leakage from Overlapping Windows}
+
+The training examples are sliding windows of 256 tokens that start at every token position, so neighbouring windows share 255 of their 256 tokens. The first version of the training script split these windows into training and validation sets at random. This put near-copies of almost every validation window into the training set, so the validation loss measured memorisation rather than generalisation and early stopping could not work. The fix cuts the token sequence itself into two contiguous parts, the first 90\% for training and the last 10\% for validation, with a gap of one full context length between them so that no window overlaps both parts. About 17 hours of completed training were discarded when the problem was found, and all 20 runs were restarted with the positional split.
+
+\subsection{Data Collection Throughput}
+
+The first scrapers crawled Wikipedia's random-article page and downloaded code files one at a time, with a delay between requests. This gave only \num{2612} documents per domain, which is insufficient to train a language model. They were replaced by scrapers that stream the Hugging Face copies of Wikipedia and GitHub code, which gave around 100 times more text and removed the load on the websites.
+
+\subsection{Reproducibility of the Corpus}
+
+Running the cleaning scripts again on another machine does not always give identical splits, because the code files are read in file-system order before the seeded shuffle and the source datasets are not pinned to a version. The GPU server's disk was also reset between sessions, so the corpus had to be rebuilt more than once. To make sure every model used the same data, the corpus was frozen with a SHA-256 manifest of every file the pipeline reads, and every rebuilt copy was checked against it before training or evaluation.
+
+\subsection{Feature Selection in the Classifier}
+
+The first version of the classifier kept the \num{3000} tokens with the highest inverse document frequency as its features. These are the rarest tokens, most of which appear in a single training document, so the classifier saw almost no signal shared between documents: it reached 0.85--0.98 accuracy, but its predicted probabilities stayed close to 0.5 (Brier score around 0.22) and it ranked the tokenizers differently from the language model. The fix keeps the \num{3000} most frequent tokens in the training documents, as the TF-IDF implementation in scikit-learn does. With it, every tokenizer reaches 0.98--1.00 accuracy and the Brier score falls to 0.02--0.04, so the earlier ranking came from the feature selection rather than from the tokenizers.
+
+%-------------------------------------------------------------------------------
+% K. Limitations and Future Work
+%-------------------------------------------------------------------------------
+
+\section{Limitations and Future Work}
+\label{sec:limitations}
+
+\textbf{Single runs.} Each of the 20 configurations was trained once, with one seed. The paired bootstrap over test documents (\S\ref{sec:metrics}) shows that every difference between the subword tokenizers is larger than the variation between test documents, but it cannot show how much a second training run would move the results. The differences on NL (2--3\%) are small enough that another seed could change their order, while those on code (5--11\%) are more likely to hold.
+
+\textbf{Model and data scale.} The models have 13.8M parameters and see 10 million characters each, and every run was best after one epoch. The size was set by a time budget: a model close to GPT-2 small (12 layers, 768 dimensions, 91.4M parameters) ran without problems on the RTX 5090, but timing it on real data projected the 20-run grid at between 16 and 137 days, so the model was shrunk rather than the data, because this cuts the cost of every run by the same factor. Larger models trained on more text may use a tokenizer's pieces differently, so the results show how tokenizers compare for small models trained from scratch, not for large pretrained models.
+
+\textbf{The independent variable is a pipeline.} Each tokenizer comes with its own normaliser and pre-tokenizer (Table~\ref{tab:pipelines}), so the main grid compares whole pipelines, and the pipelines were not asked to predict the same information: only byte-level BPE is lossless. The ablation of \S\ref{sec:ablation} was not run for Unigram or for the noisy and mixed domains, it does not separate lowercasing from dropping whitespace, and each model was trained once, so the algorithm differences of 0.01--0.02 BPC on NL, although clear of the variation between test documents, could change with another training run. A complete fix would give every subword algorithm the same normaliser and pre-tokenizer, vary the two separately, and repeat each run with several seeds.
+
+\textbf{Evaluation set-up.} The cross-domain and clean-model noise tests have no confidence intervals, because they were not scored document by document, and the cross-domain test covers only NL and code. The noisy domains use only the 3\% noise level, the evaluation covers only the first 10 million characters of each test file, and the word-level tokenizer was trained on more text than the others. Byte-level BPE's encoding speed reflects a pure-Python implementation.
+
+\textbf{Overfitting.} Every model was best after its first epoch and then overfitted (Figure~\ref{fig:loss-curves}). Every model stopped at the same epoch, so the comparison is still like for like, but each model is probably limited by its 10 million training characters rather than by its size. Training on more text, or on windows that do not overlap, would give better models and could narrow or widen the gaps between tokenizers.
+
+\textbf{Measurement noise.} Each throughput figure comes from one measurement of 100 batches, so small differences in speed (a few percent) should not be read as real.
+
+\textbf{Classifier.} The NL-vs-code classifier scores 0.98--1.00 with every tokenizer, so it cannot separate them. A harder task, such as classifying the programming language of a code file, would give more information.
+
+\textbf{Deployment.} The interface and the pipeline are both containerised with Docker Compose (Appendix~\ref{app:deployment}), but there is no continuous integration, and the only automated tests are the transducer checks. The containers were tested on one machine only, and the GPU build of the pipeline image was not tested on a GPU.
+
+\textbf{Future work.} The first step is to implement the transducer and BPE in the same compiled language, such as Rust, so their speed can be compared fairly, and to measure how large the complete transducer gets, since here it is only built as far as the text needs. Other steps are to repeat the grid with three seeds and report means and confidence intervals, to train lossless versions of WordPiece and Unigram, to add higher-noise evaluations, and to repeat the grid at a larger model size to see whether the ranking holds.
+
+%-------------------------------------------------------------------------------
+% L. AI Declaration
+%-------------------------------------------------------------------------------
+
+\section{AI Declaration}
+\label{app:ai}
+
+\begin{aideclaration}
+  \small\setlength{\parskip}{0pt}
+  \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.4cm}|X|}
+    \hline
+    \textbf{AI Tool Used} & \textbf{Purpose and Extent of Use} \\
+    \hline
+  \end{tabularx}\par\nointerlineskip
+  \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.4cm}|X|}
+    ChatGPT & ChatGPT was used to help understand code comments, research relevant literature and identify academic papers related to the project. It was also used to improve sentence structure, organise paragraphs to improve the flow and readability of the report, and check for grammatical errors. \\
+    \hline
+  \end{tabularx}\par\nointerlineskip
+  \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.4cm}|X|}
+    Claude Code & The experiments were designed and planned independently before implementation began. I defined the experimental objectives, methodology and procedures, specifying what needed to be implemented and how each experiment should be conducted. Claude Code was used to generate boilerplate code and automate repetitive programming tasks. I reviewed, modified and extended the generated code, implementing additional functionality and making changes where necessary to ensure that the experiments followed my original design. Claude Code also helped check that the implementations were consistent with the experimental plan and that a predefined list of checks and tasks was followed. \\
+    \hline
+  \end{tabularx}\par\nointerlineskip
+  \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.4cm}|X|}
+    Claude Code & Claude Code was particularly useful for generating graphs and visualisations. For each graph, I specified what it should display, where the relevant data was located and how the results should be presented. Claude Code then helped generate the plotting code, which I reviewed and adjusted where necessary. \\
+    \hline
+  \end{tabularx}\par\nointerlineskip
+  \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.4cm}|X|}
+    Claude Code & Claude Code also assisted with developing the graphical user interface (GUI). I defined the functional and non-functional requirements, planned the interface layout and produced sketches illustrating how I wanted it to look. Using these specifications, Claude Code helped implement parts of the interface and refine its appearance, including colour schemes, styling and visual effects. I directed the development process and implemented parts of the code myself, while using Claude Code mainly for repetitive implementation tasks and visual refinements. \\
+    \hline
+  \end{tabularx}\par\nointerlineskip
+  \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.4cm}|X|}
+    Claude Code & For the application infrastructure, Claude Code helped integrate the different components, set up the API and configure the Docker environment. This mainly involved generating boilerplate code, troubleshooting errors and assisting with configuration and integration issues. The overall design and implementation approach were determined by me, with Claude Code used to assist with the more routine aspects of development. \\
+    \hline
+  \end{tabularx}\par\nointerlineskip
+  \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.4cm}|X|}
+    Claude Code & The BPE transducer implementation and the code used to determinise the transducer were originally developed independently by me during a previous module (CS345). Claude Code was later used to help optimise this existing implementation, identify and correct bugs, and verify its correctness against the relevant research paper. \\
+    \hline
+  \end{tabularx}\par\nointerlineskip
+  \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.4cm}|X|}
+    Claude Code & Claude Code was also used to assist with formatting the report in LaTeX, including making adjustments to the layout and presentation. \\
+    \hline
+  \end{tabularx}\par\nointerlineskip
+  \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.4cm}|X|}
+    Claude Code (GPU server) & The language model training experiments were conducted on a GPU server rented through RunPod, which I accessed remotely using SSH. The server was located in San Francisco, and I experienced occasional connection interruptions and latency issues that made monitoring the experiments difficult. Since the GPU cost approximately \$1.19 per hour, it was also important to avoid leaving the server running unnecessarily. \\
+    \hline
+  \end{tabularx}\par\nointerlineskip
+  \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.4cm}|X|}
+    Claude Code (GPU server) & To help manage this, I set up a remote Claude Code session on the GPU server. This was used to monitor training progress, provide updates on estimated completion times and assist with managing experiments that sometimes ran for several days. Claude Code also helped push the experimental results and shut down the GPU pod as soon as training had finished, reducing unnecessary computing costs. \\
+    \hline
+  \end{tabularx}\par\nointerlineskip
+\end{aideclaration}
+\printaideclaration
+
+\end{document}

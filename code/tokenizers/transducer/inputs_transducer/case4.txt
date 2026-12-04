@@ -1,0 +1,5 @@
+MERGES:
+[('h', 'e'), ('t', 'h')]
+
+TEXT:
+the the theater

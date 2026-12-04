@@ -1,0 +1,36 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Language model efficiency on NVIDIA GeForce RTX 5090 (batch 128, context 256). Inf.: inference; MB: peak GPU memory; Time: wall-clock for the whole training run (h:mm:ss).}
+\label{tab:efficiency}
+\begin{tabular}{llrrrrrr}
+\toprule
+Domain & Tokenizer & Inf.\ chars/s & Inf.\ MB & Train tok/s & Train MB & Epochs & Time \\
+\midrule
+NL & Byte-level BPE & \num{3456745} & 2166 & \num{341869} & 11634 & 4 & 2:12:45 \\
+ & WordPiece & \num{3752378} & 2174 & \num{341674} & 11634 & 4 & 2:03:39 \\
+ & Unigram & \num{3674225} & 2174 & \num{341676} & 11634 & 4 & 2:04:35 \\
+ & Word-level & \num{4991027} & 2174 & \num{341652} & 11634 & 4 & 1:31:51 \\
+\midrule
+Code & Byte-level BPE & \num{3278492} & 2174 & \num{340706} & 11634 & 4 & 2:27:23 \\
+ & WordPiece & \num{3310451} & 2174 & \num{341953} & 11634 & 4 & 2:27:19 \\
+ & Unigram & \num{3522956} & 2174 & \num{341999} & 11634 & 4 & 2:07:44 \\
+ & Word-level & \num{5168688} & 2174 & \num{342131} & 11634 & 4 & 1:36:43 \\
+\midrule
+Noisy NL & Byte-level BPE & \num{3386294} & 2174 & \num{342082} & 11634 & 4 & 2:14:57 \\
+ & WordPiece & \num{3702044} & 2174 & \num{341848} & 11634 & 4 & 2:05:22 \\
+ & Unigram & \num{3603554} & 2174 & \num{341851} & 11634 & 4 & 2:07:03 \\
+ & Word-level & \num{4993472} & 2174 & \num{342030} & 11634 & 4 & 1:31:44 \\
+\midrule
+Noisy code & Byte-level BPE & \num{3239953} & 2174 & \num{341912} & 11634 & 4 & 2:28:01 \\
+ & WordPiece & \num{3288977} & 2174 & \num{342091} & 11634 & 4 & 2:26:46 \\
+ & Unigram & \num{3484919} & 2174 & \num{342051} & 11634 & 4 & 2:07:06 \\
+ & Word-level & \num{5142217} & 2174 & \num{342147} & 11634 & 4 & 1:36:47 \\
+\midrule
+Mixed & Byte-level BPE & \num{3201766} & 2174 & \num{342196} & 11634 & 4 & 2:23:26 \\
+ & WordPiece & \num{3327389} & 2174 & \num{341944} & 11634 & 4 & 2:27:28 \\
+ & Unigram & \num{3405301} & 2174 & \num{341911} & 11634 & 4 & 2:13:13 \\
+ & Word-level & \num{5119594} & 2174 & \num{342070} & 11634 & 4 & 1:29:57 \\
+\bottomrule
+\end{tabular}
+\end{table}

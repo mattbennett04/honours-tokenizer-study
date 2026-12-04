@@ -1,0 +1,88 @@
+# Runs the GUI as two containers: the FastAPI back end and the nginx-served React front end.
+#   docker compose up --build        then open http://localhost:8080
+#
+# The pipeline itself runs in a third image, started only on request (profiles "pipeline" and "gpu"):
+#   docker compose run --rm pipeline help            CPU build: data, tokenizers and every CPU evaluation
+#   docker compose run --rm pipeline-gpu train-lm-all   CUDA build, for language model training and evaluation
+#
+# The report's trained tokenizers, checkpoints and results are mounted read-only from this repository,
+# so the GUI shows exactly the models the report is based on. Anything trained from the GUI is written
+# to its own folders, which are mounted read-write so it survives a restart.
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    # run as the host user, so files the GUI writes into the mounted folders aren't owned by root
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      - HOME=/tmp
+      # the host user isnt in the containers user list so torch crashes looking up the user name without this
+      - USER=gui
+    volumes:
+      # the report's models and results (read-only)
+      - ./trained_tokenizers:/app/trained_tokenizers:ro
+      - ./language_model/checkpoints:/app/language_model/checkpoints:ro
+      # corpus files, needed only to train from the GUI
+      - ./corpus:/app/corpus:ro
+      # everything the GUI trains or uploads
+      - ./gui_trained_tokenizers:/app/gui_trained_tokenizers
+      - ./language_model/gui_checkpoints:/app/language_model/gui_checkpoints
+      - ./gui/backend/uploads:/app/gui/backend/uploads
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/results')"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # the whole pipeline (Makefile targets) on the CPU; the repository is mounted so results land in place
+  pipeline:
+    profiles: ["pipeline"]
+    build:
+      context: .
+      dockerfile: docker/pipeline.Dockerfile
+    image: tokenizer-pipeline:cpu
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      - HOME=/tmp
+      - USER=pipeline
+    volumes:
+      - .:/app
+
+  # the same image with the CUDA build of torch, for training and evaluating the language models
+  pipeline-gpu:
+    profiles: ["gpu"]
+    build:
+      context: .
+      dockerfile: docker/pipeline.Dockerfile
+      args:
+        TORCH_INDEX_URL: https://download.pytorch.org/whl/cu128
+    image: tokenizer-pipeline:gpu
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      - HOME=/tmp
+      - USER=pipeline
+    volumes:
+      - .:/app
+    # the evaluation's data loader uses shared memory; the default 64 MB is too small for batch 128
+    shm_size: "2gb"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

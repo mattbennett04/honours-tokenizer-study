@@ -1,0 +1,1796 @@
+{
+  "code": {
+    "byte_level_bpe": {
+      "status": "ok",
+      "overall": {
+        "n_docs": 700,
+        "parse_error_doc_rate": 0.1329,
+        "n_leaves": 165000,
+        "ast_boundary_alignment": 0.800855,
+        "ast_alignment_by_category": {
+          "identifier": 0.770448,
+          "keyword": 0.962486,
+          "literal": 0.775918
+        },
+        "n_identifiers": 111539,
+        "identifier_fragmentation_rate": 0.611696,
+        "mean_tokens_per_identifier": 2.4242,
+        "n_indented_python_lines": 8439,
+        "indentation_spearman": 0.1588,
+        "indent_ws_tokens_constant": false,
+        "mean_indent_ws_tokens": 1.9776
+      },
+      "by_language": {
+        "c": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.64,
+          "n_leaves": 18400,
+          "ast_boundary_alignment": 0.900217,
+          "ast_alignment_by_category": {
+            "identifier": 0.888977,
+            "keyword": 0.930131,
+            "literal": 0.940082
+          },
+          "n_identifiers": 13907,
+          "identifier_fragmentation_rate": 0.699935,
+          "mean_tokens_per_identifier": 3.141,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "c-sharp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.0,
+          "n_leaves": 14734,
+          "ast_boundary_alignment": 0.774399,
+          "ast_alignment_by_category": {
+            "identifier": 0.697828,
+            "keyword": 0.93575,
+            "literal": 0.972603
+          },
+          "n_identifiers": 10173,
+          "identifier_fragmentation_rate": 0.649956,
+          "mean_tokens_per_identifier": 2.4294,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "cpp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.25,
+          "n_leaves": 38537,
+          "ast_boundary_alignment": 0.858448,
+          "ast_alignment_by_category": {
+            "identifier": 0.828912,
+            "keyword": 0.95592,
+            "literal": 0.944961
+          },
+          "n_identifiers": 29213,
+          "identifier_fragmentation_rate": 0.679629,
+          "mean_tokens_per_identifier": 2.5681,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "java": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.0,
+          "n_leaves": 19826,
+          "ast_boundary_alignment": 0.750731,
+          "ast_alignment_by_category": {
+            "identifier": 0.66643,
+            "keyword": 0.96593,
+            "literal": 0.930764
+          },
+          "n_identifiers": 14081,
+          "identifier_fragmentation_rate": 0.608337,
+          "mean_tokens_per_identifier": 2.3571,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "javascript": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.03,
+          "n_leaves": 20022,
+          "ast_boundary_alignment": 0.746679,
+          "ast_alignment_by_category": {
+            "identifier": 0.66167,
+            "keyword": 0.956259,
+            "literal": 0.894192
+          },
+          "n_identifiers": 13410,
+          "identifier_fragmentation_rate": 0.533632,
+          "mean_tokens_per_identifier": 2.006,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "php": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.0,
+          "n_leaves": 17632,
+          "ast_boundary_alignment": 0.953267,
+          "ast_alignment_by_category": {
+            "identifier": 0.957661,
+            "keyword": 0.976161,
+            "literal": 0.920442
+          },
+          "n_identifiers": 10652,
+          "identifier_fragmentation_rate": 0.533327,
+          "mean_tokens_per_identifier": 2.169,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "python": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.01,
+          "n_leaves": 35849,
+          "ast_boundary_alignment": 0.681832,
+          "ast_alignment_by_category": {
+            "identifier": 0.686465,
+            "keyword": 0.999058,
+            "literal": 0.556609
+          },
+          "n_identifiers": 20103,
+          "identifier_fragmentation_rate": 0.528528,
+          "mean_tokens_per_identifier": 2.178,
+          "n_indented_python_lines": 8439,
+          "indentation_spearman": 0.1588,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": 1.9776
+        }
+      }
+    },
+    "wordpiece": {
+      "status": "ok",
+      "overall": {
+        "n_docs": 700,
+        "parse_error_doc_rate": 0.1329,
+        "n_leaves": 165000,
+        "ast_boundary_alignment": 0.999915,
+        "ast_alignment_by_category": {
+          "identifier": 1.0,
+          "keyword": 1.0,
+          "literal": 0.999502
+        },
+        "n_identifiers": 111539,
+        "identifier_fragmentation_rate": 0.487525,
+        "mean_tokens_per_identifier": 2.1947,
+        "n_indented_python_lines": 8439,
+        "indentation_spearman": null,
+        "indent_ws_tokens_constant": true,
+        "mean_indent_ws_tokens": 0.0
+      },
+      "by_language": {
+        "c": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.64,
+          "n_leaves": 18400,
+          "ast_boundary_alignment": 0.99962,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.996823
+          },
+          "n_identifiers": 13907,
+          "identifier_fragmentation_rate": 0.58769,
+          "mean_tokens_per_identifier": 2.9985,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "c-sharp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.0,
+          "n_leaves": 14734,
+          "ast_boundary_alignment": 0.999864,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.998288
+          },
+          "n_identifiers": 10173,
+          "identifier_fragmentation_rate": 0.495724,
+          "mean_tokens_per_identifier": 2.0186,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "cpp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.25,
+          "n_leaves": 38537,
+          "ast_boundary_alignment": 0.999896,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.999047
+          },
+          "n_identifiers": 29213,
+          "identifier_fragmentation_rate": 0.56136,
+          "mean_tokens_per_identifier": 2.3531,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "java": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.0,
+          "n_leaves": 19826,
+          "ast_boundary_alignment": 1.0,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 1.0
+          },
+          "n_identifiers": 14081,
+          "identifier_fragmentation_rate": 0.473688,
+          "mean_tokens_per_identifier": 1.9843,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "javascript": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.03,
+          "n_leaves": 20022,
+          "ast_boundary_alignment": 0.99995,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.999747
+          },
+          "n_identifiers": 13410,
+          "identifier_fragmentation_rate": 0.374646,
+          "mean_tokens_per_identifier": 1.7131,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "php": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.0,
+          "n_leaves": 17632,
+          "ast_boundary_alignment": 1.0,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 1.0
+          },
+          "n_identifiers": 10652,
+          "identifier_fragmentation_rate": 0.440011,
+          "mean_tokens_per_identifier": 2.0471,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "python": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.01,
+          "n_leaves": 35849,
+          "ast_boundary_alignment": 1.0,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 1.0
+          },
+          "n_identifiers": 20103,
+          "identifier_fragmentation_rate": 0.416953,
+          "mean_tokens_per_identifier": 2.0444,
+          "n_indented_python_lines": 8439,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": true,
+          "mean_indent_ws_tokens": 0.0
+        }
+      }
+    },
+    "unigram": {
+      "status": "ok",
+      "overall": {
+        "n_docs": 700,
+        "parse_error_doc_rate": 0.1329,
+        "n_leaves": 165000,
+        "ast_boundary_alignment": 0.932436,
+        "ast_alignment_by_category": {
+          "identifier": 0.991312,
+          "keyword": 1.0,
+          "literal": 0.638234
+        },
+        "n_identifiers": 111539,
+        "identifier_fragmentation_rate": 0.521208,
+        "mean_tokens_per_identifier": 2.283,
+        "n_indented_python_lines": 8439,
+        "indentation_spearman": null,
+        "indent_ws_tokens_constant": true,
+        "mean_indent_ws_tokens": 1.0
+      },
+      "by_language": {
+        "c": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.64,
+          "n_leaves": 18400,
+          "ast_boundary_alignment": 0.943859,
+          "ast_alignment_by_category": {
+            "identifier": 0.984253,
+            "keyword": 1.0,
+            "literal": 0.630504
+          },
+          "n_identifiers": 13907,
+          "identifier_fragmentation_rate": 0.629108,
+          "mean_tokens_per_identifier": 3.1917,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "c-sharp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.0,
+          "n_leaves": 14734,
+          "ast_boundary_alignment": 0.961178,
+          "ast_alignment_by_category": {
+            "identifier": 0.997149,
+            "keyword": 1.0,
+            "literal": 0.535103
+          },
+          "n_identifiers": 10173,
+          "identifier_fragmentation_rate": 0.529736,
+          "mean_tokens_per_identifier": 2.0933,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "cpp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.25,
+          "n_leaves": 38537,
+          "ast_boundary_alignment": 0.956769,
+          "ast_alignment_by_category": {
+            "identifier": 0.994865,
+            "keyword": 1.0,
+            "literal": 0.63879
+          },
+          "n_identifiers": 29213,
+          "identifier_fragmentation_rate": 0.600281,
+          "mean_tokens_per_identifier": 2.4407,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "java": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.0,
+          "n_leaves": 19826,
+          "ast_boundary_alignment": 0.973721,
+          "ast_alignment_by_category": {
+            "identifier": 0.989347,
+            "keyword": 1.0,
+            "literal": 0.735189
+          },
+          "n_identifiers": 14081,
+          "identifier_fragmentation_rate": 0.504723,
+          "mean_tokens_per_identifier": 2.0796,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "javascript": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.03,
+          "n_leaves": 20022,
+          "ast_boundary_alignment": 0.938917,
+          "ast_alignment_by_category": {
+            "identifier": 0.982699,
+            "keyword": 1.0,
+            "literal": 0.749747
+          },
+          "n_identifiers": 13410,
+          "identifier_fragmentation_rate": 0.40962,
+          "mean_tokens_per_identifier": 1.7545,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "php": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.0,
+          "n_leaves": 17632,
+          "ast_boundary_alignment": 0.959959,
+          "ast_alignment_by_category": {
+            "identifier": 0.999718,
+            "keyword": 1.0,
+            "literal": 0.81041
+          },
+          "n_identifiers": 10652,
+          "identifier_fragmentation_rate": 0.466016,
+          "mean_tokens_per_identifier": 2.0925,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "python": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.01,
+          "n_leaves": 35849,
+          "ast_boundary_alignment": 0.848615,
+          "ast_alignment_by_category": {
+            "identifier": 0.990748,
+            "keyword": 1.0,
+            "literal": 0.544261
+          },
+          "n_identifiers": 20103,
+          "identifier_fragmentation_rate": 0.442571,
+          "mean_tokens_per_identifier": 2.1174,
+          "n_indented_python_lines": 8439,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": true,
+          "mean_indent_ws_tokens": 1.0
+        }
+      }
+    },
+    "word_level": {
+      "status": "ok",
+      "overall": {
+        "n_docs": 700,
+        "parse_error_doc_rate": 0.1329,
+        "n_leaves": 165000,
+        "ast_boundary_alignment": 0.956721,
+        "ast_alignment_by_category": {
+          "identifier": 0.99835,
+          "keyword": 1.0,
+          "literal": 0.752745
+        },
+        "n_identifiers": 111539,
+        "identifier_fragmentation_rate": 0.002609,
+        "mean_tokens_per_identifier": 1.003,
+        "n_indented_python_lines": 8439,
+        "indentation_spearman": null,
+        "indent_ws_tokens_constant": true,
+        "mean_indent_ws_tokens": 0.0
+      },
+      "by_language": {
+        "c": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.64,
+          "n_leaves": 18400,
+          "ast_boundary_alignment": 0.98962,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.9133
+          },
+          "n_identifiers": 13907,
+          "identifier_fragmentation_rate": 0.0,
+          "mean_tokens_per_identifier": 1.0,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "c-sharp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.0,
+          "n_leaves": 14734,
+          "ast_boundary_alignment": 0.996335,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.953767
+          },
+          "n_identifiers": 10173,
+          "identifier_fragmentation_rate": 0.0,
+          "mean_tokens_per_identifier": 1.0,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "cpp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.25,
+          "n_leaves": 38537,
+          "ast_boundary_alignment": 0.992527,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.93138
+          },
+          "n_identifiers": 29213,
+          "identifier_fragmentation_rate": 0.0,
+          "mean_tokens_per_identifier": 1.0,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "java": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.0,
+          "n_leaves": 19826,
+          "ast_boundary_alignment": 0.993897,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.913633
+          },
+          "n_identifiers": 14081,
+          "identifier_fragmentation_rate": 0.0,
+          "mean_tokens_per_identifier": 1.0,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "javascript": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.03,
+          "n_leaves": 20022,
+          "ast_boundary_alignment": 0.962991,
+          "ast_alignment_by_category": {
+            "identifier": 0.986279,
+            "keyword": 1.0,
+            "literal": 0.859343
+          },
+          "n_identifiers": 13410,
+          "identifier_fragmentation_rate": 0.0217,
+          "mean_tokens_per_identifier": 1.0249,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "php": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.0,
+          "n_leaves": 17632,
+          "ast_boundary_alignment": 0.974195,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.877292
+          },
+          "n_identifiers": 10652,
+          "identifier_fragmentation_rate": 0.0,
+          "mean_tokens_per_identifier": 1.0,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "python": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.01,
+          "n_leaves": 35849,
+          "ast_boundary_alignment": 0.852409,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.539913
+          },
+          "n_identifiers": 20103,
+          "identifier_fragmentation_rate": 0.0,
+          "mean_tokens_per_identifier": 1.0,
+          "n_indented_python_lines": 8439,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": true,
+          "mean_indent_ws_tokens": 0.0
+        }
+      }
+    }
+  },
+  "noisy_code": {
+    "byte_level_bpe": {
+      "status": "ok",
+      "overall": {
+        "n_docs": 700,
+        "parse_error_doc_rate": 0.5714,
+        "n_leaves": 154579,
+        "ast_boundary_alignment": 0.807076,
+        "ast_alignment_by_category": {
+          "identifier": 0.77677,
+          "keyword": 0.963169,
+          "literal": 0.791397
+        },
+        "n_identifiers": 105967,
+        "identifier_fragmentation_rate": 0.615248,
+        "mean_tokens_per_identifier": 2.4578,
+        "n_indented_python_lines": 8450,
+        "indentation_spearman": 0.1492,
+        "indent_ws_tokens_constant": false,
+        "mean_indent_ws_tokens": 1.9774
+      },
+      "by_language": {
+        "c": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.8,
+          "n_leaves": 18347,
+          "ast_boundary_alignment": 0.90309,
+          "ast_alignment_by_category": {
+            "identifier": 0.892885,
+            "keyword": 0.932135,
+            "literal": 0.93903
+          },
+          "n_identifiers": 13957,
+          "identifier_fragmentation_rate": 0.700079,
+          "mean_tokens_per_identifier": 3.173,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "c-sharp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.73,
+          "n_leaves": 10724,
+          "ast_boundary_alignment": 0.774618,
+          "ast_alignment_by_category": {
+            "identifier": 0.698943,
+            "keyword": 0.939173,
+            "literal": 0.979513
+          },
+          "n_identifiers": 7477,
+          "identifier_fragmentation_rate": 0.644109,
+          "mean_tokens_per_identifier": 2.432,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "cpp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.69,
+          "n_leaves": 38437,
+          "ast_boundary_alignment": 0.858678,
+          "ast_alignment_by_category": {
+            "identifier": 0.830745,
+            "keyword": 0.95716,
+            "literal": 0.93744
+          },
+          "n_identifiers": 29293,
+          "identifier_fragmentation_rate": 0.687434,
+          "mean_tokens_per_identifier": 2.6121,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "java": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.75,
+          "n_leaves": 19833,
+          "ast_boundary_alignment": 0.750819,
+          "ast_alignment_by_category": {
+            "identifier": 0.671629,
+            "keyword": 0.964904,
+            "literal": 0.926662
+          },
+          "n_identifiers": 14307,
+          "identifier_fragmentation_rate": 0.60411,
+          "mean_tokens_per_identifier": 2.3642,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "javascript": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.73,
+          "n_leaves": 20240,
+          "ast_boundary_alignment": 0.751877,
+          "ast_alignment_by_category": {
+            "identifier": 0.672209,
+            "keyword": 0.957192,
+            "literal": 0.894255
+          },
+          "n_identifiers": 13713,
+          "identifier_fragmentation_rate": 0.52607,
+          "mean_tokens_per_identifier": 2.0168,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "php": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.13,
+          "n_leaves": 16395,
+          "ast_boundary_alignment": 0.951205,
+          "ast_alignment_by_category": {
+            "identifier": 0.956864,
+            "keyword": 0.974705,
+            "literal": 0.915336
+          },
+          "n_identifiers": 9922,
+          "identifier_fragmentation_rate": 0.534368,
+          "mean_tokens_per_identifier": 2.2007,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "python": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.17,
+          "n_leaves": 30603,
+          "ast_boundary_alignment": 0.691828,
+          "ast_alignment_by_category": {
+            "identifier": 0.691872,
+            "keyword": 0.998917,
+            "literal": 0.573673
+          },
+          "n_identifiers": 17298,
+          "identifier_fragmentation_rate": 0.538386,
+          "mean_tokens_per_identifier": 2.2052,
+          "n_indented_python_lines": 8450,
+          "indentation_spearman": 0.1492,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": 1.9774
+        }
+      }
+    },
+    "wordpiece": {
+      "status": "ok",
+      "overall": {
+        "n_docs": 700,
+        "parse_error_doc_rate": 0.5714,
+        "n_leaves": 154579,
+        "ast_boundary_alignment": 0.999741,
+        "ast_alignment_by_category": {
+          "identifier": 1.0,
+          "keyword": 1.0,
+          "literal": 0.99843
+        },
+        "n_identifiers": 105967,
+        "identifier_fragmentation_rate": 0.492701,
+        "mean_tokens_per_identifier": 2.2165,
+        "n_indented_python_lines": 8450,
+        "indentation_spearman": null,
+        "indent_ws_tokens_constant": true,
+        "mean_indent_ws_tokens": 0.0
+      },
+      "by_language": {
+        "c": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.8,
+          "n_leaves": 18347,
+          "ast_boundary_alignment": 0.999782,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.998152
+          },
+          "n_identifiers": 13957,
+          "identifier_fragmentation_rate": 0.588808,
+          "mean_tokens_per_identifier": 2.9954,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "c-sharp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.73,
+          "n_leaves": 10724,
+          "ast_boundary_alignment": 1.0,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 1.0
+          },
+          "n_identifiers": 7477,
+          "identifier_fragmentation_rate": 0.489501,
+          "mean_tokens_per_identifier": 2.0463,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "cpp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.69,
+          "n_leaves": 38437,
+          "ast_boundary_alignment": 0.999089,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.991611
+          },
+          "n_identifiers": 29293,
+          "identifier_fragmentation_rate": 0.573516,
+          "mean_tokens_per_identifier": 2.3764,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "java": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.75,
+          "n_leaves": 19833,
+          "ast_boundary_alignment": 1.0,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 1.0
+          },
+          "n_identifiers": 14307,
+          "identifier_fragmentation_rate": 0.467883,
+          "mean_tokens_per_identifier": 1.9975,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "javascript": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.73,
+          "n_leaves": 20240,
+          "ast_boundary_alignment": 0.999951,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.999746
+          },
+          "n_identifiers": 13713,
+          "identifier_fragmentation_rate": 0.381171,
+          "mean_tokens_per_identifier": 1.7223,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "php": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.13,
+          "n_leaves": 16395,
+          "ast_boundary_alignment": 1.0,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 1.0
+          },
+          "n_identifiers": 9922,
+          "identifier_fragmentation_rate": 0.440032,
+          "mean_tokens_per_identifier": 2.0654,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "python": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.17,
+          "n_leaves": 30603,
+          "ast_boundary_alignment": 1.0,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 1.0
+          },
+          "n_identifiers": 17298,
+          "identifier_fragmentation_rate": 0.418835,
+          "mean_tokens_per_identifier": 2.0506,
+          "n_indented_python_lines": 8450,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": true,
+          "mean_indent_ws_tokens": 0.0
+        }
+      }
+    },
+    "unigram": {
+      "status": "ok",
+      "overall": {
+        "n_docs": 700,
+        "parse_error_doc_rate": 0.5714,
+        "n_leaves": 154579,
+        "ast_boundary_alignment": 0.936175,
+        "ast_alignment_by_category": {
+          "identifier": 0.992101,
+          "keyword": 0.999957,
+          "literal": 0.645669
+        },
+        "n_identifiers": 105967,
+        "identifier_fragmentation_rate": 0.523871,
+        "mean_tokens_per_identifier": 2.3091,
+        "n_indented_python_lines": 8450,
+        "indentation_spearman": null,
+        "indent_ws_tokens_constant": true,
+        "mean_indent_ws_tokens": 1.0
+      },
+      "by_language": {
+        "c": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.8,
+          "n_leaves": 18347,
+          "ast_boundary_alignment": 0.942933,
+          "ast_alignment_by_category": {
+            "identifier": 0.984381,
+            "keyword": 1.0,
+            "literal": 0.61709
+          },
+          "n_identifiers": 13957,
+          "identifier_fragmentation_rate": 0.626926,
+          "mean_tokens_per_identifier": 3.1906,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "c-sharp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.73,
+          "n_leaves": 10724,
+          "ast_boundary_alignment": 0.965964,
+          "ast_alignment_by_category": {
+            "identifier": 0.997325,
+            "keyword": 0.999594,
+            "literal": 0.559539
+          },
+          "n_identifiers": 7477,
+          "identifier_fragmentation_rate": 0.519326,
+          "mean_tokens_per_identifier": 2.1285,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "cpp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.69,
+          "n_leaves": 38437,
+          "ast_boundary_alignment": 0.955069,
+          "ast_alignment_by_category": {
+            "identifier": 0.994845,
+            "keyword": 1.0,
+            "literal": 0.622244
+          },
+          "n_identifiers": 29293,
+          "identifier_fragmentation_rate": 0.60383,
+          "mean_tokens_per_identifier": 2.4645,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "java": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.75,
+          "n_leaves": 19833,
+          "ast_boundary_alignment": 0.975546,
+          "ast_alignment_by_category": {
+            "identifier": 0.991473,
+            "keyword": 1.0,
+            "literal": 0.722689
+          },
+          "n_identifiers": 14307,
+          "identifier_fragmentation_rate": 0.501712,
+          "mean_tokens_per_identifier": 2.0859,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "javascript": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.73,
+          "n_leaves": 20240,
+          "ast_boundary_alignment": 0.942095,
+          "ast_alignment_by_category": {
+            "identifier": 0.986947,
+            "keyword": 1.0,
+            "literal": 0.747585
+          },
+          "n_identifiers": 13713,
+          "identifier_fragmentation_rate": 0.412091,
+          "mean_tokens_per_identifier": 1.7755,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "php": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.13,
+          "n_leaves": 16395,
+          "ast_boundary_alignment": 0.959012,
+          "ast_alignment_by_category": {
+            "identifier": 0.996976,
+            "keyword": 1.0,
+            "literal": 0.81699
+          },
+          "n_identifiers": 9922,
+          "identifier_fragmentation_rate": 0.465733,
+          "mean_tokens_per_identifier": 2.1056,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "python": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.17,
+          "n_leaves": 30603,
+          "ast_boundary_alignment": 0.856289,
+          "ast_alignment_by_category": {
+            "identifier": 0.993236,
+            "keyword": 1.0,
+            "literal": 0.554527
+          },
+          "n_identifiers": 17298,
+          "identifier_fragmentation_rate": 0.447566,
+          "mean_tokens_per_identifier": 2.1371,
+          "n_indented_python_lines": 8450,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": true,
+          "mean_indent_ws_tokens": 1.0
+        }
+      }
+    },
+    "word_level": {
+      "status": "ok",
+      "overall": {
+        "n_docs": 700,
+        "parse_error_doc_rate": 0.5714,
+        "n_leaves": 154579,
+        "ast_boundary_alignment": 0.960434,
+        "ast_alignment_by_category": {
+          "identifier": 0.998311,
+          "keyword": 1.0,
+          "literal": 0.766985
+        },
+        "n_identifiers": 105967,
+        "identifier_fragmentation_rate": 0.002737,
+        "mean_tokens_per_identifier": 1.0031,
+        "n_indented_python_lines": 8450,
+        "indentation_spearman": null,
+        "indent_ws_tokens_constant": true,
+        "mean_indent_ws_tokens": 0.0
+      },
+      "by_language": {
+        "c": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.8,
+          "n_leaves": 18347,
+          "ast_boundary_alignment": 0.989644,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.91224
+          },
+          "n_identifiers": 13957,
+          "identifier_fragmentation_rate": 0.0,
+          "mean_tokens_per_identifier": 1.0,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "c-sharp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.73,
+          "n_leaves": 10724,
+          "ast_boundary_alignment": 0.996457,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.951344
+          },
+          "n_identifiers": 7477,
+          "identifier_fragmentation_rate": 0.0,
+          "mean_tokens_per_identifier": 1.0,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "cpp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.69,
+          "n_leaves": 38437,
+          "ast_boundary_alignment": 0.991623,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.922819
+          },
+          "n_identifiers": 29293,
+          "identifier_fragmentation_rate": 0.0,
+          "mean_tokens_per_identifier": 1.0,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "java": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.75,
+          "n_leaves": 19833,
+          "ast_boundary_alignment": 0.994202,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.912147
+          },
+          "n_identifiers": 14307,
+          "identifier_fragmentation_rate": 0.0,
+          "mean_tokens_per_identifier": 1.0,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "javascript": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.73,
+          "n_leaves": 20240,
+          "ast_boundary_alignment": 0.963785,
+          "ast_alignment_by_category": {
+            "identifier": 0.986947,
+            "keyword": 1.0,
+            "literal": 0.859176
+          },
+          "n_identifiers": 13713,
+          "identifier_fragmentation_rate": 0.021148,
+          "mean_tokens_per_identifier": 1.0243,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "php": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.13,
+          "n_leaves": 16395,
+          "ast_boundary_alignment": 0.973102,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.874287
+          },
+          "n_identifiers": 9922,
+          "identifier_fragmentation_rate": 0.0,
+          "mean_tokens_per_identifier": 1.0,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "python": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.17,
+          "n_leaves": 30603,
+          "ast_boundary_alignment": 0.860242,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.554943
+          },
+          "n_identifiers": 17298,
+          "identifier_fragmentation_rate": 0.0,
+          "mean_tokens_per_identifier": 1.0,
+          "n_indented_python_lines": 8450,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": true,
+          "mean_indent_ws_tokens": 0.0
+        }
+      }
+    }
+  },
+  "mixed": {
+    "byte_level_bpe": {
+      "status": "ok",
+      "overall": {
+        "n_docs": 700,
+        "parse_error_doc_rate": 0.1443,
+        "n_leaves": 156228,
+        "ast_boundary_alignment": 0.819091,
+        "ast_alignment_by_category": {
+          "identifier": 0.784746,
+          "keyword": 0.965449,
+          "literal": 0.813226
+        },
+        "n_identifiers": 101020,
+        "identifier_fragmentation_rate": 0.647852,
+        "mean_tokens_per_identifier": 2.6297,
+        "n_indented_python_lines": 8197,
+        "indentation_spearman": 0.082,
+        "indent_ws_tokens_constant": false,
+        "mean_indent_ws_tokens": 1.9977
+      },
+      "by_language": {
+        "c": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.7,
+          "n_leaves": 22828,
+          "ast_boundary_alignment": 0.931006,
+          "ast_alignment_by_category": {
+            "identifier": 0.906809,
+            "keyword": 0.961208,
+            "literal": 0.994752
+          },
+          "n_identifiers": 15259,
+          "identifier_fragmentation_rate": 0.746838,
+          "mean_tokens_per_identifier": 3.5073,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "c-sharp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.01,
+          "n_leaves": 19835,
+          "ast_boundary_alignment": 0.805092,
+          "ast_alignment_by_category": {
+            "identifier": 0.723821,
+            "keyword": 0.950499,
+            "literal": 0.975104
+          },
+          "n_identifiers": 12959,
+          "identifier_fragmentation_rate": 0.704144,
+          "mean_tokens_per_identifier": 2.7481,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "cpp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.23,
+          "n_leaves": 23048,
+          "ast_boundary_alignment": 0.894568,
+          "ast_alignment_by_category": {
+            "identifier": 0.869691,
+            "keyword": 0.961984,
+            "literal": 0.976518
+          },
+          "n_identifiers": 17305,
+          "identifier_fragmentation_rate": 0.690899,
+          "mean_tokens_per_identifier": 2.7608,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "java": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.0,
+          "n_leaves": 19124,
+          "ast_boundary_alignment": 0.721397,
+          "ast_alignment_by_category": {
+            "identifier": 0.639541,
+            "keyword": 0.953546,
+            "literal": 0.951417
+          },
+          "n_identifiers": 14132,
+          "identifier_fragmentation_rate": 0.646476,
+          "mean_tokens_per_identifier": 2.496,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "javascript": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.05,
+          "n_leaves": 19029,
+          "ast_boundary_alignment": 0.769352,
+          "ast_alignment_by_category": {
+            "identifier": 0.690931,
+            "keyword": 0.964297,
+            "literal": 0.886509
+          },
+          "n_identifiers": 12680,
+          "identifier_fragmentation_rate": 0.543454,
+          "mean_tokens_per_identifier": 2.1837,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "php": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.01,
+          "n_leaves": 15916,
+          "ast_boundary_alignment": 0.963119,
+          "ast_alignment_by_category": {
+            "identifier": 0.96901,
+            "keyword": 0.97134,
+            "literal": 0.937382
+          },
+          "n_identifiers": 9842,
+          "identifier_fragmentation_rate": 0.605771,
+          "mean_tokens_per_identifier": 2.3187,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "python": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.01,
+          "n_leaves": 36448,
+          "ast_boundary_alignment": 0.723222,
+          "ast_alignment_by_category": {
+            "identifier": 0.725574,
+            "keyword": 0.997976,
+            "literal": 0.640419
+          },
+          "n_identifiers": 18843,
+          "identifier_fragmentation_rate": 0.58271,
+          "mean_tokens_per_identifier": 2.2799,
+          "n_indented_python_lines": 8197,
+          "indentation_spearman": 0.082,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": 1.9977
+        }
+      }
+    },
+    "wordpiece": {
+      "status": "ok",
+      "overall": {
+        "n_docs": 700,
+        "parse_error_doc_rate": 0.1443,
+        "n_leaves": 156228,
+        "ast_boundary_alignment": 0.999814,
+        "ast_alignment_by_category": {
+          "identifier": 1.0,
+          "keyword": 1.0,
+          "literal": 0.999043
+        },
+        "n_identifiers": 101020,
+        "identifier_fragmentation_rate": 0.523797,
+        "mean_tokens_per_identifier": 2.351,
+        "n_indented_python_lines": 8197,
+        "indentation_spearman": null,
+        "indent_ws_tokens_constant": true,
+        "mean_indent_ws_tokens": 0.0
+      },
+      "by_language": {
+        "c": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.7,
+          "n_leaves": 22828,
+          "ast_boundary_alignment": 0.998773,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.993321
+          },
+          "n_identifiers": 15259,
+          "identifier_fragmentation_rate": 0.650829,
+          "mean_tokens_per_identifier": 3.2495,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "c-sharp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.01,
+          "n_leaves": 19835,
+          "ast_boundary_alignment": 1.0,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 1.0
+          },
+          "n_identifiers": 12959,
+          "identifier_fragmentation_rate": 0.553515,
+          "mean_tokens_per_identifier": 2.3153,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "cpp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.23,
+          "n_leaves": 23048,
+          "ast_boundary_alignment": 0.999957,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.999665
+          },
+          "n_identifiers": 17305,
+          "identifier_fragmentation_rate": 0.582664,
+          "mean_tokens_per_identifier": 2.5045,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "java": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.0,
+          "n_leaves": 19124,
+          "ast_boundary_alignment": 1.0,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 1.0
+          },
+          "n_identifiers": 14132,
+          "identifier_fragmentation_rate": 0.509199,
+          "mean_tokens_per_identifier": 2.1297,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "javascript": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.05,
+          "n_leaves": 19029,
+          "ast_boundary_alignment": 1.0,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 1.0
+          },
+          "n_identifiers": 12680,
+          "identifier_fragmentation_rate": 0.383912,
+          "mean_tokens_per_identifier": 1.8935,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "php": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.01,
+          "n_leaves": 15916,
+          "ast_boundary_alignment": 1.0,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 1.0
+          },
+          "n_identifiers": 9842,
+          "identifier_fragmentation_rate": 0.503861,
+          "mean_tokens_per_identifier": 2.1328,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "python": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.01,
+          "n_leaves": 36448,
+          "ast_boundary_alignment": 1.0,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 1.0
+          },
+          "n_identifiers": 18843,
+          "identifier_fragmentation_rate": 0.461922,
+          "mean_tokens_per_identifier": 2.0949,
+          "n_indented_python_lines": 8197,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": true,
+          "mean_indent_ws_tokens": 0.0
+        }
+      }
+    },
+    "unigram": {
+      "status": "ok",
+      "overall": {
+        "n_docs": 700,
+        "parse_error_doc_rate": 0.1443,
+        "n_leaves": 156228,
+        "ast_boundary_alignment": 0.929225,
+        "ast_alignment_by_category": {
+          "identifier": 0.989804,
+          "keyword": 1.0,
+          "literal": 0.668945
+        },
+        "n_identifiers": 101020,
+        "identifier_fragmentation_rate": 0.559176,
+        "mean_tokens_per_identifier": 2.4721,
+        "n_indented_python_lines": 8197,
+        "indentation_spearman": null,
+        "indent_ws_tokens_constant": true,
+        "mean_indent_ws_tokens": 1.0
+      },
+      "by_language": {
+        "c": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.7,
+          "n_leaves": 22828,
+          "ast_boundary_alignment": 0.928071,
+          "ast_alignment_by_category": {
+            "identifier": 0.978046,
+            "keyword": 1.0,
+            "literal": 0.688216
+          },
+          "n_identifiers": 15259,
+          "identifier_fragmentation_rate": 0.681827,
+          "mean_tokens_per_identifier": 3.4876,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "c-sharp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.01,
+          "n_leaves": 19835,
+          "ast_boundary_alignment": 0.958205,
+          "ast_alignment_by_category": {
+            "identifier": 0.992978,
+            "keyword": 1.0,
+            "literal": 0.659751
+          },
+          "n_identifiers": 12959,
+          "identifier_fragmentation_rate": 0.592947,
+          "mean_tokens_per_identifier": 2.4051,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "cpp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.23,
+          "n_leaves": 23048,
+          "ast_boundary_alignment": 0.952621,
+          "ast_alignment_by_category": {
+            "identifier": 0.995955,
+            "keyword": 1.0,
+            "literal": 0.657162
+          },
+          "n_identifiers": 17305,
+          "identifier_fragmentation_rate": 0.622075,
+          "mean_tokens_per_identifier": 2.6218,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "java": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.0,
+          "n_leaves": 19124,
+          "ast_boundary_alignment": 0.985829,
+          "ast_alignment_by_category": {
+            "identifier": 0.997028,
+            "keyword": 1.0,
+            "literal": 0.768219
+          },
+          "n_identifiers": 14132,
+          "identifier_fragmentation_rate": 0.543589,
+          "mean_tokens_per_identifier": 2.2017,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "javascript": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.05,
+          "n_leaves": 19029,
+          "ast_boundary_alignment": 0.955226,
+          "ast_alignment_by_category": {
+            "identifier": 0.990379,
+            "keyword": 1.0,
+            "literal": 0.766624
+          },
+          "n_identifiers": 12680,
+          "identifier_fragmentation_rate": 0.420189,
+          "mean_tokens_per_identifier": 1.9917,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "php": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.01,
+          "n_leaves": 15916,
+          "ast_boundary_alignment": 0.965946,
+          "ast_alignment_by_category": {
+            "identifier": 0.995225,
+            "keyword": 1.0,
+            "literal": 0.844242
+          },
+          "n_identifiers": 9842,
+          "identifier_fragmentation_rate": 0.521236,
+          "mean_tokens_per_identifier": 2.1997,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "python": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.01,
+          "n_leaves": 36448,
+          "ast_boundary_alignment": 0.840074,
+          "ast_alignment_by_category": {
+            "identifier": 0.982858,
+            "keyword": 1.0,
+            "literal": 0.596689
+          },
+          "n_identifiers": 18843,
+          "identifier_fragmentation_rate": 0.503901,
+          "mean_tokens_per_identifier": 2.2267,
+          "n_indented_python_lines": 8197,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": true,
+          "mean_indent_ws_tokens": 1.0
+        }
+      }
+    },
+    "word_level": {
+      "status": "ok",
+      "overall": {
+        "n_docs": 700,
+        "parse_error_doc_rate": 0.1443,
+        "n_leaves": 156228,
+        "ast_boundary_alignment": 0.950131,
+        "ast_alignment_by_category": {
+          "identifier": 0.998416,
+          "keyword": 1.0,
+          "literal": 0.748052
+        },
+        "n_identifiers": 101020,
+        "identifier_fragmentation_rate": 0.001356,
+        "mean_tokens_per_identifier": 1.0014,
+        "n_indented_python_lines": 8197,
+        "indentation_spearman": null,
+        "indent_ws_tokens_constant": true,
+        "mean_indent_ws_tokens": 0.0
+      },
+      "by_language": {
+        "c": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.7,
+          "n_leaves": 22828,
+          "ast_boundary_alignment": 0.974593,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.861641
+          },
+          "n_identifiers": 15259,
+          "identifier_fragmentation_rate": 0.0,
+          "mean_tokens_per_identifier": 1.0,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "c-sharp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.01,
+          "n_leaves": 19835,
+          "ast_boundary_alignment": 0.984623,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.859382
+          },
+          "n_identifiers": 12959,
+          "identifier_fragmentation_rate": 7.7e-05,
+          "mean_tokens_per_identifier": 1.0001,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "cpp": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.23,
+          "n_leaves": 23048,
+          "ast_boundary_alignment": 0.991539,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.934586
+          },
+          "n_identifiers": 17305,
+          "identifier_fragmentation_rate": 0.0,
+          "mean_tokens_per_identifier": 1.0,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "java": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.0,
+          "n_leaves": 19124,
+          "ast_boundary_alignment": 0.996392,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.930162
+          },
+          "n_identifiers": 14132,
+          "identifier_fragmentation_rate": 0.0,
+          "mean_tokens_per_identifier": 1.0,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "javascript": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.05,
+          "n_leaves": 19029,
+          "ast_boundary_alignment": 0.965106,
+          "ast_alignment_by_category": {
+            "identifier": 0.987382,
+            "keyword": 1.0,
+            "literal": 0.838875
+          },
+          "n_identifiers": 12680,
+          "identifier_fragmentation_rate": 0.010726,
+          "mean_tokens_per_identifier": 1.0107,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "php": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.01,
+          "n_leaves": 15916,
+          "ast_boundary_alignment": 0.967643,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.837948
+          },
+          "n_identifiers": 9842,
+          "identifier_fragmentation_rate": 0.0,
+          "mean_tokens_per_identifier": 1.0,
+          "n_indented_python_lines": 0,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": false,
+          "mean_indent_ws_tokens": null
+        },
+        "python": {
+          "n_docs": 100,
+          "parse_error_doc_rate": 0.01,
+          "n_leaves": 36448,
+          "ast_boundary_alignment": 0.850115,
+          "ast_alignment_by_category": {
+            "identifier": 1.0,
+            "keyword": 1.0,
+            "literal": 0.599839
+          },
+          "n_identifiers": 18843,
+          "identifier_fragmentation_rate": 0.0,
+          "mean_tokens_per_identifier": 1.0,
+          "n_indented_python_lines": 8197,
+          "indentation_spearman": null,
+          "indent_ws_tokens_constant": true,
+          "mean_indent_ws_tokens": 0.0
+        }
+      }
+    }
+  }
+}

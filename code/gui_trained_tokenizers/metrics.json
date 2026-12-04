@@ -1,0 +1,109 @@
+{
+  "train_tokenizers": {
+    "nl": {
+      "corpus_chars": 10000,
+      "vocab_size_target": 1000,
+      "bpe": {
+        "status": "trained",
+        "train_time_s": 0.073,
+        "peak_memory_mb": 0.982,
+        "vocab_size": 1000
+      },
+      "byte_level_bpe": {
+        "status": "cached"
+      },
+      "wordpiece": {
+        "status": "cached"
+      },
+      "unigram": {
+        "status": "cached"
+      },
+      "word_level": {
+        "status": "cached"
+      }
+    },
+    "noisy_nl": {
+      "corpus_chars": 8887752,
+      "vocab_size_target": 500,
+      "bpe": {
+        "status": "cached"
+      },
+      "byte_level_bpe": {
+        "status": "cached"
+      },
+      "wordpiece": {
+        "status": "cached"
+      },
+      "unigram": {
+        "status": "cached"
+      },
+      "word_level": {
+        "status": "cached"
+      }
+    },
+    "noisy_code": {
+      "corpus_chars": 9067334,
+      "vocab_size_target": 500,
+      "bpe": {
+        "status": "cached"
+      },
+      "byte_level_bpe": {
+        "status": "cached"
+      },
+      "wordpiece": {
+        "status": "cached"
+      },
+      "unigram": {
+        "status": "cached"
+      },
+      "word_level": {
+        "status": "cached"
+      }
+    },
+    "code": {
+      "corpus_chars": 10000,
+      "vocab_size_target": 8000,
+      "bpe": {
+        "status": "trained",
+        "train_time_s": 0.236,
+        "peak_memory_mb": 2.843,
+        "vocab_size": 2915
+      },
+      "byte_level_bpe": {
+        "status": "trained",
+        "train_time_s": 0.053,
+        "peak_memory_mb": 2.066,
+        "vocab_size": 571
+      },
+      "wordpiece": {
+        "status": "cached"
+      },
+      "unigram": {
+        "status": "cached"
+      },
+      "word_level": {
+        "status": "cached"
+      }
+    },
+    "mixed": {
+      "corpus_chars": 14802478,
+      "vocab_size_target": 500,
+      "bpe": {
+        "status": "cached"
+      },
+      "byte_level_bpe": {
+        "status": "cached"
+      },
+      "wordpiece": {
+        "status": "cached"
+      },
+      "unigram": {
+        "status": "cached"
+      },
+      "word_level": {
+        "status": "cached"
+      }
+    },
+    "timestamp": "2026-11-11T10:35:26.923008+00:00"
+  }
+}

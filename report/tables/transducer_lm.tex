@@ -1,0 +1,17 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Token IDs of the transducer against byte-level BPE on the first 10 million characters of each test file, the text the language models are scored on. Both split the text with the same GPT-4 regular expression, so identical chunks mean identical input to the model and the same BPC.}
+\label{tab:transducer-lm}
+\begin{tabular}{lrrrr}
+\toprule
+Domain & Characters & Chunks & BPE tokens & Chunks that differ \\
+\midrule
+NL & \num{10000000} & \num{2041963} & \num{2813890} & 0 \\
+Code & \num{10000000} & \num{2105277} & \num{2957177} & 0 \\
+Noisy NL & \num{10000000} & \num{2041986} & \num{2869026} & 0 \\
+Noisy code & \num{10000000} & \num{2125108} & \num{2999840} & 0 \\
+Mixed & \num{10000000} & \num{2098351} & \num{3036893} & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

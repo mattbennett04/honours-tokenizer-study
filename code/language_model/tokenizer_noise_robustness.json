@@ -1,0 +1,62 @@
+{
+  "NL: clean vs noisy": {
+    "byte_level_bpe": {
+      "status": "ok",
+      "n_docs_compared": 500,
+      "pct_docs_resegmented": 90.2,
+      "mean_token_edit_rate_on_changed_docs": 0.038944,
+      "mean_abs_token_count_delta": 3.986
+    },
+    "wordpiece": {
+      "status": "ok",
+      "n_docs_compared": 500,
+      "pct_docs_resegmented": 84.8,
+      "mean_token_edit_rate_on_changed_docs": 0.031444,
+      "mean_abs_token_count_delta": 2.538
+    },
+    "unigram": {
+      "status": "ok",
+      "n_docs_compared": 500,
+      "pct_docs_resegmented": 90.2,
+      "mean_token_edit_rate_on_changed_docs": 0.045466,
+      "mean_abs_token_count_delta": 4.782
+    },
+    "word_level": {
+      "status": "ok",
+      "n_docs_compared": 500,
+      "pct_docs_resegmented": 83.4,
+      "mean_token_edit_rate_on_changed_docs": 0.018353,
+      "mean_abs_token_count_delta": 0.094
+    }
+  },
+  "Code: clean vs noisy": {
+    "byte_level_bpe": {
+      "status": "ok",
+      "n_docs_compared": 500,
+      "pct_docs_resegmented": 87.8,
+      "mean_token_edit_rate_on_changed_docs": 0.080252,
+      "mean_abs_token_count_delta": 5.094
+    },
+    "wordpiece": {
+      "status": "ok",
+      "n_docs_compared": 500,
+      "pct_docs_resegmented": 86.4,
+      "mean_token_edit_rate_on_changed_docs": 0.065249,
+      "mean_abs_token_count_delta": 3.902
+    },
+    "unigram": {
+      "status": "ok",
+      "n_docs_compared": 500,
+      "pct_docs_resegmented": 87.6,
+      "mean_token_edit_rate_on_changed_docs": 0.073611,
+      "mean_abs_token_count_delta": 4.496
+    },
+    "word_level": {
+      "status": "ok",
+      "n_docs_compared": 500,
+      "pct_docs_resegmented": 81.2,
+      "mean_token_edit_rate_on_changed_docs": 0.056162,
+      "mean_abs_token_count_delta": 1.484
+    }
+  }
+}

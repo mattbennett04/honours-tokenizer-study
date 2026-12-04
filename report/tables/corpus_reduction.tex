@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Vocabulary overlap (\%) between byte-level BPE trained on a sample and on the full training text (\num{250000000} characters), at vocab \num{8000}, for the first $n$ merges.}
+\label{tab:corpus-reduction}
+\begin{tabular}{llrrrrr}
+\toprule
+Corpus & Sample & Top \num{1000} & Top \num{2000} & Top \num{4000} & Top \num{6000} & Top \num{7000} \\
+\midrule
+NL & 25\% & 99.0 & 98.2 & 97.8 & 97.6 & 97.6 \\
+NL & 50\% & 99.6 & 99.2 & 98.8 & 98.7 & 98.6 \\
+CODE & 25\% & 98.7 & 98.7 & 98.1 & 97.6 & 97.4 \\
+CODE & 50\% & 99.1 & 99.0 & 98.7 & 98.5 & 98.4 \\
+\bottomrule
+\end{tabular}
+\end{table}

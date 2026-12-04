@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Each model scored on the test text of the other domain, with its own tokenizer. Own test: the same model on its own domain's test text. Strided windows, as in Table~\ref{tab:strided-bpc}.}
+\label{tab:cross-domain}
+\begin{tabular}{llrrrr}
+\toprule
+Train $\to$ test & Tokenizer & BPC & Own test & Change (\%) & [UNK] chars (\%) \\
+\midrule
+NL $\to$ Code & Byte-level BPE & 8.195 & 2.354 & +248.1 & 0.0 \\
+ & WordPiece & 4.539 & 2.325 & +95.3 & 0.1 \\
+ & Unigram & 5.134 & 2.384 & +115.3 & 1.4 \\
+ & Word-level & 1.756 & 1.786 & -1.7 & 46.3 \\
+\midrule
+Code $\to$ NL & Byte-level BPE & 5.281 & 2.759 & +91.4 & 0.0 \\
+ & WordPiece & 4.920 & 2.487 & +97.9 & 0.0 \\
+ & Unigram & 5.192 & 2.635 & +97.1 & 0.0 \\
+ & Word-level & 2.022 & 1.381 & +46.4 & 46.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
